@@ -1,8 +1,11 @@
 This build is useful for getting better performance.
 
 https://github.com/Igalia/meta-webkit/wiki/WPE
+
 https://github.com/Igalia/meta-webkit/wiki/PerformanceTips
+
 https://github.com/Igalia/meta-webkit/wiki/RPi
+
 https://github.com/WebKit/WebKit/tree/main/Tools/yocto
 
 ## Hardware
@@ -19,12 +22,14 @@ cat yoktobashrc
 ```
 
 ```
+# Export shared directories for yocto caches
+export DL_DIR="${HOME}/.cache/yocto/downloads"
+export SSTATE_DIR="${HOME}/.cache/yocto/sstate"
+export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTATE_DIR"
 ```
 
 ```
 sudo docker run -ti --rm -v /home/justin/.cache/yocto:/root/.cache/yocto -v /home/justin/WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
-
-useradd user -d /root && chown -R user /root && sudo -i -u user
 
 git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
     	gawk \
@@ -63,8 +68,15 @@ Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --bitbake-d
 bitbake boost # as an example
 ``
 
-### Building an image
+### Flashing the image
 
+```
+Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
+# outside docker container
+DEVICESDCARD=/dev/mmcblk0 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh
+sudo growpart /dev/mmcblk0 2
+sudo resize2fs /dev/mmcblk0p2
+```
 
 ### Updating your WebKit build using scp
 On pi:
@@ -81,6 +93,7 @@ cogctl open https://www.igalia.com/
 
 On host:
 ```
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
 scp WebKitBuild/release.zip rpi3:/root/jmichaud/WebKit/WebKitBuild/
 ```
