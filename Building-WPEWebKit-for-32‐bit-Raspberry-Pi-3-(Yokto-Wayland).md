@@ -80,7 +80,7 @@ Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 ```
 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --bitbake-dev-shell
 bitbake boost # as an example
-``
+```
 
 ### Flashing the image
 
