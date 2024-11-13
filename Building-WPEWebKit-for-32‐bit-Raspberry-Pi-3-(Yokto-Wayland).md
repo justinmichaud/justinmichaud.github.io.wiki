@@ -68,7 +68,8 @@ git config --global user.email "no" && git config --global user.name "no" && apt
     	file \
         cmake
 
-chown root -R /root/Yokto/
+useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
+
 cd /root/Yokto/OpenSource/
 rm -rf WebKitBuild
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
