@@ -1,3 +1,5 @@
+This is an easy and reliable way to build a WPE image, but it does not have the graphics drivers that using Yocto gives.
+
 This is on my Fedora laptop, set up as follows:
 
 Host:
