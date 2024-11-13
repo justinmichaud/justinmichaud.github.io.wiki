@@ -14,9 +14,9 @@ Raspberry pi 3B+ with a 7 inch HDMI screen
 
 ## Build
 
-Checkout upstream WebKit, wpe-2.46 branch.
+Checkout upstream WebKit, wpe-2.46 branch. My WebKit checkout is located at /WebKit/ on my laptop running Fedora.
 
-(Caching: 
+(Caching): 
 ```
 cat yoktobashrc
 ```
@@ -33,7 +33,7 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTA
 chcon -Rt svirt_sandbox_file_t /WebKit/Yokto/
 chcon -Rt svirt_sandbox_file_t /home/justin/WebKit/yoktobashrc
 
-sudo docker run -ti --rm -v /home/justin/.cache/yocto:/root/.cache/yocto -v /home/justin/WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto -v /WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
 
 git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
     	gawk \
