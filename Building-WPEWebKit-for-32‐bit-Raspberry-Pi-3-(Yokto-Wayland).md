@@ -1,0 +1,86 @@
+This build is useful for getting better performance.
+
+https://github.com/Igalia/meta-webkit/wiki/WPE
+https://github.com/Igalia/meta-webkit/wiki/PerformanceTips
+https://github.com/Igalia/meta-webkit/wiki/RPi
+https://github.com/WebKit/WebKit/tree/main/Tools/yocto
+
+## Hardware
+
+Raspberry pi 3B+ with a 7 inch HDMI screen
+
+## Build
+
+Checkout upstream WebKit, wpe-2.46 branch.
+
+(Caching: 
+```
+cat yoktobashrc
+```
+
+```
+```
+
+```
+sudo docker run -ti --rm -v /home/justin/.cache/yocto:/root/.cache/yocto -v /home/justin/WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+
+useradd user -d /root && chown -R user /root && sudo -i -u user
+
+git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
+    	gawk \
+    	wget \
+    	git-core \
+    	subversion \
+    	diffstat \
+    	unzip \
+    	sysstat \
+    	texinfo \
+    	build-essential \
+    	chrpath \
+    	socat \
+    	python3 \
+    	python3-pip \
+    	python3-pexpect \
+    	xz-utils  \
+    	locales \
+    	cpio \
+    	iputils-ping \
+    	python3-git \
+    	python3-jinja2 \
+    	python3-virtualenv \
+    	lz4 \
+    	zstd \
+    	file
+
+ Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
+```
+
+### Debugging bitbake issues
+
+(from inside the docker container
+```
+Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --bitbake-dev-shell
+bitbake boost # as an example
+``
+
+### Building an image
+
+
+### Updating your WebKit build using scp
+On pi:
+```
+git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
+mkdir WebKitBuild
+... upload archive below
+Tools/CISupport/built-product-archive --platform=wpe --release extract
+source <(strings /proc/$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
+Tools/Scripts/run-minibrowser --wpe -P wl
+# In another terminal
+cogctl open https://www.igalia.com/
+```
+
+On host:
+```
+Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
+scp WebKitBuild/release.zip rpi3:/root/jmichaud/WebKit/WebKitBuild/
+```
