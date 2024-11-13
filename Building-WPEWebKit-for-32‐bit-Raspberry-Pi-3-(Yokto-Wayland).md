@@ -33,7 +33,7 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTA
 chcon -Rt svirt_sandbox_file_t /WebKit/Yokto/
 chcon -Rt svirt_sandbox_file_t /WebKit/yoktobashrc
 
-sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto -v /WebKit/Yokto/:/root/Yokto -v /WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yokto/:/root/Yokto:z -v /WebKit/yoktobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
 
 # Confirm everything is her
 ls /root/.cache/yocto/
