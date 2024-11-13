@@ -29,6 +29,10 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTA
 ```
 
 ```
+# Fedora only (SELinux stuff)
+chcon -Rt svirt_sandbox_file_t /WebKit/Yokto/
+chcon -Rt svirt_sandbox_file_t /home/justin/WebKit/yoktobashrc
+
 sudo docker run -ti --rm -v /home/justin/.cache/yocto:/root/.cache/yocto -v /home/justin/WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
 
 git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
