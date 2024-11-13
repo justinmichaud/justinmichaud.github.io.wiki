@@ -31,9 +31,15 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTA
 ```
 # Fedora only (SELinux stuff)
 chcon -Rt svirt_sandbox_file_t /WebKit/Yokto/
-chcon -Rt svirt_sandbox_file_t /home/justin/WebKit/yoktobashrc
+chcon -Rt svirt_sandbox_file_t /WebKit/yoktobashrc
 
-sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto -v /WebKit/Yokto/:/root/Yokto -v /home/justin/WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto -v /WebKit/Yokto/:/root/Yokto -v /WebKit/yoktobashrc:/root/.bashrc mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+
+# Confirm everything is her
+ls /root/.cache/yocto/
+ls /root/Yokto/OpenSource/
+cat /root/.bashrc
+echo $DL_DIR
 
 git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
     	gawk \
@@ -59,14 +65,18 @@ git config --global user.email "no" && git config --global user.name "no" && apt
     	python3-virtualenv \
     	lz4 \
     	zstd \
-    	file
+    	file \
+        cmake
 
- Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
+chown root -R /root/Yokto/
+cd /root/Yokto/OpenSource/
+rm -rf WebKitBuild
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 ```
 
 ### Debugging bitbake issues
 
-(from inside the docker container
+(from inside the docker container)
 ```
 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --bitbake-dev-shell
 bitbake boost # as an example
