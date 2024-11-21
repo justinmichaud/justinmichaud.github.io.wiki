@@ -114,16 +114,17 @@ We will add these instructions to the bash history first, so that you don't need
 
 ```
 cat << HERE > bash_history.txt
+systemctl start weston
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
 mkdir WebKitBuild
 ... upload archive below
 Tools/CISupport/built-product-archive --platform=wpe --release extract
-source <(strings /proc/$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
+source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
 Tools/Scripts/run-minibrowser --wpe -P wl
 # In another terminal
 cogctl open https://www.igalia.com/
 HERE
-scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && rm bash_history.txt
+scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
 ```
 
 On host:
