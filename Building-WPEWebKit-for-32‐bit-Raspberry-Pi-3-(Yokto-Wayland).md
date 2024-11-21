@@ -88,7 +88,14 @@ bitbake boost # as an example
 ```
 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --build-image
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
+
+
 # outside docker container
+
+# If you built your image on a remote machine, use scp to copy the image to your local machine
+scp arm64:~/WebKit/Yokto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
+
+
 DEVICESDCARD=/dev/mmcblk0 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh
 sudo growpart /dev/mmcblk0 2
 sudo resize2fs /dev/mmcblk0p2
