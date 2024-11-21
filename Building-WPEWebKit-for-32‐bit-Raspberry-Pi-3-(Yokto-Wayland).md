@@ -134,7 +134,9 @@ scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_hi
 
 On host:
 ```
+# In docker
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
-scp WebKitBuild/release.zip rpi3:/root/jmichaud/WebKit/WebKitBuild/
+# Outside docker
+scp WebKitBuild/release.zip raspberrypi3:/WebKit/WebKit/WebKitBuild/
 ```
