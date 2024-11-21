@@ -11,6 +11,9 @@ https://github.com/WebKit/WebKit/tree/main/Tools/yocto
 ## Hardware
 
 Raspberry pi 3B+ with a 7 inch HDMI screen
+Official power adapter
+Powered USB hub
+USB stick
 
 ## Build
 
@@ -121,6 +124,7 @@ mkdir /WebKit && mount /dev/sda1 /WebKit
 
 systemctl start weston
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
+cd WebKit
 mkdir WebKitBuild
 # ... upload archive below
 Tools/CISupport/built-product-archive --platform=wpe --release extract
