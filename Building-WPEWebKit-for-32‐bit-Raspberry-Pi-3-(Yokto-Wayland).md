@@ -95,7 +95,7 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 # If you built your image on a remote machine, use scp to copy the image to your local machine
 scp arm64:~/WebKit/Yokto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
-sudo apt install cloud-guest-util
+sudo apt install cloud-guest-util bmap-tools
 
 export DEVICESDCARD=/dev/mmcblk0
 sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-me
