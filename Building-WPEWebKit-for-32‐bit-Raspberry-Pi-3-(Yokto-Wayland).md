@@ -109,7 +109,6 @@ sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-help
 sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
 
-# if your sd card location looks like /dev/sda, then also set P2=2 above: DEVICESDCARD=$DEVICESDCARD P2=2
 ```
 
 ### Updating your WebKit build using scp
@@ -146,3 +145,8 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 # Outside docker
 scp WebKitBuild/release.zip raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
 ```
+
+### Flashing to USB stick instead of sd card
+If you have an older pi 3, you need to change `echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt` from a working sd card image first.
+
+Change /boot/cmdline.txt to /dev/sda2, also boot to /dev/sda1 in root/etc/fstab after flashing the image.
