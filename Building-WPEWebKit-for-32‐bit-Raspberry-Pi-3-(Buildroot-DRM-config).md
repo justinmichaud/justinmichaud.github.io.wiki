@@ -1,6 +1,6 @@
 This is an easy and reliable way to build a WPE image, but it does not have the graphics drivers that using Yocto gives.
 
-https://github.com/justinmichaud/justinmichaud.github.io/blob/master/img/WPEWebKit.jpeg?raw=true
+![image of rpi screen](https://github.com/justinmichaud/justinmichaud.github.io/blob/master/img/WPEWebKit.jpeg?raw=true)
 
 This is on my Fedora laptop, set up as follows:
 
