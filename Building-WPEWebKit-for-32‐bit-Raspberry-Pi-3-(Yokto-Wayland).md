@@ -96,9 +96,11 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 scp arm64:~/WebKit/Yokto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
 
-DEVICESDCARD=/dev/mmcblk0 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh
-sudo growpart /dev/mmcblk0 2
-sudo resize2fs /dev/mmcblk0p2
+export DEVICESDCARD=/dev/mmcblk0
+sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-me
+sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
+sudo growpart $DEVICESDCARD 2
+sudo resize2fs "${DEVICESDCARD}p2"
 ```
 
 ### Updating your WebKit build using scp
