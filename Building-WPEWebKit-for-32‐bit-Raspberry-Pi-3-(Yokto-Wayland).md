@@ -108,8 +108,12 @@ sync
 ```
 
 ### Updating your WebKit build using scp
-On pi:
+On your pi, user is root, there is no password.
+
+We will add these instructions to the bash history first, so that you don't need to type them out.
+
 ```
+cat << HERE > bash_history.txt
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
 mkdir WebKitBuild
 ... upload archive below
@@ -118,6 +122,8 @@ source <(strings /proc/$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUN
 Tools/Scripts/run-minibrowser --wpe -P wl
 # In another terminal
 cogctl open https://www.igalia.com/
+HERE
+scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
 ```
 
 On host:
