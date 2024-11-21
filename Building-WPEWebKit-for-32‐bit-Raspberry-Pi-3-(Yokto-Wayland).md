@@ -1,4 +1,6 @@
-This build is useful for getting better performance.
+This build is useful for getting better performance out of the rpi.
+
+![image of desktop setup](https://github.com/justinmichaud/justinmichaud.github.io/blob/master/img/yokto.jpg?raw=true)
 
 https://github.com/Igalia/meta-webkit/wiki/WPE
 
