@@ -102,6 +102,7 @@ sudo umount /media/jmichaud/*
 export DEVICESDCARD=/dev/mmcblk0
 sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-me
 sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
+sync
 
 # if your sd card location looks like /dev/sda, then also set P2=2 above: DEVICESDCARD=$DEVICESDCARD P2=2
 ```
