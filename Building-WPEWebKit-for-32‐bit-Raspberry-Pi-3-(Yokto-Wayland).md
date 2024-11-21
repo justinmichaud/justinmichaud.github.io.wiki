@@ -112,9 +112,13 @@ On your pi, user is root, there is no password.
 
 We will add these instructions to the bash history first, so that you don't need to type them out.
 
+We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra storage.
+
 ```
 cat << HERE > bash_history.txt
+echo "$USER ALL=(ALL) NOPASSWD: ALL" >> /etc/sudo.conf
 systemctl start weston
+mount /dev/sda1 /WebKit
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
 mkdir WebKitBuild
 ... upload archive below
