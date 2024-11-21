@@ -117,11 +117,12 @@ We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra stora
 ```
 cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
+mkdir /WebKit && mount /dev/sda1 /WebKit
+
 systemctl start weston
-mount /dev/sda1 /WebKit
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
 mkdir WebKitBuild
-... upload archive below
+# ... upload archive below
 Tools/CISupport/built-product-archive --platform=wpe --release extract
 source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
 Tools/Scripts/run-minibrowser --wpe -P wl
