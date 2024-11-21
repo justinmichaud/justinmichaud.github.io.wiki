@@ -72,7 +72,7 @@ useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
 
 cd /root/Yokto/OpenSource/
 rm -rf WebKitBuild
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --build-image
 ```
 
 ### Debugging bitbake issues
