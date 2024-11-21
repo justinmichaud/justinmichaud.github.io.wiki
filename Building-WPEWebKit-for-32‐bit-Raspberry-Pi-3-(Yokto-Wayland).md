@@ -72,7 +72,7 @@ useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
 
 cd /root/Yokto/OpenSource/
 rm -rf WebKitBuild
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --build-image
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 ```
 
 ### Debugging bitbake issues
@@ -86,6 +86,7 @@ bitbake boost # as an example
 ### Flashing the image
 
 ```
+Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --build-image
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
 # outside docker container
 DEVICESDCARD=/dev/mmcblk0 Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh
