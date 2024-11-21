@@ -116,7 +116,7 @@ We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra stora
 
 ```
 cat << HERE > bash_history.txt
-echo "$USER ALL=(ALL) NOPASSWD: ALL" >> /etc/sudo.conf
+echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 systemctl start weston
 mount /dev/sda1 /WebKit
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
