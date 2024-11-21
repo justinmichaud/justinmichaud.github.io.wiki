@@ -123,7 +123,7 @@ Tools/Scripts/run-minibrowser --wpe -P wl
 # In another terminal
 cogctl open https://www.igalia.com/
 HERE
-scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
+scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && rm bash_history.txt
 ```
 
 On host:
