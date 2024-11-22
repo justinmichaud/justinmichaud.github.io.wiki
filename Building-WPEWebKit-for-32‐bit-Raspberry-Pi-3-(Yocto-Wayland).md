@@ -13,9 +13,13 @@ https://github.com/WebKit/WebKit/tree/main/Tools/yocto
 ## Hardware
 
 Raspberry pi 3B+ with a 7 inch HDMI screen
-Official power adapter
+Official power adaptor (this is very important)
 Powered USB hub
 USB stick
+
+If you will use two usb sticks (and no SD card), make sure that the bootable USB stick is plugged in to the pi directly, and the WebKit USB stick is plugged in to the powered hub.
+
+Power is a constant challenge with the PI.
 
 ## Build
 
@@ -98,6 +102,9 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 # outside docker container
 
 # If you built your image on a remote machine, use scp to copy the image to your local machine
+# On pi
+mkdir -p WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image
+# On another machine
 scp arm64:~/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
 sudo apt install cloud-guest-util bmap-tools
@@ -106,7 +113,7 @@ sudo umount /media/jmichaud/*
 
 export DEVICESDCARD=/dev/mmcblk0
 # You may need to run this without root the first time, to let bitbake do its configuration
-sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-me
+sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --no-wipe-on-change --cross-target=rpi3-32bits-me
 sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
 
