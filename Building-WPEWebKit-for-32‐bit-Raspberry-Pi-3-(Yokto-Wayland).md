@@ -105,6 +105,7 @@ sudo apt install cloud-guest-util bmap-tools
 sudo umount /media/jmichaud/*
 
 export DEVICESDCARD=/dev/mmcblk0
+# You may need to run this without root the first time, to let bitbake do its configuration
 sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-me
 sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
