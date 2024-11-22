@@ -23,7 +23,7 @@ Checkout upstream WebKit, wpe-2.46 branch. My WebKit checkout is located at /Web
 
 (Caching): 
 ```
-cat yoktobashrc
+cat yoctobashrc
 ```
 
 ```
@@ -35,14 +35,14 @@ export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTA
 
 ```
 # Fedora only (SELinux stuff)
-chcon -Rt svirt_sandbox_file_t /WebKit/Yokto/
-chcon -Rt svirt_sandbox_file_t /WebKit/yoktobashrc
+chcon -Rt svirt_sandbox_file_t /WebKit/Yocto/
+chcon -Rt svirt_sandbox_file_t /WebKit/yoctobashrc
 
-sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yokto/:/root/Yokto:z -v /WebKit/yoktobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yocto/:/root/Yocto:z -v /WebKit/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
 
 # Confirm everything is her
 ls /root/.cache/yocto/
-ls /root/Yokto/OpenSource/
+ls /root/Yocto/OpenSource/
 cat /root/.bashrc
 echo $DL_DIR
 
@@ -75,7 +75,7 @@ git config --global user.email "no" && git config --global user.name "no" && apt
 
 useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
 
-cd /root/Yokto/OpenSource/
+cd /root/Yocto/OpenSource/
 rm -rf WebKitBuild
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 ```
@@ -98,7 +98,7 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 # outside docker container
 
 # If you built your image on a remote machine, use scp to copy the image to your local machine
-scp arm64:~/WebKit/Yokto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
+scp arm64:~/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
 sudo apt install cloud-guest-util bmap-tools
 
