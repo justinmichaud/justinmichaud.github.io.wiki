@@ -156,3 +156,14 @@ scp WebKitBuild/release.zip raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
 If you have an older pi 3, you need to change `echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt` from a working sd card image first.
 
 Change /boot/cmdline.txt to /dev/sda2, also boot to /dev/sda1 in root/etc/fstab after flashing the image.
+
+### Ubuntu 22.04 users: fsck errors
+If you get errors when flashing your sd card, you can do it from a docker container:
+```
+/dev/sdb2 has unsupported feature(s): FEATURE_C12
+
+sudo docker run --privileged -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yocto/:/root/Yocto:z -v /WebKit/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-24.04 /bin/bash
+
+tune2fs -O ^orphan_file /dev/sdb2
+
+```
