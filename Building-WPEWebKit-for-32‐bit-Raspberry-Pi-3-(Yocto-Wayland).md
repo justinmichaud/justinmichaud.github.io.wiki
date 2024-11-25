@@ -103,7 +103,7 @@ Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rp
 
 # If you built your image on a remote machine, use scp to copy the image to your local machine
 # On pi
-mkdir -p WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image
+mkdir -p WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image
 # On another machine
 scp arm64:~/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
@@ -112,7 +112,7 @@ sudo apt install cloud-guest-util bmap-tools
 sudo umount /media/jmichaud/*
 
 export DEVICESDCARD=/dev/mmcblk0
-sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image/webkit-dev-ci-tools.wic.xz" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
+sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image/webkit-dev-ci-tools.*" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
 
 ```
