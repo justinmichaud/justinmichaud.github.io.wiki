@@ -112,9 +112,7 @@ sudo apt install cloud-guest-util bmap-tools
 sudo umount /media/jmichaud/*
 
 export DEVICESDCARD=/dev/mmcblk0
-# You may need to run this without root the first time, to let bitbake do its configuration
-sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD Tools/Scripts/cross-toolchain-helper --no-wipe-on-change --cross-target=rpi3-32bits-me
-sa --deploy-image-with-script Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
+sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image/webkit-dev-ci-tools.wic.xz" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
 
 ```
