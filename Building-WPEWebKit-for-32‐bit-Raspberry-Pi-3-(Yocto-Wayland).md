@@ -149,7 +149,7 @@ On host:
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
 # Outside docker
-scp WebKitBuild/release.zip raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
+scp WebKitBuild/release.zip root@raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
 ```
 
 ### Flashing to USB stick instead of sd card
