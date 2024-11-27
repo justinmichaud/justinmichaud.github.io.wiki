@@ -129,7 +129,7 @@ cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
 
-echo << PI | sudo tee -a /etc/xdg/weston/weston.ini
+sudo tee -a /etc/xdg/weston/weston.ini <<'PI'
 [libinput]
 natural-scroll=true
 PI
