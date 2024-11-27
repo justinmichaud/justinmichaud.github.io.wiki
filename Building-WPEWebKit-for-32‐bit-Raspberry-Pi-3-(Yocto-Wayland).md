@@ -128,6 +128,12 @@ We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra stora
 cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
+
+echo << PI | sudo tee -a /etc/xdg/weston/weston.ini
+[libinput]
+natural-scroll=true
+PI
+
 systemctl start weston
 # in graphical shell now
 sudo mkdir -p /WebKit
