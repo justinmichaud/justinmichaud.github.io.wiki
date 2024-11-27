@@ -127,11 +127,13 @@ We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra stora
 ```
 cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
-mkdir /WebKit && mount /dev/sda1 /WebKit
-
+chmod +s /bin/bwrap
 systemctl start weston
+# in graphical shell now
+sudo mkdir -p /WebKit
+sudo mount /dev/sda1 /WebKit
 git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
-cd WebKit
+cd /WebKit/WebKit
 mkdir WebKitBuild
 # ... upload archive below
 Tools/CISupport/built-product-archive --platform=wpe --release extract
