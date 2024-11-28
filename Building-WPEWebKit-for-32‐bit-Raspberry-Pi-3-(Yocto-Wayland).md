@@ -12,15 +12,15 @@ https://github.com/WebKit/WebKit/tree/main/Tools/yocto
 
 ## Hardware
 
-Raspberry pi 3B+ or 4
-Monitor or 7 inch PI HDMI screen
-Official power adapter (this is very important)
-USB stick
-SD Card or USB stick
+- Raspberry pi 3B+ or 4
+- Monitor or 7 inch PI HDMI screen
+- Official power adaptor (this is very important)
+- USB stick
+- SD Card or USB stick
 
 If you will use two usb sticks (and no SD card), make sure that the bootable USB stick is plugged in to the pi first when booting.
 
-Power is a constant challenge with the PI. Use the official adapter.
+Power is a constant challenge with the PI. Use the official adaptor.
 
 Optional:
 HDMI switcher, USB switcher
@@ -116,7 +116,7 @@ sudo apt install cloud-guest-util bmap-tools
 sudo umount /media/jmichaud/*
 
 export DEVICESDCARD=/dev/mmcblk0
-sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/image/webkit-dev-ci-tools.*" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
+sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/webkit-dev-ci-tools.*" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
 
 ```
