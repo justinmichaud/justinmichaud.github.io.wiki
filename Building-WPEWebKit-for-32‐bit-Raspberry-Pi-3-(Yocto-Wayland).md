@@ -12,14 +12,18 @@ https://github.com/WebKit/WebKit/tree/main/Tools/yocto
 
 ## Hardware
 
-Raspberry pi 3B+ with a 7 inch HDMI screen
-Official power adaptor (this is very important)
-Powered USB hub
+Raspberry pi 3B+ or 4
+Monitor or 7 inch PI HDMI screen
+Official power adapter (this is very important)
 USB stick
+SD Card or USB stick
 
-If you will use two usb sticks (and no SD card), make sure that the bootable USB stick is plugged in to the pi directly, and the WebKit USB stick is plugged in to the powered hub.
+If you will use two usb sticks (and no SD card), make sure that the bootable USB stick is plugged in to the pi first when booting.
 
-Power is a constant challenge with the PI.
+Power is a constant challenge with the PI. Use the official adapter.
+
+Optional:
+HDMI switcher, USB switcher
 
 ## Build
 
@@ -129,6 +133,7 @@ cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
 
+# Copy and paste this for natural scrolling
 sudo tee -a /etc/xdg/weston/weston.ini <<'PI'
 [libinput]
 natural-scroll=true
@@ -138,15 +143,15 @@ systemctl start weston
 # in graphical shell now
 sudo mkdir -p /WebKit
 sudo mount /dev/sda1 /WebKit
-git clone --depth 1 --branch main https://github.com/WebKit/WebKit.git
+git clone --depth 1 --branch wpe-2.46 https://github.com/WebPlatformForEmbedded/WPEWebKit.git
 cd /WebKit/WebKit
 mkdir WebKitBuild
-# ... upload archive below
+# ... upload archive to pi from host (instructions below)
 Tools/CISupport/built-product-archive --platform=wpe --release extract
 source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
 Tools/Scripts/run-minibrowser --wpe -P wl
 # In another terminal
-cogctl open https://www.igalia.com/
+/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cogctl open https://browserbench.org
 HERE
 scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
 ```
