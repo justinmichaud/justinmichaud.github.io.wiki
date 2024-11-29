@@ -159,7 +159,7 @@ scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_hi
 On host:
 ```
 # In docker
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON"
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
 # Outside docker
 scp WebKitBuild/release.zip root@raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
