@@ -37,7 +37,12 @@ sudo chmod 777 ~/.cache/yocto -R
 
 Follow the instructions up to Building the image: https://github.com/Igalia/meta-wpe-image
 
-# TODO: what is the sdk toolchain for?
+Alterations:
+```
+YOCTO_RELEASE="nanbield"
+echo "LICENSE_FLAGS_ACCEPTED = \"synaptics-killswitch commercial\"" >> conf/local.conf 
+```
+
 
 
 ### Flashing the image
