@@ -1,16 +1,6 @@
 This is a guide to building an image for the rpi3 / rpi4 to evaluate performance of WPE.
 
-[This build is useful for getting better performance out of the rpi.
-
-![image of desktop setup](https://github.com/justinmichaud/justinmichaud.github.io/blob/master/img/yokto.jpg?raw=true)
-
-https://github.com/Igalia/meta-webkit/wiki/WPE
-
-https://github.com/Igalia/meta-webkit/wiki/PerformanceTips
-
-https://github.com/Igalia/meta-webkit/wiki/RPi
-
-https://github.com/WebKit/WebKit/tree/main/Tools/yocto](https://github.com/Igalia/meta-wpe-image)
+https://github.com/Igalia/meta-wpe-image
 
 ## Hardware
 
@@ -53,18 +43,6 @@ Follow the instructions up to Building the image: https://github.com/Igalia/meta
 ### Flashing the image
 
 ```
-Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --build-image
-Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
-
-
-# outside docker container
-
-# If you built your image on a remote machine, use scp to copy the image to your local machine
-# On pi
-mkdir -p WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image
-# On another machine
-scp arm64:~/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
-
 sudo apt install cloud-guest-util bmap-tools
 
 sudo umount /media/jmichaud/*
@@ -75,17 +53,21 @@ sync
 
 ```
 
-### Updating your WebKit build using scp
+### Flashing to USB stick instead of sd card
+For performance, we are flashing to a USB stick instead of an SD card.
+
+If you have an older pi 3, you need to change `echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt` from a working sd card image first.
+
+Change /boot/cmdline.txt to /dev/sda2, also boot to /dev/sda1 in root/etc/fstab after flashing the image.
+
+### Running WebKit
 On your pi, user is root, there is no password.
 
 We will add these instructions to the bash history first, so that you don't need to type them out.
 
-We also plug in a formatted ext4 USB stick, to mount as /WebKit, for extra storage.
-
 ```
 cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
-chmod +s /bin/bwrap
 
 # Copy and paste this for natural scrolling
 sudo tee -a /etc/xdg/weston/weston.ini <<'PI'
@@ -95,34 +77,9 @@ PI
 
 systemctl start weston
 # in graphical shell now
-sudo mkdir -p /WebKit
-sudo mount /dev/sda1 /WebKit
-git clone --depth 1 --branch wpe-2.46 https://github.com/WebPlatformForEmbedded/WPEWebKit.git
-cd /WebKit/WebKit
-mkdir WebKitBuild
-# ... upload archive to pi from host (instructions below)
-Tools/CISupport/built-product-archive --platform=wpe --release extract
-source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
-Tools/Scripts/run-minibrowser --wpe -P wl
-# In another terminal
-/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cogctl open https://browserbench.org
-HERE
+/usr/bin/cog-fdo-exported-wayland https://wpewebkit.org
 scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
 ```
-
-On host:
-```
-# In docker
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON"
-Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
-# Outside docker
-scp WebKitBuild/release.zip root@raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
-```
-
-### Flashing to USB stick instead of sd card
-If you have an older pi 3, you need to change `echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt` from a working sd card image first.
-
-Change /boot/cmdline.txt to /dev/sda2, also boot to /dev/sda1 in root/etc/fstab after flashing the image.
 
 ### Ubuntu 22.04 users: fsck errors
 If you get errors when flashing your sd card, you can do it from a docker container:
