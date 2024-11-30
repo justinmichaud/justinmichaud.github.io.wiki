@@ -49,17 +49,19 @@ echo "LICENSE_FLAGS_ACCEPTED = \"synaptics-killswitch commercial\"" >> conf/loca
 
 ```
 sudo apt install cloud-guest-util bmap-tools
-
 sudo umount /media/jmichaud/*
-
 export DEVICESDCARD=/dev/mmcblk0
-sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/webkit-dev-ci-tools.*" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
-sync
+
+# TODO boot image
+
+sudo bmaptool copy ./core-image-weston-wpe-raspberrypi4-64-mesa.rootfs.wic.bz2 "${DEVICESDCARD}"
 
 ```
 
 ### Flashing to USB stick instead of sd card
 For performance, we are flashing to a USB stick instead of an SD card.
+
+You should choose based on the write speed of your device. (TODO)
 
 If you have an older pi 3, you need to change `echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt` from a working sd card image first.
 
