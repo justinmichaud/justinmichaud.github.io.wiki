@@ -50,11 +50,13 @@ cat ~/.ssh/config
 Host raspberrypi3
   HostName raspberrypi3
   User root
+  StrictHostKeyChecking no
   UserKnownHostsFile=/dev/null
 
  Host raspberrypi4
   HostName raspberrypi4
   User root
+  StrictHostKeyChecking no
   UserKnownHostsFile=/dev/null
 ```
 
