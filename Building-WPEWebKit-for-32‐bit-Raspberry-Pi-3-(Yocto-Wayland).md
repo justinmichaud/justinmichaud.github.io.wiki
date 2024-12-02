@@ -41,6 +41,23 @@ export SSTATE_DIR="${HOME}/.cache/yocto/sstate"
 export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS} DL_DIR SSTATE_DIR"
 ```
 
+Fix issues with keys changing:
+```
+cat ~/.ssh/config
+```
+
+```
+Host raspberrypi3
+  HostName raspberrypi3
+  User root
+  UserKnownHostsFile=/dev/null
+
+ Host raspberrypi4
+  HostName raspberrypi4
+  User root
+  UserKnownHostsFile=/dev/null
+```
+
 ```
 # Fedora only (SELinux stuff)
 chcon -Rt svirt_sandbox_file_t /WebKit/Yocto/
@@ -175,8 +192,7 @@ If you get errors when flashing your sd card, you can do it from a docker contai
 ```
 /dev/sdb2 has unsupported feature(s): FEATURE_C12
 
-sudo docker run --privileged -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yocto/:/root/Yocto:z -v /WebKit/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-24.04 /bin/bash
-
+sudo docker run --privileged -ti --rm mcr.microsoft.com/devcontainers/base:ubuntu-24.04 /bin/bash
 tune2fs -O ^orphan_file /dev/sdb2
 
 ```
