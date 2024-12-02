@@ -85,7 +85,7 @@ useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
 
 cd /root/Yocto/OpenSource/
 rm -rf WebKitBuild
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON"
 ```
 
 ### Debugging bitbake issues
