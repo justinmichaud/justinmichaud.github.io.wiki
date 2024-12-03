@@ -42,7 +42,7 @@ WEBKIT_DEBUG="MemoryPressure" WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 MALLOC=
 
 Strong ref tracker:
 ```
-JSC_enableStrongRefTracker=1 JSC_logGC=1 JSC_validateOptions=1 JSC_useConcurrentJIT=0 JSC_useConcurrentGC=0 Tools/Scripts/run-minibrowser --debug --gtk https://stv.prd.sky.ch/show/
+JSC_validateOptions=1 JSC_useDollarVM=1 JSC_enableStrongRefTracker=1 JSC_dumpHeapOnLowMemory=0 JSC_useSourceProviderCache=0 JSC_useCodeCache=0 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 Tools/Scripts/run-minibrowser --debug --gtk https://stv.prd.sky.ch/show/
 
 # In the url bar:
 javascript: $vm.gc() | $vm.triggerMemoryPressure()
