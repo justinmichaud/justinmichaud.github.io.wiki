@@ -76,7 +76,7 @@ command script import ~/Development/wk-tools/lldbinit.py
 
 ```
 sudo chmod 777 ~/wkdev-home
-sudo chown jmichaud ~/wkdev-home/Development/
+sudo chown -R jmichaud ~/wkdev-home
 ln -s /home/jmichaud/wkdev-home/Development/ ~
 
 git config --global user.name "Justin Michaud"
@@ -86,6 +86,7 @@ git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
 
 wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
+# TODO: is this needed?
 chcon -Rt svirt_sandbox_file_t ~/wkdev-home
 ```
 
