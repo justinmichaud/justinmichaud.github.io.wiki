@@ -65,7 +65,7 @@ wk-tools: https://github.com/justinmichaud/wk-tools/
 ```
 ~/.bashrc:
 
-source /home/jmichaud/Development/wk-tools/bashrc
+source ~/Development/wk-tools/bashrc
 
 ~/.lldbinit:
 
@@ -97,6 +97,21 @@ sudo restorecon -Rv /etc
 ## Installing VSCodium inside the container
 
 ```
+wkdev-enter
+
+(edit ~/.bashrc, ~/.lldbinit, git config like above)
+# add ubuntu repo: https://vscodium.com/
+sudo apt update && sudo apt install codium
+cp /usr/share/applications/codium.desktop ~
+cp /usr/share/pixmaps/vscodium.png ~ 
+
+# On host:
+mkdir -p  ~/.local/share/applications
+mkdir -p  ~/.local/share/icons
+cp ~/wkdev-home/codium.desktop  ~/.local/share/applications/codium.desktop
+cp ~/wkdev-home/vscodium.png  ~/.local/share/icons
+
+# copy the file, but change exec to: Exec=bash -c "wkdev enter -I -e -- codium %F"
 ```
 
 VSCode config settings to change:
