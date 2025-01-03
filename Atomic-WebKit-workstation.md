@@ -86,6 +86,7 @@ git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
 
 wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
+chcon -Rt svirt_sandbox_file_t ~/wkdev-home
 ```
 
 ### Troubleshooting fstab
