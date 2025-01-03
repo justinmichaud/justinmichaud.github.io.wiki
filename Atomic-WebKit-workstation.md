@@ -32,6 +32,8 @@ $ sudo cat /etc/crypttab
 Development /dev/nvme0n1p3 /var/roothome/wklukskey
 ```
 
+reboot
+
 ```
 mkdir ~/wkdev-home
 mkdir ~/wkdev-home/Development
