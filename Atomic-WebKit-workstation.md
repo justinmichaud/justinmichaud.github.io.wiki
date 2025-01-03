@@ -22,14 +22,12 @@ Inside ~/wkdev-home/Development, we have:
 
 ```
 sudo cryptsetup luksDump /dev/nvme0n1p3
-sudo dd if=/dev/random bs=32 count=1 of=/root/wklukskey
-sudo cryptsetup luksAddKey /dev/nvme0n1p3 /root/wklukskey
 ```
 
 ```
 $ sudo cat /etc/crypttab
 ...
-Development /dev/nvme0n1p3 /var/roothome/wklukskey
+Development /dev/nvme0n1p3
 ```
 
 reboot
