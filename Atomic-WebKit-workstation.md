@@ -153,3 +153,13 @@ Whitespace: trailing
 "terminal.integrated.fontSize": 16
 }
 ```
+
+Then, prepare for building WebKit / JSC:
+```
+build-webkit --debug --gtk --export-compile-commands
+
+source init-debug
+rm -rf WebKitBuild
+sudo apt install libdigest-crc-perl
+jscb
+```
