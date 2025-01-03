@@ -10,9 +10,11 @@ Untested:
 
 ### Separate dev partition
 
-I have an lvm luks-encrypted volume on a separate ssd for my development partition. This allows me to separate my development checkouts / containers from my host system.
+I have an lvm luks-encrypted volume on a separate ssd for my development partition. My main installation is also encrypted using the default drive layout. Both encryption keys are stored on my yubikey, configured to enter the password with a long-press.
 
-We make ~/wkdev-home, the container home folder. Inside it, we mount the dev partition.
+This allows me to separate my development checkouts from my host system.
+
+We make ~/wkdev-home, the container home folder. Inside it, we mount the Development partition.
 
 Inside ~/wkdev-home/Development, we have:
 - DebugVersion/OpenSource (WebKit checkout)
@@ -33,8 +35,11 @@ Development /dev/nvme0n1p3
 reboot
 
 ```
+mkdir ~/tmp
 mkdir ~/wkdev-home
 mkdir ~/wkdev-home/Development
+
+# You can skip this lvm stuff if you use a btrfs volume instead of an lvm volume
 sudo pvscan --devices /dev/mapper/Development
 sudo lvmdevices --adddev /dev/mapper/Development
 sudo lvmdiskscan
@@ -48,6 +53,11 @@ sudo vgchange -ay data # should match the volume group name
 /dev/data/Data /var/home/jmichaud/wkdev-home/Development btrfs defaults 0 0
 ```
 
+For a btrfs volume, use this instead (untested):
+```
+UUID=<FILL IN from cryptsetup luksDump> /var/home/jmichaud/wkdev-home/Development   btrfs   subvol=development,compress=zstd:1,x-systemd.device-timeout=0 0 0
+```
+
 reboot
 
 ## WebKit container
@@ -55,7 +65,7 @@ wk-tools: https://github.com/justinmichaud/wk-tools/
 ```
 ~/.bashrc:
 
-source ~/Development/wk-tools/bashrc
+source /home/jmichaud/Development/wk-tools/bashrc
 
 ~/.lldbinit:
 
@@ -67,7 +77,7 @@ command script import ~/Development/wk-tools/lldbinit.py
 ```
 sudo chmod 777 ~/wkdev-home
 sudo chown jmichaud ~/wkdev-home/Development/
-sudo ln -s ~/wkdev-home/Development/ ~
+ln -s /home/jmichaud/wkdev-home/Development/ ~
 
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
