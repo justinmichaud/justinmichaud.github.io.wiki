@@ -85,20 +85,23 @@ cd ~/Development
 git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
 
-wkdev-create --name wkdev --create-home --home "~/wkdev-home/"
+wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
 ```
 
 ### Troubleshooting fstab
-I messed up the fstab entries, and needed to do the following to fix them:
+I messed up the SELinux labels when modifying the fstab entries, and needed to do the following to fix them. Note that this is a pretty dangerous command for silverblue.
 ```
 sudo restorecon -Rv /etc
 ```
 
-## Installing VSCodium
+## Installing VSCodium inside the container
 
 ```
-VSCode:
+```
 
+VSCode config settings to change:
+- Install clangd plugin
+```
 clangd: -header-insertion=never
 Terminal: scrollback, allow-chords
 Whitespace: trailing
