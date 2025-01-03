@@ -17,7 +17,7 @@ sudo cryptsetup luksAddKey /dev/nvme0n1p3 /root/wklukskey
 ```
 jmichaud@justin-darter-pro:/var/home/jmichaud$ sudo cat /etc/crypttab
 ...
-Development /dev/nvme0n1p3 /root/wklukskey
+Development /dev/nvme0n1p3 /var/roothome/wklukskey
 ```
 
 ```
