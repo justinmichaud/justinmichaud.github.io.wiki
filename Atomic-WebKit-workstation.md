@@ -41,7 +41,7 @@ wk-tools: https://github.com/justinmichaud/wk-tools/
 ```
 ~/.bashrc:
 
-source ~/WebKit/wk-tools/bashrc
+source ~/Development/wk-tools/bashrc
 
 ~/.lldbinit:
 
@@ -51,14 +51,15 @@ command script import ~/Development/wk-tools/lldbinit.py
 ```
 
 ```
+sudo chmod 777 ~/wkdev-home
+sudo chown jmichaud ~/wkdev-home/Development/
+sudo ln -s ~/wkdev-home/Development/ ~
+
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 cd ~/Development
 git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
 
-sudo chmod 777 ~/wkdev-home
-sudo chown jmichaud ~/wkdev-home/Development/
-sudo ln -s ~/wkdev-home/Development/ ~
 wkdev-create --name wkdev --create-home --home "~/wkdev-home/"
 ```
