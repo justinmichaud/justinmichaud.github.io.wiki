@@ -6,6 +6,8 @@ My workstation is running Fedora Silverblue, with the following configuration:
 
 I have an lvm luks-encrypted volume on a separate ssd for my development partition. This allows me to separate my development checkouts / containers from my host system.
 
+We make ~/wkdev-home, the container home folder. Inside it, we mount the dev partition.
+
 ```
 sudo cryptsetup luksDump /dev/nvme0n1p3
 sudo dd if=/dev/random bs=32 count=1 of=/root/wklukskey
@@ -19,6 +21,8 @@ Development /dev/nvme0n1p3 /root/wklukskey
 ```
 
 ```
+mkdir ~/wkdev-home
+mkdir ~/wkdev-home/Development
 sudo pvscan --devices /dev/mapper/Development
 sudo lvmdevices --adddev /dev/mapper/Development
 sudo lvmdiskscan
@@ -29,10 +33,32 @@ sudo vgchange -ay data # should match the volume name
 ```
 /var/home/jmichaud$ cat /etc/fstab
 ...
-/dev/data/Data /var/home/jmichaud/WebKit btrfs defaults 0 0
+/dev/data/Data /var/home/jmichaud/wkdev-home/Development btrfs defaults 0 0
 ```
 
 ## WebKit container
+wk-tools: https://github.com/justinmichaud/wk-tools/
 ```
-cd ~/WebKit/webkit-container-sdk/
+~/.bashrc:
+
+source ~/WebKit/wk-tools/bashrc
+
+~/.lldbinit:
+
+command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py
+command script import ~/Development/wk-tools/lldbinit.py
+
+```
+
+```
+git config --global user.name "Justin Michaud"
+git config --global user.email "jmichaud@igalia.com"
+cd ~/Development
+git clone https://github.com/Igalia/webkit-container-sdk
+cd ~/Development/webkit-container-sdk/
+
+sudo chmod 777 ~/wkdev-home
+sudo chown jmichaud ~/wkdev-home/Development/
+sudo ln -s ~/wkdev-home/Development/ ~
+wkdev-create --name wkdev --create-home --home "~/wkdev-home/"
 ```
