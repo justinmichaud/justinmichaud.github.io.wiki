@@ -1,12 +1,24 @@
 # Intro
 
-My workstation is running Fedora Silverblue, with the following configuration:
+Opinionated guide to setting up Fedora Silverblue with clangd and vscodium, for WebKit development.
+
+Tested:
+- x86_64
+
+Untested:
+- Arm64
 
 ### Separate dev partition
 
 I have an lvm luks-encrypted volume on a separate ssd for my development partition. This allows me to separate my development checkouts / containers from my host system.
 
 We make ~/wkdev-home, the container home folder. Inside it, we mount the dev partition.
+
+Inside ~/wkdev-home/Development, we have:
+- DebugVersion/OpenSource (WebKit checkout)
+- ReleaseVersion/OpenSource
+- wk-tools (my config repo: https://github.com/justinmichaud/wk-tools/)
+- webkit-container-sdk (https://github.com/Igalia/webkit-container-sdk)
 
 ```
 sudo cryptsetup luksDump /dev/nvme0n1p3
@@ -15,7 +27,7 @@ sudo cryptsetup luksAddKey /dev/nvme0n1p3 /root/wklukskey
 ```
 
 ```
-jmichaud@justin-darter-pro:/var/home/jmichaud$ sudo cat /etc/crypttab
+$ sudo cat /etc/crypttab
 ...
 Development /dev/nvme0n1p3 /var/roothome/wklukskey
 ```
@@ -64,7 +76,13 @@ cd ~/Development/webkit-container-sdk/
 wkdev-create --name wkdev --create-home --home "~/wkdev-home/"
 ```
 
-## Various VSCodium configurations
+### Troubleshooting fstab
+I messed up the fstab entries, and needed to do the following to fix them:
+```
+sudo restorecon -Rv /etc
+```
+
+## Installing VSCodium
 
 ```
 VSCode:
