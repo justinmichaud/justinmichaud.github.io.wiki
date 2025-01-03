@@ -39,7 +39,7 @@ sudo pvscan --devices /dev/mapper/Development
 sudo lvmdevices --adddev /dev/mapper/Development
 sudo lvmdiskscan
 sudo vgscan
-sudo vgchange -ay data # should match the volume name
+sudo vgchange -ay data # should match the volume group name
 ```
 
 ```
@@ -47,6 +47,8 @@ sudo vgchange -ay data # should match the volume name
 ...
 /dev/data/Data /var/home/jmichaud/wkdev-home/Development btrfs defaults 0 0
 ```
+
+reboot
 
 ## WebKit container
 wk-tools: https://github.com/justinmichaud/wk-tools/
