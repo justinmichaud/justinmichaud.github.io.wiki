@@ -161,5 +161,7 @@ build-webkit --debug --gtk --export-compile-commands
 source init-debug
 rm -rf WebKitBuild
 sudo apt install libdigest-crc-perl
+# Optional, for KDE
+sudo apt install kwallet-cli
 jscb
 ```
