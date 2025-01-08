@@ -165,3 +165,13 @@ sudo apt install libdigest-crc-perl
 sudo apt install kwallet-cli
 jscb
 ```
+
+### TODO
+
+- Add this to install script
+
+Clang (to get lldb python scripts working):
+```
+sudo apt install lsb-release wget software-properties-common gnupg
+sudo bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
+```
