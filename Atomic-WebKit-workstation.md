@@ -173,5 +173,7 @@ jscb
 Clang (to get lldb python scripts working):
 ```
 sudo apt install lsb-release wget software-properties-common gnupg
-sudo bash -c "$(wget -O - https://apt.llvm.org/llvm.sh)"
+wget -O - https://apt.llvm.org/llvm.sh
+sudo llvm.sh 19
+sudo ln -s /usr/lib/llvm-19/lib/liblldb.so.1 /usr/lib/llvm-19/lib/liblldb.so
 ```
