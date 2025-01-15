@@ -5,3 +5,8 @@ git log --since="Dec 17 2024" --oneline --reverse -- Source/JavaScriptCore > ../
 awk '{print $1}' ../commits.txt | git cherry-pick --stdin
 
 ```
+
+Optional strategy:
+```
+--keep-redundant-commits -X ours
+```
