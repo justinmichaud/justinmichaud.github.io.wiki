@@ -143,6 +143,15 @@ sudo restorecon -Rv /etc
 
 ### Running ARMhf container on ARM64
 
+```
+# Only required for testing on intel
+rpm-ostree install distrobox
+distrobox create -n box
+distrobox enter box
+sudo dnf install qemu-user-static
+podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+```
+
 (TODO)
 In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation:
 
