@@ -112,14 +112,8 @@ cd ~/Development/webkit-container-sdk/
 ```
 
 ```
-wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
+wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/" --attach
 chcon -Rt svirt_sandbox_file_t ~/wkdev-home # TODO: is this needed?
-```
-
-### Troubleshooting fstab
-I messed up the SELinux labels when modifying the fstab entries, and needed to do the following to fix them. Note that this is a pretty dangerous command for silverblue.
-```
-sudo restorecon -Rv /etc
 ```
 
 ## Build WebKit/JSC
@@ -139,4 +133,18 @@ jscb
 
 # Tools work too:
 python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
+```
+
+### Troubleshooting fstab
+I messed up the SELinux labels when modifying the fstab entries, and needed to do the following to fix them. Note that this is a pretty dangerous command for silverblue.
+```
+sudo restorecon -Rv /etc
+```
+
+### Running ARMhf container on ARM64
+
+In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation:
+
+```
+TODO
 ```
