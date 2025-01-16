@@ -165,6 +165,13 @@ cgroup_manager = "cgroupfs"
 events_logger="file"
 EOF
 
+sudo mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc
+sudo systemctl unmask systemd-binfmt
+sudo systemctl restart systemd-binfmt
+
+systemctl status systemd-binfmt.service
+ls /proc/sys/fs/binfmt_misc
+
 sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # pick the docker.io image
 
