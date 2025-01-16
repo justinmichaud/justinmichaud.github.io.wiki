@@ -147,7 +147,7 @@ sudo restorecon -Rv /etc
 # Only required for testing on intel
 rpm-ostree install distrobox
 # https://github.com/89luca89/distrobox/blob/main/docs/useful_tips.md#using-podman-inside-a-distrobox
-distrobox create -n box --additional-packages "podman crun" --unshare-all
+distrobox create -i ubuntu:22.04 --init --additional-packages "systemd libpam-systemd pipewire-audio-client-libraries podman crun" --unshare-all -n box
 distrobox enter box
 
 sudo usermod --add-subuids 10000-65536 $USER
@@ -165,12 +165,11 @@ cgroup_manager = "cgroupfs"
 events_logger="file"
 EOF
 
-sudo dnf install qemu-user-static -y
 sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # pick the docker.io image
 
 # Test it out
-podman run --platform linux/arm64 -it ubunt
+sudo podman run --platform linux/arm64 -it ubuntu
 ```
 
 (TODO)
