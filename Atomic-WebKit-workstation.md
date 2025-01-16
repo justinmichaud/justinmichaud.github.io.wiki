@@ -68,6 +68,13 @@ UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0   /var/home/jmichaud/wkdev-home/Develo
 
 ```
 sudo systemctl daemon-reload
+sudo mount -a -v # ensure everything is working
+
+# Fixes SELinux relabeling warnings
+sudo restorecon -Rv /var/home/jmichaud/wkdev-home/Development > /dev/null
+sudo umount /var/home/jmichaud/wkdev-home/Development 
+sudo mount -a -v
+
 reboot
 ```
 
@@ -106,8 +113,7 @@ cd ~/Development/webkit-container-sdk/
 
 ```
 wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
-# TODO: is this needed?
-chcon -Rt svirt_sandbox_file_t ~/wkdev-home
+chcon -Rt svirt_sandbox_file_t ~/wkdev-home # TODO: is this needed?
 ```
 
 ### Troubleshooting fstab
