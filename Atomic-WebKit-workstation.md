@@ -147,7 +147,7 @@ sudo restorecon -Rv /etc
 # Only required for testing on intel
 rpm-ostree install distrobox
 # https://github.com/89luca89/distrobox/blob/main/docs/useful_tips.md#using-podman-inside-a-distrobox
-distrobox create -i docker.io/almalinux/8-init --init --name box
+distrobox create --init --additional-packages "podman crun systemd" --name box --unshare-all
 distrobox enter box
 
 sudo usermod --add-subuids 10000-65536 $USER
