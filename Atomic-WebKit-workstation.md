@@ -39,6 +39,7 @@ reboot
 mkdir ~/tmp
 mkdir ~/wkdev-home
 mkdir ~/wkdev-home/Development
+mkdir ~/wkdev-home/tmp
 ```
 
 ```
@@ -70,18 +71,24 @@ reboot
 
 ## WebKit container
 ```
+git config --global user.name "Justin Michaud"
+git config --global user.email "jmichaud@igalia.com"
+
 tee ~/wkdev-home/.wkdev-firstrun << HERE
 echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
 echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
 echo "command script import ~/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
+
+git config --global user.name "Justin Michaud"
+git config --global user.email "jmichaud@igalia.com"
+
+cp -r /host/home/jmichaud/.ssh ~/.ssh
 HERE
 
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
 ln -s /home/jmichaud/wkdev-home/Development/ ~
 
-git config --global user.name "Justin Michaud"
-git config --global user.email "jmichaud@igalia.com"
 cd ~/Development
 git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
