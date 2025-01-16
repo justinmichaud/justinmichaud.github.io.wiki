@@ -69,11 +69,8 @@ sudo systemctl daemon-reload
 reboot
 ```
 
-## WebKit container
+## WebKit container with VSCode
 ```
-git config --global user.name "Justin Michaud"
-git config --global user.email "jmichaud@igalia.com"
-
 tee ~/wkdev-home/.wkdev-firstrun << HERE
 echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
 echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
@@ -91,6 +88,11 @@ sudo apt install kwallet-cli
 HERE
 
 chmod +x ~/wkdev-home/.wkdev-firstrun
+```
+
+```
+git config --global user.name "Justin Michaud"
+git config --global user.email "jmichaud@igalia.com"
 
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
@@ -99,7 +101,9 @@ ln -s /home/jmichaud/wkdev-home/Development/ ~
 cd ~/Development
 git clone https://github.com/Igalia/webkit-container-sdk
 cd ~/Development/webkit-container-sdk/
+```
 
+```
 wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
 # TODO: is this needed?
 chcon -Rt svirt_sandbox_file_t ~/wkdev-home
