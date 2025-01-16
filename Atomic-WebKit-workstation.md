@@ -83,6 +83,11 @@ git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
 cp -r /host/home/jmichaud/.ssh ~/.ssh
+
+# Optional, for KDE
+sudo apt install kwallet-cli
+
+/wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes
 HERE
 
 sudo chmod 777 ~/wkdev-home
@@ -104,19 +109,15 @@ I messed up the SELinux labels when modifying the fstab entries, and needed to d
 sudo restorecon -Rv /etc
 ```
 
-## Installing VSCodium inside the container
+## Build WebKit/JSC
 
 ```
-wkdev-enter
-/wkdev-sdk/scripts/container-only/wkdev-setup-vscode
+wkdev-enter # Or use the VSCode terminal
 
-# Optional, for KDE
-sudo apt install kwallet-cli
-```
-
-Then, prepare for building WebKit / JSC:
-```
+# WebKit
 build-webkit --debug --gtk --export-compile-commands
+
+# JSCOnly with my helpers
 
 source init-debug
 rm -rf WebKitBuild
