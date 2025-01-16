@@ -10,9 +10,9 @@ Untested:
 
 ### Separate dev partition
 
-I have an lvm luks-encrypted volume on a separate ssd for my development partition. My main installation is also encrypted using the default drive layout. Both encryption keys are stored on my yubikey, configured to enter the password with a long-press.
+I have an luks-encrypted btrfs volume called ~/Development, alongside my main installation. The passphrase is stored on my yubikey, configured to enter the password with a long-press.
 
-This allows me to separate my development checkouts from my host system.
+This allows me to separate my development checkouts from my host system, as well as to add permission masking if need-be (for Yocto container stuff).
 
 We make ~/wkdev-home, the container home folder. Inside it, we mount the Development partition.
 
@@ -29,7 +29,8 @@ sudo cryptsetup luksDump /dev/nvme0n1p3
 ```
 $ sudo cat /etc/crypttab
 ...
-Development /dev/nvme0n1p3
+# One for each partition, main and development
+luks-0c41c49d-a0b8-4413-bb33-176c1c6e28b0 UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0 none discard
 ```
 
 reboot
@@ -38,43 +39,43 @@ reboot
 mkdir ~/tmp
 mkdir ~/wkdev-home
 mkdir ~/wkdev-home/Development
-
-# You can skip this lvm stuff if you use a btrfs volume instead of an lvm volume
-sudo pvscan --devices /dev/mapper/Development
-sudo lvmdevices --adddev /dev/mapper/Development
-sudo lvmdiskscan
-sudo vgscan
-sudo vgchange -ay data # should match the volume group name
 ```
 
 ```
-/var/home/jmichaud$ cat /etc/fstab
+$ cat /etc/fstab
 ...
-/dev/data/Data /var/home/jmichaud/wkdev-home/Development btrfs defaults 0 0
+#
+# /etc/fstab
+# Created by anaconda on Thu Jan  2 19:41:11 2025
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+UUID=dde61cfe-192d-416c-a72f-e8854f653b30   /                                           btrfs   subvol=root,compress=zstd:1,x-systemd.device-timeout=0   0 0 
+UUID=f70979e4-ed32-4a61-baea-3cc82e301cb8   /boot                                       ext4    defaults                                                 1 2 
+UUID=9763-FC29                              /boot/efi                                   vfat    umask=0077,shortname=winnt                               0 2 
+UUID=dde61cfe-192d-416c-a72f-e8854f653b30   /var                                        btrfs   subvol=var,compress=zstd:1,x-systemd.device-timeout=0    0 0 
+UUID=dde61cfe-192d-416c-a72f-e8854f653b30   /home                                       btrfs   subvol=home,compress=zstd:1,x-systemd.device-timeout=0   0 0 
+
+UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0   /var/home/jmichaud/wkdev-home/Development   btrfs   nofail                                                   0 0 
 ```
 
-For a btrfs volume, use this instead (untested):
 ```
-UUID=<FILL IN from cryptsetup luksDump> /var/home/jmichaud/wkdev-home/Development   btrfs   subvol=development,compress=zstd:1,x-systemd.device-timeout=0 0 0
-```
-
+sudo systemctl daemon-reload
 reboot
+```
 
 ## WebKit container
-wk-tools: https://github.com/justinmichaud/wk-tools/
 ```
-~/.bashrc:
+tee ~/wkdev-home/.wkdev-firstrun << HERE
+echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
+echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
+echo "command script import ~/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
+HERE
 
-source ~/Development/wk-tools/bashrc
-
-~/.lldbinit:
-
-command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py
-command script import ~/Development/wk-tools/lldbinit.py
-
-```
-
-```
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
 ln -s /home/jmichaud/wkdev-home/Development/ ~
@@ -100,58 +101,10 @@ sudo restorecon -Rv /etc
 
 ```
 wkdev-enter
+/wkdev-sdk/scripts/container-only/wkdev-setup-vscode
 
-(edit ~/.bashrc, ~/.lldbinit, git config like above)
-# add ubuntu repo: https://vscodium.com/
-sudo apt update && sudo apt install codium
-cp /usr/share/applications/codium.desktop ~
-cp /usr/share/pixmaps/vscodium.png ~ 
-
-# On host:
-mkdir -p  ~/.local/share/applications
-mkdir -p  ~/.local/share/icons
-cp ~/wkdev-home/codium.desktop  ~/.local/share/applications/codium.desktop
-cp ~/wkdev-home/vscodium.png  ~/.local/share/icons
-
-# copy the file, but change exec to: Exec=bash -c "wkdev enter -I -e -- codium %F"
-```
-
-VSCode config settings to change:
-- Install clangd plugin
-```
-clangd: -header-insertion=never
-Terminal: scrollback, allow-chords
-Whitespace: trailing
-
-{
-    "workbench.colorTheme": "Visual Studio Light",
-    "clangd.arguments": [
-        "-header-insertion=never"
-    ],
-    "security.workspace.trust.untrustedFiles": "open",
-    "vim.useCtrlKeys": false,
-    "window.menuBarVisibility": "toggle",
-    "editor.renderWhitespace": "trailing",
-    "editor.experimentalWhitespaceRendering": "off",
-    "workbench.colorCustomizations": {
-    "editorWhitespace.foreground": "#FF0000", 
-    "editorWhitespace.background": "#FF0000"
-},
-"diffEditor.maxComputationTime": 0,
-"sync.gist": "0f31e19fcd459e25cd9ee04284d2f2a0",
-"editor.minimap.enabled": false,
-"terminal.integrated.allowChords": false,
-"editor.accessibilitySupport": "off",
-"workbench.startupEditor": "none",
-"terminal.integrated.cursorStyle": "line",
-"terminal.integrated.localEchoLatencyThreshold": 0,
-"terminal.integrated.localEchoEnabled": "on",
-"workbench.activityBar.location": "bottom",
-"terminal.integrated.scrollback": 100000,
-"editor.fontSize": 18,
-"debug.console.fontSize": 0,
-"terminal.integrated.fontSize": 16
-}
+# Optional, for KDE
+sudo apt install kwallet-cli
 ```
 
 Then, prepare for building WebKit / JSC:
@@ -160,21 +113,9 @@ build-webkit --debug --gtk --export-compile-commands
 
 source init-debug
 rm -rf WebKitBuild
-sudo apt install libdigest-crc-perl
-# Optional, for KDE
-sudo apt install kwallet-cli
+
 jscb
-```
 
-### TODO
-
-- Add this to install script
-
-Clang (to get lldb python scripts working):
-```
-sudo apt install lsb-release wget software-properties-common gnupg
-wget -O - https://apt.llvm.org/llvm.sh
-sudo llvm.sh 19
-sudo ln -s /usr/lib/llvm-19/lib/liblldb.so.1 /usr/lib/llvm-19/lib/liblldb.so
-PYTHONPATH=/usr/lib/llvm-19/lib/python3.12/site-packages/ python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
+# Tools work too:
+python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
 ```
