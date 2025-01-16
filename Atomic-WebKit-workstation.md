@@ -81,9 +81,6 @@ git config --global user.email "jmichaud@igalia.com"
 
 cp -r /host/home/jmichaud/.ssh ~/.ssh
 
-# Optional, for KDE
-sudo apt install kwallet-cli
-
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes
 HERE
 
