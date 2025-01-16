@@ -146,10 +146,28 @@ sudo restorecon -Rv /etc
 ```
 # Only required for testing on intel
 rpm-ostree install distrobox
-distrobox create -n box
-distrobox enter box
-sudo dnf install qemu-user-static
-podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+# https://github.com/89luca89/distrobox/blob/main/docs/useful_tips.md#using-podman-inside-a-distrobox
+distrobox create -n box --additional-packages "podman crun" --unshare-all
+distrobox enter box -r
+
+sudo usermod --add-subuids 10000-65536 $USER
+sudo usermod --add-subgids 10000-65536 $USER
+cat << EOF | sudo tee /etc/containers/containers.conf
+[containers]
+netns="host"
+userns="host"
+ipcns="host"
+utsns="host"
+cgroupns="host"
+log_driver = "k8s-file"
+[engine]
+cgroup_manager = "cgroupfs"
+events_logger="file"
+EOF
+
+sudo dnf install qemu-user-static -y
+sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+# pick the docker.io image
 ```
 
 (TODO)
