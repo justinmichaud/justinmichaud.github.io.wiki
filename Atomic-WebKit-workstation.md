@@ -148,7 +148,7 @@ sudo restorecon -Rv /etc
 rpm-ostree install distrobox
 # https://github.com/89luca89/distrobox/blob/main/docs/useful_tips.md#using-podman-inside-a-distrobox
 distrobox create -n box --additional-packages "podman crun" --unshare-all
-distrobox enter box -r
+distrobox enter box
 
 sudo usermod --add-subuids 10000-65536 $USER
 sudo usermod --add-subgids 10000-65536 $USER
@@ -168,12 +168,15 @@ EOF
 sudo dnf install qemu-user-static -y
 sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # pick the docker.io image
+
+# Test it out
+podman run --platform linux/arm64 -it ubunt
 ```
 
 (TODO)
 In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation:
 
 ```
-wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
 wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
 ```
