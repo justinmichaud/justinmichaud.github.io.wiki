@@ -24,19 +24,20 @@ Inside ~/wkdev-home/Development, we have:
 
 ```
 blkid
-sudo cryptsetup luksDump /dev/sda3
+sudo cryptsetup luksDump /dev/sda4
 ```
 
 ```
 $ sudo cat /etc/crypttab
 ...
-# One for each partition, main and development
-luks-0c41c49d-a0b8-4413-bb33-176c1c6e28b0 UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0 none discard
+# One for each partition, main and development. This uuid matches luksDump.
+luks-cb2b40ef-44c2-4bab-94f7-bda5487b9d15 UUID=luks-cb2b40ef-44c2-4bab-94f7-bda5487b9d15 none discard
 ```
 
-reboot
-
 ```
+sudo cryptsetup luksOpen /dev/sda4 luks-cb2b40ef-44c2-4bab-94f7-bda5487b9d15
+sudo blkid # This uuid (for the /dev/mapper/luks-luks-cb2b40ef-44c2-4bab-94f7-bda5487b9d15) is what you use for fstab
+
 mkdir ~/tmp
 mkdir ~/wkdev-home
 mkdir ~/wkdev-home/Development
@@ -62,7 +63,7 @@ UUID=9763-FC29                              /boot/efi                           
 UUID=dde61cfe-192d-416c-a72f-e8854f653b30   /var                                        btrfs   subvol=var,compress=zstd:1,x-systemd.device-timeout=0    0 0 
 UUID=dde61cfe-192d-416c-a72f-e8854f653b30   /home                                       btrfs   subvol=home,compress=zstd:1,x-systemd.device-timeout=0   0 0 
 
-UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0   /var/home/jmichaud/wkdev-home/Development   btrfs   nofail                                                   0 0 
+UUID=0c41c49d-a0b8-4413-bb33-176c1c6e28b0   /var/home/jmichaud/wkdev-home/Development   btrfs   nofail,x-systemd.device-timeout=0                                                   0 0 
 ```
 
 ```
