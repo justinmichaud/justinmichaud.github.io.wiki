@@ -94,6 +94,8 @@ chmod +x ~/wkdev-home/.wkdev-firstrun
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
+echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
+
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
 ln -s /home/jmichaud/wkdev-home/Development/ ~
