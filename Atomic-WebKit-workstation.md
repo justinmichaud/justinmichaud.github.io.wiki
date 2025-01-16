@@ -90,6 +90,8 @@ sudo apt install kwallet-cli
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes
 HERE
 
+chmod +x ~/wkdev-home/.wkdev-firstrun
+
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
 ln -s /home/jmichaud/wkdev-home/Development/ ~
