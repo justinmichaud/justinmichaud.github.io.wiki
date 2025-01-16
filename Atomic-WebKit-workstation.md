@@ -23,7 +23,8 @@ Inside ~/wkdev-home/Development, we have:
 - webkit-container-sdk (https://github.com/Igalia/webkit-container-sdk)
 
 ```
-sudo cryptsetup luksDump /dev/nvme0n1p3
+blkid
+sudo cryptsetup luksDump /dev/sda3
 ```
 
 ```
