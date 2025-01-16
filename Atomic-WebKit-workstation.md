@@ -177,6 +177,7 @@ sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 # Test it out
 sudo podman run --platform linux/arm64 -it ubuntu
+uname -a
 ```
 
 ### Running another arch (native or qemu)
