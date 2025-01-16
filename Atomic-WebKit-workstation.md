@@ -141,7 +141,7 @@ I messed up the SELinux labels when modifying the fstab entries, and needed to d
 sudo restorecon -Rv /etc
 ```
 
-### Running ARMhf container on ARM64
+### Running other architectures via QEMU
 
 ```
 # Only required for testing on intel
@@ -172,8 +172,9 @@ sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 sudo podman run --platform linux/arm64 -it ubuntu
 ```
 
+### Running another arch (native or qemu)
 (TODO)
-In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation:
+In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation. This should also work with qemu.
 
 ```
 sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
