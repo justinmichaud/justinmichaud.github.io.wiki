@@ -143,8 +143,10 @@ sudo restorecon -Rv /etc
 
 ### Running ARMhf container on ARM64
 
+(TODO)
 In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation:
 
 ```
-TODO
+wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
 ```
