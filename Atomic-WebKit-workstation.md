@@ -179,7 +179,7 @@ sudo rpm --restore shadow-utils
 ```
 
 ```
-sudo rpm-ostree install qemu qemu-kvm gnome-boxes
+sudo rpm-ostree install qemu-user-static # qemu qemu-kvm gnome-boxes
 podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 # Test it out
