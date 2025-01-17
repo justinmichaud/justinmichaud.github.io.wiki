@@ -171,6 +171,9 @@ source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RU
 Tools/Scripts/run-minibrowser --wpe -P wl
 # In another terminal
 /WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cogctl open https://browserbench.org
+
+# Alternatively, for debugging
+JSC_validateOptions=1 WEBKIT_EXEC_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/bin WEBKIT_INJECTED_BUNDLE_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib LD_LIBRARY_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib COG_MODULEDIR=/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform /WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog --enable-write-console-messages-to-stdout=1 open https://jacobdeichert.github.io/wasm-astar/
 HERE
 scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
 ```
