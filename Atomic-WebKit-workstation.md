@@ -175,6 +175,8 @@ ls /proc/sys/fs/binfmt_misc
 sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # pick the docker.io image
 
+sudo rpm --restore shadow-utils
+
 # Test it out
 sudo podman run --platform linux/arm64 -it ubuntu
 uname -a
@@ -185,6 +187,7 @@ uname -a
 In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation. This should also work with qemu.
 
 ```
-sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
-wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
+# Maybe need: sudo WKDEV_SDK=`pwd` 
+./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
 ```
