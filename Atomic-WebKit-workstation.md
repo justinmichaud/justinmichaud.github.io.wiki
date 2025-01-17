@@ -141,65 +141,43 @@ I messed up the SELinux labels when modifying the fstab entries, and needed to d
 sudo restorecon -Rv /etc
 ```
 
-### Running other architectures via QEMU
-
-```
-# Only required for testing on intel
-rpm-ostree install distrobox
-# https://github.com/89luca89/distrobox/blob/main/docs/useful_tips.md#using-podman-inside-a-distrobox
-distrobox create --init --additional-packages "podman crun systemd" --name box --unshare-all
-distrobox enter box
-
-sudo usermod --add-subuids 10000-65536 $USER
-sudo usermod --add-subgids 10000-65536 $USER
-cat << EOF | sudo tee /etc/containers/containers.conf
-[containers]
-netns="host"
-userns="host"
-ipcns="host"
-utsns="host"
-cgroupns="host"
-log_driver = "k8s-file"
-[engine]
-cgroup_manager = "cgroupfs"
-events_logger="file"
-EOF
-
-sudo mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc
-sudo systemctl unmask systemd-binfmt
-sudo systemctl restart systemd-binfmt
-
-systemctl status systemd-binfmt.service
-ls /proc/sys/fs/binfmt_misc
-
-sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
-# pick the docker.io image
-
-sudo rpm --restore shadow-utils
-```
+### Running other architectures via QEMU (i.e: armv7 or arm64 on intel)
 
 ```
 sudo rpm-ostree install qemu-user-static # qemu qemu-kvm gnome-boxes
-podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+systemctl status systemd-binfmt.service
+ls /proc/sys/fs/binfmt_misc
+
+# podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 # Test it out
-sudo podman run --platform linux/arm64 -it ubuntu
+sudo podman run --arch armhf -it ubuntu
 uname -a
 ```
 
-### Running another arch (native or qemu)
-(TODO)
-In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation. This should also work with qemu.
+### Running another arch natively (armv7 on arm64)
+In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation.
+TODO
+
+### Building custom sdk container for another arch
+
+If there isn't already an image for your platform, you can build one:
 
 ``` 
-sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
 
 # > 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492
 
-sudo podman push 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 dir:/tmp/armtestimg
-podman pull dir:/tmp/armtestimg
 podman image tag 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 jmichaud/wkdev-sdk:armtest
 podman ls
 
 WKDEV_SDK_CONTAINER_REGISTRY="localhost" WKDEV_SDK_CONTAINER_REGISTRY_USER_NAME="jmichaud" ./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag armtest --verbose
+```
+
+### Misc. podman notes
+
+Moving image to/from root or to/from another computer
+```
+sudo podman push 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 dir:/tmp/armtestimg
+podman pull dir:/tmp/armtestimg
 ```
