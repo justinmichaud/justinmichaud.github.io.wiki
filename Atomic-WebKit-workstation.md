@@ -191,5 +191,10 @@ sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mod
 
 # > 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492
 
-./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
+sudo podman push 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 dir:/tmp/armtestimg
+podman pull dir:/tmp/armtestimg
+podman image tag 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 armtest:0
+podman ls
+
+WKDEV_SDK_CONTAINER_REGISTRY="localhost" WKDEV_SDK_CONTAINER_REGISTRY_USER_NAME="armtest" ./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag 0 --verbose
 ```
