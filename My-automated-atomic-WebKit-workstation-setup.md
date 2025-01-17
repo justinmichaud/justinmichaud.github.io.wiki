@@ -1,6 +1,6 @@
 # Intro
 
-Opinionated guide to setting up Fedora Silverblue with clangd and vscodium, for WebKit development.
+Opinionated guide to setting up Fedora Silverblue with clangd and vscodium, for WebKit development, as quickly and repeatably as possible.
 
 Tested:
 - x86_64
@@ -12,14 +12,14 @@ Untested:
 
 I have an luks-encrypted btrfs volume called ~/Development, alongside my main installation. The passphrase is stored on my yubikey, configured to enter the password with a long-press.
 
-This allows me to separate my development checkouts from my host system, as well as to add permission masking if need-be (for Yocto container stuff).
+This allows me to separate my development checkouts from my host system, as well as to add permission masking if need-be (for Yocto container stuff) in the future.
 
 We make ~/wkdev-home, the container home folder. Inside it, we mount the Development partition.
 
 Inside ~/wkdev-home/Development, we have:
 - DebugVersion/OpenSource (WebKit checkout)
 - ReleaseVersion/OpenSource
-- wk-tools (my config repo: https://github.com/justinmichaud/wk-tools/)
+- wk-tools (my config repo, mostly for JSCOnly development: https://github.com/justinmichaud/wk-tools/)
 - webkit-container-sdk (https://github.com/Igalia/webkit-container-sdk)
 
 ```
@@ -161,16 +161,20 @@ TODO
 
 ### Building custom sdk container for another arch
 
-If there isn't already an image for your platform, you can build one:
+If there isn't already an image for your target platform, you can build one:
 
 ``` 
 ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
 
-# > 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492
+# > 817a7fbafe7ccbd32f766778bbedb9aa17aa70dcf8feeb6f17ea45d47810a257
 
-podman image tag 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 jmichaud/wkdev-sdk:armtest
-podman ls
+podman image tag 817a7fbafe7ccbd32f766778bbedb9aa17aa70dcf8feeb6f17ea45d47810a257 jmichaud/wkdev-sdk:armtest
 
+# Test it
+podman images
+podman run --arch arm -it localhost/jmichaud/wkdev-sdk:armtest
+
+# Now create the container
 WKDEV_SDK_CONTAINER_REGISTRY="localhost" WKDEV_SDK_CONTAINER_REGISTRY_USER_NAME="jmichaud" ./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag armtest --verbose
 ```
 
