@@ -176,6 +176,11 @@ sudo podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # pick the docker.io image
 
 sudo rpm --restore shadow-utils
+```
+
+```
+sudo rpm-ostree install qemu qemu-kvm gnome-boxes
+podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 # Test it out
 sudo podman run --platform linux/arm64 -it ubuntu
