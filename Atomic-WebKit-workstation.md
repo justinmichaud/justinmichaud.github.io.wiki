@@ -186,8 +186,10 @@ uname -a
 (TODO)
 In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation. This should also work with qemu.
 
-```
-# Maybe need: sudo WKDEV_SDK=`pwd` 
-./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+``` 
+sudo WKDEV_SDK=`pwd` ./scripts/host-only/wkdev-sdk-bakery --name wkdev-sdk --mode build --arch arm --tag "armtest" --verbose
+
+# > 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492
+
 ./scripts/host-only/wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/wkdev-home-32/" --arch "arm" --tag "armtest" --verbose
 ```
