@@ -170,6 +170,11 @@ If there isn't already an image for your target platform, you can build one:
 
 podman image tag 817a7fbafe7ccbd32f766778bbedb9aa17aa70dcf8feeb6f17ea45d47810a257 jmichaud/wkdev-sdk:armtest
 
+# Debug issues:
+# See "STEP X ... 73761c3b5d9" before failure, run:
+podman run --pids-limit -1 -it 73761c3b5d9 /bin/bash
+# Then manually follow the Containerfile step that failed.
+
 # Test it
 podman images
 podman run --arch arm -it localhost/jmichaud/wkdev-sdk:armtest
