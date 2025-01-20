@@ -27,11 +27,16 @@ HDMI switcher, USB switcher
 
 ## Build
 
-Checkout upstream WebKit, wpe-2.46 branch. My WebKit checkout is located at /WebKit/ on my laptop running Fedora.
+Checkout upstream WebKit, wpe-2.46 branch. My WebKit checkout is located at ~/Development/ (see workstation setup guide).
+
+All of this is done inside the webkit container sdk:
+```
+wkdev-enter
+```
 
 (Caching): 
 ```
-cat yoctobashrc
+cat ~/.bashrc
 ```
 
 ```
@@ -61,50 +66,9 @@ Host raspberrypi3
 ```
 
 ```
-# Fedora only (SELinux stuff)
-chcon -Rt svirt_sandbox_file_t /WebKit/Yocto/
-chcon -Rt svirt_sandbox_file_t /WebKit/yoctobashrc
-
-sudo docker run -ti --rm -v /WebKit/cache/yocto:/root/.cache/yocto:z -v /WebKit/Yocto/:/root/Yocto:z -v /WebKit/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
-
-# Confirm everything is her
-ls /root/.cache/yocto/
-ls /root/Yocto/OpenSource/
-cat /root/.bashrc
-echo $DL_DIR
-
-git config --global user.email "no" && git config --global user.name "no" && apt update && apt install -y \
-    	gawk \
-    	wget \
-    	git-core \
-    	subversion \
-    	diffstat \
-    	unzip \
-    	sysstat \
-    	texinfo \
-    	build-essential \
-    	chrpath \
-    	socat \
-    	python3 \
-    	python3-pip \
-    	python3-pexpect \
-    	xz-utils  \
-    	locales \
-    	cpio \
-    	iputils-ping \
-    	python3-git \
-    	python3-jinja2 \
-    	python3-virtualenv \
-    	lz4 \
-    	zstd \
-    	file \
-        cmake
-
-useradd user -d /root && chown -R user /root && sudo -i -u user /bin/bash
-
-cd /root/Yocto/OpenSource/
+cd ~/Development/Yocto/OpenSource/
 rm -rf WebKitBuild
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON"
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=ON -DENABLE_WPE_PLATFORM=OFF"
 ```
 
 ### Debugging bitbake issues
@@ -122,13 +86,14 @@ Tools/Scripts/cross-toolchain-helper --cross-target=rpi3-32bits-mesa --build-ima
 Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
 
 
-# outside docker container
+# outside container
 
 # If you built your image on a remote machine, use scp to copy the image to your local machine
+
 # On pi
 mkdir -p WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image
 # On another machine
-scp arm64:~/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
+scp arm64:~/Development/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/* /WebKit/WebKit/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/
 
 sudo apt install cloud-guest-util bmap-tools
 
