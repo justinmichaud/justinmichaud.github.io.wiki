@@ -152,7 +152,8 @@ ls /proc/sys/fs/binfmt_misc
 
 # Test it out
 sudo podman run --arch armhf -it ubuntu
-uname -a
+uname -a # Might match host kernel, if not using qemu
+getconf LONG_BIT # Should be 32
 ```
 
 ### Running another arch natively (armv7 on arm64)
