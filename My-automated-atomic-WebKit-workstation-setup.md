@@ -81,6 +81,7 @@ reboot
 ## WebKit container with VSCode
 ```
 tee ~/wkdev-home/.wkdev-firstrun << HERE
+#!/bin/bash
 echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
 echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
 echo "command script import ~/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
