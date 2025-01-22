@@ -112,8 +112,9 @@ cd ~/Development/webkit-container-sdk/
 ```
 
 ```
-wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/" --attach
+wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
 chcon -Rt svirt_sandbox_file_t ~/wkdev-home # TODO: is this needed?
+wkdev-enter --name wkdev
 ```
 
 ## Build WebKit/JSC
