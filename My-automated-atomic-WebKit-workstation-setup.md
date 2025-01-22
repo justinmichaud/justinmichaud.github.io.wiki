@@ -80,15 +80,17 @@ reboot
 
 ## Apps and settings
 - Kapow
-- VSCode
 - Firefox, Chrome
 - Input leap
 
 Settings:
-- Hostname
-- Natural scroll
-- Workspace shortcut
-- Search shortcut
+```
+cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
+cp -R ~/Development/wk-tools/configs/ssh/* ~/.ssh
+
+# SSH key with security key
+ssh-keygen -t ed25519-sk -C "jmichaud@igalia.com"
+```
 
 ## WebKit container with VSCode
 ```
@@ -114,6 +116,7 @@ git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
 echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
+cp /home/jmichaud/Development/wk-tools/configs/.lldbinit ~/.lldbinit
 
 sudo chmod 777 ~/wkdev-home
 sudo chown -R jmichaud ~/wkdev-home
