@@ -78,6 +78,14 @@ sudo mount -a -v
 reboot
 ```
 
+## Helpful apps
+- Kapow
+- VSCode
+- Firefox, Chrome
+
+## KDE config
+TODO
+
 ## WebKit container with VSCode
 ```
 tee ~/wkdev-home/.wkdev-firstrun << HERE
