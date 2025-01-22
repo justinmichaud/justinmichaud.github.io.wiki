@@ -82,6 +82,7 @@ reboot
 - Kapow
 - VSCode
 - Firefox, Chrome
+- kdiff3
 
 ## KDE config
 TODO
