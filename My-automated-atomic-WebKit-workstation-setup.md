@@ -78,14 +78,9 @@ sudo mount -a -v
 reboot
 ```
 
-## Apps and settings
-- Kapow
-- Firefox, Chrome
-- Input leap
-
 Settings:
 ```
-cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
+cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh && ./apps.sh
 cp -R ~/Development/wk-tools/configs/ssh/* ~/.ssh
 
 # SSH key with security key
@@ -158,19 +153,21 @@ I messed up the SELinux labels when modifying the fstab entries, and needed to d
 sudo restorecon -Rv /etc
 ```
 
-### Running other architectures via QEMU (i.e: armv7 or arm64 on intel)
+### Running other architectures via QEMU (i.e: armv7, arm64, riscv64)
 
 ```
-sudo rpm-ostree install qemu-user-static # qemu qemu-kvm gnome-boxes
+sudo rpm-ostree install qemu-user-static # maybe: qemu qemu-kvm gnome-boxes
 systemctl status systemd-binfmt.service
 ls /proc/sys/fs/binfmt_misc
 
-# podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+# Use the docker.io version
+podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
 # Test it out
-sudo podman run --arch armhf -it ubuntu
+sudo podman run --arch riscv64 -it ubuntu # or arm, arm64
 uname -a # Might match host kernel, if not using qemu
-getconf LONG_BIT # Should be 32
+getconf LONG_BIT # Should be 32 for arm
+ps -uax # Look for pid 1, qemu for qemu, bash for native
 ```
 
 ### Running another arch natively (armv7 on arm64)
