@@ -78,14 +78,17 @@ sudo mount -a -v
 reboot
 ```
 
-## Helpful apps
+## Apps and settings
 - Kapow
 - VSCode
 - Firefox, Chrome
-- kdiff3
+- Input leap
 
-## KDE config
-TODO
+Settings:
+- Hostname
+- Natural scroll
+- Workspace shortcut
+- Search shortcut
 
 ## WebKit container with VSCode
 ```
