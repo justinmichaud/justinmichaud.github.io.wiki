@@ -80,7 +80,17 @@ reboot
 
 Settings:
 ```
-cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh && ./apps.sh
+# Gnome settings
+cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
+
+# OR: sway settings
+mkdir -p ~/.config/sway/
+echo "include ~/Development/wk-tools/sway/config" > ~/.config/sway/config 
+
+# Set up apps and other settings
+cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
+
+# General config
 cp -R ~/Development/wk-tools/configs/ssh/* ~/.ssh
 
 # SSH key with security key
