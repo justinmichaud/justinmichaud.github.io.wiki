@@ -83,7 +83,7 @@ reboot
 Settings:
 ```
 
-rpm-ostree install sway-config-upstream # Add a swing session
+rpm-ostree install sway-config-fedora # Add a swing session
 
 # Gnome settings
 cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
