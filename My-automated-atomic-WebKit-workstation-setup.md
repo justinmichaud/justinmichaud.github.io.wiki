@@ -2,11 +2,13 @@
 
 Opinionated guide to setting up Fedora Silverblue with clangd and vscodium, for WebKit development, as quickly and repeatably as possible.
 
+I use gnome and swing interchangeably 
+
 Tested:
-- x86_64
+- x86_64 (Dell Latitude 7350 Detachable)
 
 Untested:
-- Arm64
+- Arm64 (System76 Thelio Astra)
 
 ### Separate dev partition
 
@@ -80,6 +82,9 @@ reboot
 
 Settings:
 ```
+
+rpm-ostree install sway-config-upstream # Add a swing session
+
 # Gnome settings
 cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
 
