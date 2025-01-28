@@ -42,7 +42,7 @@ git config --global user.email "no" && git config --global user.name "no" && apt
     	file \
         cmake
 
-useradd user -i ${PUT UID HERE} -d /root && chown -R user /root && sudo -i -u user /bin/bash
+useradd user -u ${PUT UID HERE} -d /root && chown -R user /root && sudo -i -u user /bin/bash
 
 cd /root/Yocto/OpenSource/
 rm -rf WebKitBuild
