@@ -2,6 +2,7 @@
 
 ```
 git log --since="Dec 17 2024" --oneline --reverse -- Source/JavaScriptCore > ../commits.txt
+rm -rf .git/rr-cache
 awk '{print $1}' ../commits.txt | git cherry-pick --stdin
 
 ```
