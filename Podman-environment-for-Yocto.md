@@ -7,7 +7,7 @@ id -u
 
 
 ```
-sudo podman run -ti --rm -v ~/Development/cache/yocto:/root/.cache/yocto:z -v ~/Development/Yocto/:/root/Yocto:z -v ~/Development/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
+sudo podman run --pids-limit -1 -ti --rm -v ~/Development/cache/yocto:/root/.cache/yocto:z -v ~/Development/Yocto/:/root/Yocto:z -v ~/Development/yoctobashrc:/root/.bashrc:z mcr.microsoft.com/devcontainers/base:ubuntu-22.04 /bin/bash
 
 # Confirm everything is her
 ls /root/.cache/yocto/
