@@ -115,7 +115,7 @@ git config --global user.email "jmichaud@igalia.com"
 
 cp -r /host/home/jmichaud/.ssh ~/.ssh
 
-sudo apt install libdigest-crc-perl
+sudo apt install libdigest-crc-perl netcat-traditional
 
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes
 HERE
