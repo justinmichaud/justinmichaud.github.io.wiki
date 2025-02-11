@@ -224,7 +224,3 @@ Moving image to/from root or to/from another computer
 sudo podman push 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 dir:/tmp/armtestimg
 podman pull dir:/tmp/armtestimg
 ```
-
-### Dell power workarounds
-
-https://github.com/erpalma/throttled/?tab=readme-ov-file
