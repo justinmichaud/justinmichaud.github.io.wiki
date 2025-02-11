@@ -1,6 +1,6 @@
 # Intro
 
-Opinionated guide to setting up Fedora Silverblue with clangd and vscodium, for WebKit development, as quickly and repeatably as possible.
+Opinionated guide to setting up Fedora Silverblue with clangd and vscodium/zed, for WebKit development, as quickly and repeatably as possible.
 
 I use gnome and swing interchangeably 
 
@@ -13,6 +13,8 @@ Untested:
 ### Separate dev partition
 
 I have an luks-encrypted btrfs volume called ~/Development, alongside my main installation. The passphrase is stored on my yubikey, configured to enter the password with a long-press.
+
+I added this partition after setup, just to make everything simple.
 
 This allows me to separate my development checkouts from my host system, as well as to add permission masking if need-be (for Yocto container stuff) in the future.
 
@@ -222,3 +224,7 @@ Moving image to/from root or to/from another computer
 sudo podman push 99d2061646f731a9eb45ce8c4ebc41cdcd72bd573482bb7aec93ac918e470492 dir:/tmp/armtestimg
 podman pull dir:/tmp/armtestimg
 ```
+
+### Dell power workarounds
+
+https://github.com/erpalma/throttled/?tab=readme-ov-file
