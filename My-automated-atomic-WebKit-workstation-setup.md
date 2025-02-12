@@ -6,6 +6,7 @@ I use gnome and swing interchangeably
 
 Tested:
 - x86_64 (Dell Latitude 7350 Detachable)
+- WSL (skipping the separate partition)
 
 Untested:
 - Arm64 (System76 Thelio Astra)
