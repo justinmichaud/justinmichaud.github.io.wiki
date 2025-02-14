@@ -90,6 +90,36 @@ sudo apt install -y libdigest-crc-perl netcat-traditional
 	&& sudo apt update \
 	&& sudo apt install gh -y
 
+# For Yocto/Buildroot builds
+
+apt install -y \
+    	gawk \
+    	wget \
+    	git-core \
+    	subversion \
+    	diffstat \
+    	unzip \
+    	sysstat \
+    	texinfo \
+    	build-essential \
+    	chrpath \
+    	socat \
+    	python3 \
+    	python3-pip \
+    	python3-pexpect \
+    	xz-utils  \
+    	locales \
+    	cpio \
+    	iputils-ping \
+    	python3-git \
+    	python3-jinja2 \
+    	python3-virtualenv \
+    	lz4 \
+    	zstd \
+    	file \
+        cmake file cpio bc libncurses-dev
+
+
 HERE
 
 chmod +x ~/wkdev-home/.wkdev-firstrun
@@ -116,6 +146,32 @@ rm -rf WebKitBuild
 
 jscb
 
+# JSCOnly system malloc
+build-webkit --jsc-only --release --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DUSE_SYSTEM_MALLOC=yes -DDEVELOPER_MODE=ON"
+
 # Tools work too:
 python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
+
+# Yocto (for embedded builds)
+https://github.com/justinmichaud/justinmichaud.github.io/wiki/Building-WPEWebKit-for-32%E2%80%90bit-Raspberry-Pi-3-(Yocto-Wayland)
+```
+cd ~/Development/Yocto/OpenSource
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=ON -DENABLE_WPE_PLATFORM=OFF -DDEVELOPER_MODE=ON"
+Tools/CISupport/built-product-archive --platform=wpe --release --cross-target=rpi3-32bits-mesa archive
+scp WebKitBuild/release.zip raspberrypi3:/WebKit/WebKit/WebKitBuild/release.zip
+```
+
+```
+
+# Buildroot (Yocto is preferred)
+https://github.com/justinmichaud/justinmichaud.github.io/wiki/Building-WPEWebKit-for-32%E2%80%90bit-Raspberry-Pi-3-(Buildroot-DRM-config)
+cd ~/Development/buildroot
+```
+echo "WPEWEBKIT_OVERRIDE_SRCDIR = /home/jmichaud/Development/Yocto/OpenSource" > local.mk
+
+make raspberrypi3_wpe_2_46_cog_defconfig
+make menuconfig
+# Target packages → Libraries → Graphics -> select anything you neeed
+# ex: gdb, wpe extra options -> reftracker, Target packages > Hardware handling > Firmware > Override firmware version for pi 3b+
+make -j 8
 ```
