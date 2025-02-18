@@ -94,7 +94,7 @@ apt install -y \
     	lz4 \
     	zstd \
     	file \
-        cmake
+        cmake liblz4-tool
 
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=ON -DENABLE_WPE_PLATFORM=OFF"
 ```
