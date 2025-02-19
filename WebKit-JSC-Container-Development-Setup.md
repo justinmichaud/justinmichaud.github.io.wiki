@@ -217,7 +217,7 @@ apt install -y clang-19
 sudo -i -u jmichaud /bin/bash
 cd /home/jmichaud/Development/DebugVersion/OpenSource
 # I got this from the wkdev container `env`
-PKG_CONFIG_PATH=/jhbuild/install/lib/pkgconfig:/jhbuild/install/share/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
+PKG_CONFIG_PATH=/jhbuild/install/lib/pkgconfig:/jhbuild/install/share/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON" --makeargs="-j40" --fuse-ld=mold
 ```
 
 Then, follow the instructions above to make the podman 32-bit container:
