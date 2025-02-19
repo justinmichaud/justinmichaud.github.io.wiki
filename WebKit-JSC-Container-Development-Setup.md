@@ -208,6 +208,7 @@ podman run -it  -v /home/jmichaud:/home/jmichaud:z ghcr.io/igalia/wkdev-sdk:24.0
 
 # from `id` on host
 useradd jmichaud -u 1000 -d /home/jmichaud/ -o
+apt install -y clang-19
 sudo -i -u jmichaud /bin/bash
 cd /home/jmichaud/Development/DebugVersion/OpenSource
 Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
