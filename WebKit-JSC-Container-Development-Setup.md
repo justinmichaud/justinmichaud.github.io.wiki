@@ -199,20 +199,25 @@ sudo chmod ugo+rx /usr/local/bin/generate-lxc-config
 
 sudo generate-lxc-perms
 generate-lxc-config
+```
 
-# Make the wkdev container
+```
+# Make the wkdev lxc container
 sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
-```
 
-```
 sudo vi /var/lib/lxc/wkdev32/config
-```
 
-```
 # Add this:
 # Home
 lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
+# For podman
+lxc.apparmor.profile = unconfined
+lxc.cgroup.devices.allow = a
+lxc.cap.drop =
+```
 
+```
+# NOT WORKING
 # NVIDIA
 # Allow cgroup access
 # Compare to block and id numbers from `ls -l /dev/nvidia*` and `ls -al /dev/dri/card0`
@@ -231,7 +236,6 @@ lxc.mount.entry = /dev/nvidia-uvm-tools dev/nvidia-uvm-tools none bind,optional,
 
 lxc.mount.entry = /dev/dri/card0 dev/dri/card0 none bind,optional,create=file,mode=0666
 lxc.mount.entry = /dev/dri/renderD128 dev/dri/renderD128 none bind,optional,create=file
-
 ```
 
 ```
@@ -247,8 +251,14 @@ In container:
 # from `id` on host
 useradd user -u 1000 -d /home/jmichaud/ -o
 sudo -i -u jmichaud /bin/bash
+rmdir /root
 ln -s /home/jmichaud /root
 
+sudo apt install podman runc
+```
+
+```
+# NOT WORKING
 apt install nvidia-headless-no-dkms-565-server and nvidia-utils-565-server vulkan-tools
 apt remove --purge nvidia-kernel-dkms nvidia-kernel-source
 sudo tee /etc/modprobe.d/blacklist-nvidia.conf <<HERE
