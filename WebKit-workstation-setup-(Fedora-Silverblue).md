@@ -7,8 +7,6 @@ I use gnome and swing interchangeably
 Tested:
 - x86_64
 - WSL
-
-Untested:
 - Arm64 (System76 Thelio Astra)
 
 ### Separate dev partition
