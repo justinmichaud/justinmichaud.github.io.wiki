@@ -65,7 +65,7 @@ cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 
 ## WebKit container with VSCode or Zed
 ```
-tee ~/wkdev-home/.wkdev-firstrun << HERE
+tee ~/Development/64/.wkdev-firstrun << HERE
 #!/bin/bash
 sudo chown -R jmichaud ~
 echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
