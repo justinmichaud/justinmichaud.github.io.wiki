@@ -247,6 +247,7 @@ In container:
 # from `id` on host
 useradd user -u 1000 -d /home/jmichaud/ -o
 sudo -i -u jmichaud /bin/bash
+ln -s /home/jmichaud /root
 
 apt install nvidia-headless-no-dkms-565-server and nvidia-utils-565-server vulkan-tools
 apt remove --purge nvidia-kernel-dkms nvidia-kernel-source
