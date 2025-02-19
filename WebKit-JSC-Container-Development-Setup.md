@@ -173,9 +173,47 @@ make menuconfig
 make -j 8
 ```
 
-# (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
+# ARMv7 container
+Use this container to build, but the regular armv7 container to run / edit. This is because the regular container doesn't seem to expose the right cpuinfo.
 
-Use the container to build, use wkdev to run.
+```
+# Make the wkdev lxc container
+sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
+
+sudo vi /var/lib/lxc/wkdev32/config
+
+# Add this:
+# Home
+lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
+# For podman
+lxc.apparmor.profile = unconfined
+lxc.cgroup.devices.allow = a
+lxc.cap.drop =
+```
+
+```
+sudo lxc-start --name wkdev32 --daemon
+sudo lxc-attach --name wkdev32
+# sudo lxc-stop --name wkdev32
+# sudo lxc-destroy --name wkdev32
+
+# Inside lxc
+
+rm -rf /root
+ln -s /home/jmichaud /root
+apt install podman runc
+
+podman run -it  -v /home/jmichaud:/home/jmichaud:z ghcr.io/igalia/wkdev-sdk:24.04arm
+# Inside podman
+
+# from `id` on host
+useradd jmichaud -u 1000 -d /home/jmichaud/ -o
+sudo -i -u jmichaud /bin/bash
+cd /home/jmichaud/Development/DebugVersion/OpenSource
+Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
+```
+
+# (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
 
 ```
 # TODO intel
@@ -202,21 +240,6 @@ generate-lxc-config
 ```
 
 ```
-# Make the wkdev lxc container
-sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
-
-sudo vi /var/lib/lxc/wkdev32/config
-
-# Add this:
-# Home
-lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
-# For podman
-lxc.apparmor.profile = unconfined
-lxc.cgroup.devices.allow = a
-lxc.cap.drop =
-```
-
-```
 # NOT WORKING
 # NVIDIA
 # Allow cgroup access
@@ -240,22 +263,10 @@ lxc.mount.entry = /dev/dri/renderD128 dev/dri/renderD128 none bind,optional,crea
 
 ```
 # Usage:
-sudo lxc-start --name wkdev32 --daemon
-sudo lxc-attach --name wkdev32
-sudo lxc-stop --name wkdev32
-# sudo lxc-destroy --name wkdev32
+
 ```
 
 In container:
-```
-# from `id` on host
-# useradd user -u 1000 -d /home/jmichaud/ -o
-# sudo -i -u jmichaud /bin/bash
-
-rm -rf /root
-ln -s /home/jmichaud /root
-apt install podman runc
-```
 
 ```
 # NOT WORKING
