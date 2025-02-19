@@ -249,12 +249,12 @@ sudo lxc-stop --name wkdev32
 In container:
 ```
 # from `id` on host
-useradd user -u 1000 -d /home/jmichaud/ -o
-sudo -i -u jmichaud /bin/bash
-rmdir /root
-ln -s /home/jmichaud /root
+# useradd user -u 1000 -d /home/jmichaud/ -o
+# sudo -i -u jmichaud /bin/bash
 
-sudo apt install podman runc
+rm -rf /root
+ln -s /home/jmichaud /root
+apt install podman runc
 ```
 
 ```
