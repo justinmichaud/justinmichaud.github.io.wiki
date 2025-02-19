@@ -127,6 +127,7 @@ chmod +x ~/wkdev-home/.wkdev-firstrun
 ```
 
 ```
+sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
 wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
 # chcon -Rt svirt_sandbox_file_t ~/wkdev-home # Fedora only
 wkdev-enter --name wkdev
@@ -172,7 +173,7 @@ make menuconfig
 make -j 8
 ```
 
-# Running armv7 container with lxc on ubuntu (thelio astra)
+# (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
 
 ```
 # TODO intel
@@ -197,13 +198,8 @@ sudo chmod ugo+rx /usr/local/bin/generate-lxc-config
 sudo generate-lxc-perms
 generate-lxc-config
 
-# test it
-sudo lxc-create -t oci cuda -- -u docker://nvidia/cuda:12.8.0-cudnn-devel-ubuntu24.04
-sudo lxc-execute cuda
-vkgears
-
 # Make the wkdev container
-sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
+sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch arm64
 ```
 
 ```
@@ -214,6 +210,26 @@ sudo vi /var/lib/lxc/wkdev32/config
 # Add this:
 # Home
 lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
+
+# NVIDIA
+# Allow cgroup access
+# Compare to block and id numbers from `ls -l /dev/nvidia*` and `ls -al /dev/dri/card0`
+lxc.cgroup.devices.allow = c 226:* rwm
+lxc.cgroup.devices.allow = c 195:* rwm
+lxc.cgroup.devices.allow = c 505:* rwm
+lxc.cgroup.devices.allow = c 508:* rwm
+
+
+# Pass through device files, compare with `ls -l /dev/nvidia*`
+lxc.mount.entry = /dev/nvidia0 dev/nvidia0 none bind,optional,create=file
+lxc.mount.entry = /dev/nvidiactl dev/nvidiactl none bind,optional,create=file
+lxc.mount.entry = /dev/nvidia-uvm dev/nvidia-uvm none bind,optional,create=file
+lxc.mount.entry = /dev/nvidia-modeset dev/nvidia-modeset none bind,optional,create=file
+lxc.mount.entry = /dev/nvidia-uvm-tools dev/nvidia-uvm-tools none bind,optional,create=file
+
+lxc.mount.entry = /dev/dri/card0 dev/dri/card0 none bind,optional,create=file,mode=0666
+lxc.mount.entry = /dev/dri/renderD128 dev/dri/renderD128 none bind,optional,create=file
+
 ```
 
 ```
@@ -222,4 +238,19 @@ sudo lxc-start --name wkdev32 --daemon
 sudo lxc-attach --name wkdev32
 sudo lxc-stop --name wkdev32
 # sudo lxc-destroy --name wkdev32
+```
+
+In container:
+```
+apt install nvidia-headless-no-dkms-565-server and nvidia-utils-565-server vulkan-tools
+apt remove --purge nvidia-kernel-dkms nvidia-kernel-source
+sudo tee /etc/modprobe.d/blacklist-nvidia.conf <<HERE
+blacklist nvidia
+blacklist nvidia_uvm
+blacklist nvidia_modeset
+blacklist nvidia_drm
+HERE
+
+# Test it
+nvidia-smi
 ```
