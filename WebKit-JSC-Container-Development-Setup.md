@@ -124,12 +124,13 @@ sudo apt install -y \
 
 HERE
 
-chmod +x ~/wkdev-home/.wkdev-firstrun
+chmod +x ~/Development/64/.wkdev-firstrun
+cp ~/Development/64/.wkdev-firstrun ~/Development/32/.wkdev-firstrun
 ```
 
 ```
 sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
-wkdev-create --name wkdev --create-home --home "/home/jmichaud/wkdev-home/"
+wkdev-create --name wkdev --create-home --home "/home/jmichaud/Development/64" --arch arm64 --tag 24.04
 # chcon -Rt svirt_sandbox_file_t ~/wkdev-home # Fedora only
 wkdev-enter --name wkdev
 ```
@@ -140,7 +141,7 @@ wkdev-enter --name wkdev
 wkdev-enter # Or use the VSCode/zed terminal
 
 # WebKit
-build-webkit --debug --gtk --export-compile-commands
+build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
 
 # JSCOnly with my helpers
 
@@ -221,7 +222,7 @@ PKG_CONFIG_PATH=/jhbuild/install/lib/pkgconfig:/jhbuild/install/share/pkgconfig:
 
 Then, follow the instructions above to make the podman 32-bit container:
 ```
-wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --tag 24.04arm
 ```
 
 # (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
