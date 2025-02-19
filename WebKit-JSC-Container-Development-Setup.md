@@ -175,6 +175,8 @@ make -j 8
 
 # (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
 
+Use the container to build, use wkdev to run.
+
 ```
 # TODO intel
 -
@@ -199,7 +201,7 @@ sudo generate-lxc-perms
 generate-lxc-config
 
 # Make the wkdev container
-sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch arm64
+sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
 ```
 
 ```
@@ -242,6 +244,10 @@ sudo lxc-stop --name wkdev32
 
 In container:
 ```
+# from `id` on host
+useradd user -u 1000 -d /home/jmichaud/ -o
+sudo -i -u jmichaud /bin/bash
+
 apt install nvidia-headless-no-dkms-565-server and nvidia-utils-565-server vulkan-tools
 apt remove --purge nvidia-kernel-dkms nvidia-kernel-source
 sudo tee /etc/modprobe.d/blacklist-nvidia.conf <<HERE
