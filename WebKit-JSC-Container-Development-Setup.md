@@ -218,6 +218,11 @@ cd /home/jmichaud/Development/DebugVersion/OpenSource
 PKG_CONFIG_PATH=/jhbuild/install/lib/pkgconfig:/jhbuild/install/share/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
 ```
 
+Then, follow the instructions above to make the podman 32-bit container:
+```
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm
+```
+
 # (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
 
 ```
