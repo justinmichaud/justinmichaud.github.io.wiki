@@ -171,3 +171,49 @@ make menuconfig
 # ex: gdb, wpe extra options -> reftracker, Target packages > Hardware handling > Firmware > Override firmware version for pi 3b+
 make -j 8
 ```
+
+# Running armv7 container with lxc on ubuntu (thelio astra)
+
+```
+# TODO intel
+-
+# Nvidia
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+sudo apt-get install -y nvidia-container-toolkit
+
+sudo apt install libpam-cgfs lxc-utils lxcfs lxc-templates skopeo jq libnvidia-container-tools umoci
+
+sudo tee /usr/share/lxc/config/common.conf.d/nvidia.conf <<< 'lxc.hook.mount = /usr/share/lxc/hooks/nvidia'
+sudo chmod ugo+r /usr/share/lxc/config/common.conf.d/nvidia.conf
+
+sudo curl -fsSL -o /usr/local/bin/generate-lxc-perms https://gist.githubusercontent.com/3XX0/ef77403389ffa1ca85d4625878706c7d/raw/4f0d2c02d82236f74cf668c42ee72ab06158d1d2/generate-lxc-perms.sh
+sudo chmod ugo+rx /usr/local/bin/generate-lxc-perms
+sudo curl -fsSL -o /usr/local/bin/generate-lxc-config https://gist.githubusercontent.com/3XX0/b3e2bd829d43104cd120f4258c4eeca9/raw/890dc720e1c3ad418f96ba8529eae028f01cc994/generate-lxc-config.sh
+sudo chmod ugo+rx /usr/local/bin/generate-lxc-config
+
+sudo generate-lxc-perms
+generate-lxc-config
+
+sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
+```
+
+```
+sudo vi /var/lib/lxc/wkdev32/config
+```
+
+```
+# Add this:
+# Home
+lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
+```
+
+```
+# Usage:
+sudo lxc-start --name wkdev32 --daemon
+sudo lxc-attach --name wkdev32
+sudo lxc-stop --name wkdev32
+# sudo lxc-destroy --name wkdev32
+```
