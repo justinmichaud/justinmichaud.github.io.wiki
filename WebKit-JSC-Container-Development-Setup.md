@@ -197,6 +197,12 @@ sudo chmod ugo+rx /usr/local/bin/generate-lxc-config
 sudo generate-lxc-perms
 generate-lxc-config
 
+# test it
+sudo lxc-create -t oci cuda -- -u docker://nvidia/cuda:12.8.0-cudnn-devel-ubuntu24.04
+sudo lxc-execute cuda
+vkgears
+
+# Make the wkdev container
 sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
 ```
 
