@@ -192,6 +192,7 @@ lxc.cap.drop =
 ```
 
 ```
+podman push ghcr.io/igalia/wkdev-sdk:24.04arm dir:/home/jmichaud/32/armimg
 sudo lxc-start --name wkdev32 --daemon
 sudo lxc-attach --name wkdev32
 # sudo lxc-stop --name wkdev32
@@ -201,8 +202,10 @@ sudo lxc-attach --name wkdev32
 
 rm -rf /root
 ln -s /home/jmichaud /root
-apt install podman runc
+apt install -y podman runc
 
+podman pull dir:/home/jmichaud/armimg
+podman tag (image above) ghcr.io/igalia/wkdev-sdk:24.04arm
 podman run -it  -v /home/jmichaud:/home/jmichaud:z ghcr.io/igalia/wkdev-sdk:24.04arm
 # Inside podman
 
