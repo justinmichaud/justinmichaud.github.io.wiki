@@ -227,6 +227,12 @@ Then, follow the instructions above to make the podman 32-bit container:
 wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --tag 24.04arm
 ```
 
+When running inside podman, you may need:
+```
+export LIBGL_ALWAYS_SOFTWARE=1
+```
+You may also need to disable the nvidia integration in wkdev-create.
+
 # (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
 
 ```
