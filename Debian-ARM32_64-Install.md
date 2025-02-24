@@ -7,6 +7,7 @@ dpkg --add-architecture arm64
 apt update
 apt install linux-image-arm64:arm64
 dpkg --remove-architecture arm64
+mount -t virtiofs /home/jmichaud/Development /home/jmichaud/Development
 cp /boot/* /home/jmichaud/
 ```
 
