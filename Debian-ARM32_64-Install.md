@@ -11,6 +11,15 @@ mount -t virtiofs /home/jmichaud/Development /home/jmichaud/Development
 cp /boot/* /home/jmichaud/
 ```
 
+Then, configure direct kernel boot:
+
+TODO
+
+Debugging:
+
+```
+virsh domxml-to-native qemu-argv --domain debian12-arm
+```
 
 ## Useless notes, don't bother:
 
