@@ -1,11 +1,17 @@
-Install Debian armhf 12 in a qemu armhf vm. 
+Install Debian armhf 12 in a qemu armhf vm.
 
-Boot and install 64-bit kernel:
+Map a shared folder to /home/jmichaud/Development
+
 ```
 dpkg --add-architecture arm64
 apt update
 apt install linux-image-arm64:arm64
+dpkg --remove-architecture arm64
+cp /boot/* /home/jmichaud/
 ```
+
+
+## Useless notes, don't bother:
 
 Then mount the hd in an arm64 vm:
 
@@ -15,10 +21,10 @@ Then mount the hd in an arm64 vm:
 
 ```
 mount -t ext4 /dev/vda2 /mnt
-mount /dev/vda1 /mnt/boot
+mount /dev/vda1 /mnt/boot/
 chroot /mnt
-apt install grub-efi-arm64:arm64
-grub-install /dev/vda
-update-grub
+apt remove --purge grub*
+apt autoremove
+
 
 ```
