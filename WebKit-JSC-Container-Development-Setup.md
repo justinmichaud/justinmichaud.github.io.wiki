@@ -229,7 +229,9 @@ wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32"
 
 When running inside podman, you may need:
 ```
+cat ~/.profile 
 export LIBGL_ALWAYS_SOFTWARE=1
+export QT_XCB_FORCE_SOFTWARE_OPENGL=1
 ```
 You may also need to disable the nvidia integration in wkdev-create.
 
