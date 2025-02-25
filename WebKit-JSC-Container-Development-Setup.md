@@ -232,6 +232,8 @@ When running inside podman, you may need:
 cat ~/.profile 
 export LIBGL_ALWAYS_SOFTWARE=1
 export QT_XCB_FORCE_SOFTWARE_OPENGL=1
+
+WEBKIT_EXEC_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/bin" WEBKIT_INJECTED_BUNDLE_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/lib" WEBKIT_TOP_LEVEL="/home/jmichaud/Development/ReleaseVersion/OpenSource" COG_MODULEDIR="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform" /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog https://browserbench.org
 ```
 You may also need to disable the nvidia integration in wkdev-create.
 
