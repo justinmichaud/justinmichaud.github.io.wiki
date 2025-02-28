@@ -77,7 +77,7 @@ git config --global user.email "jmichaud@igalia.com"
 
 cp -r /host/home/jmichaud/.ssh ~/.ssh
 
-sudo apt install -y libdigest-crc-perl netcat-traditional
+sudo apt install -y libdigest-crc-perl netcat-traditional zip
 
 # For Yocto/Buildroot builds
 
