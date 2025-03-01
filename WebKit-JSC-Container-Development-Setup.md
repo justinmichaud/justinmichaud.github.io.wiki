@@ -155,6 +155,7 @@ build-webkit --jsc-only --release --export-compile-commands --cmakeargs="-DUSE_L
 
 # Tools work too:
 python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
+run-javascriptcore-tests --release --no-build --jsc-only --no-fail-fast --memory-limited
 
 # Yocto (for embedded builds)
 # https://github.com/justinmichaud/justinmichaud.github.io/wiki/Building-WPEWebKit-for-32%E2%80%90bit-Raspberry-Pi-3-(Yocto-Wayland)
