@@ -138,3 +138,21 @@ runtime="runc"
 HERE
 sudo systemctl restart podman
 ```
+
+### AMDGPU kernel patches for Thelio Astra (Ampere Altra ARM64)
+The included nvidia gpu did not play nicely with 32-bit containers unless I used software rendering + nouveau, which was unusable.
+
+I installed an AMD Radeon RX 6500 XT 4GB, and then did the following via KVM:
+
+```
+sudo apt remove --purge systme76-driver* nvidia* libnvidia*
+sudo apt install system76-driver
+
+export $(dpkg-architecture -aarm64)
+# Follow export $(dpkg-architecture -aarm64)
+# Do editconfig, y save exit, y save exit, etc... for each arch
+# Edit changelog to add +local
+# download/wget the patches here: https://github.com/AmpereComputing/linux-ampere-altra-erratum-pcie-65
+```
+
+Extra kernel params needed: none
