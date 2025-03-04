@@ -155,4 +155,16 @@ export $(dpkg-architecture -aarm64)
 # download/wget the patches here: https://github.com/AmpereComputing/linux-ampere-altra-erratum-pcie-65
 ```
 
+ I followed https://davidaugustat.com/linux/how-to-compile-linux-kernel-on-ubuntu to copy my kernel config:
+```
+cp -v /boot/config-$(uname -r) .config
+make localmodconfig # pick defaults when asked
+```
+
+Then: https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
+```
+fakeroot debian/rules clean
+fakeroot debian/rules binary-headers binary-generic binary-perarch -j70
+```
+
 Extra kernel params needed: none
