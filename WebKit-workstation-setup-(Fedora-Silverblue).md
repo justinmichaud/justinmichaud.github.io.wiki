@@ -149,10 +149,11 @@ sudo apt remove --purge systme76-driver* nvidia* libnvidia*
 sudo apt install system76-driver
 
 export $(dpkg-architecture -aarm64)
-# Follow export $(dpkg-architecture -aarm64)
+# Download kernel source using https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel, 6.11
 # Do editconfig, y save exit, y save exit, etc... for each arch
 # Edit changelog to add +local
 # download/wget the patches here: https://github.com/AmpereComputing/linux-ampere-altra-erratum-pcie-65
+# And this one: https://github.com/torvalds/linux/commit/eeb8fdfcf0901578c26ecfb11e814f36bc9a92f5
 ```
 
  I followed https://davidaugustat.com/linux/how-to-compile-linux-kernel-on-ubuntu to copy my kernel config:
@@ -165,6 +166,59 @@ Then: https://wiki.ubuntu.com/Kernel/BuildYourOwnKernel
 ```
 fakeroot debian/rules clean
 fakeroot debian/rules binary-headers binary-generic binary-perarch -j70
+cd ..
+sudo dpkg -i *.deb
 ```
 
-Extra kernel params needed: none
+Then, grub:
+```
+$ cat /etc/default/grub
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+# For full documentation of the options in this file, see:
+#   info -f grub -n 'Simple configuration'
+
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=countdown
+GRUB_TIMEOUT=15
+GRUB_DISTRIBUTOR=`( . /etc/os-release; echo ${NAME:-Ubuntu} ) 2>/dev/null || echo Ubuntu`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash pcie_aspm=off amdgpu.aspm=0 amdgpu.runpm=0 amdgpu.dcdebugmask=0x210"
+GRUB_CMDLINE_LINUX=""
+
+GRUB_SAVEDEFAULT=true
+GRUB_DEFAULT=saved
+
+# If your computer has multiple operating systems installed, then you
+# probably want to run os-prober. However, if your computer is a host
+# for guest OSes installed via LVM or raw disk devices, running
+# os-prober can cause damage to those guest OSes as it mounts
+# filesystems to look for things.
+#GRUB_DISABLE_OS_PROBER=false
+
+# Uncomment to enable BadRAM filtering, modify to suit your needs
+# This works with Linux (no patch required) and with any kernel that obtains
+# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
+#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+
+# Uncomment to disable graphical terminal
+#GRUB_TERMINAL=console
+
+# The resolution used on graphical terminal
+# note that you can use only modes which your graphic card supports via VBE
+# you can see them in real GRUB with the command `vbeinfo'
+#GRUB_GFXMODE=640x480
+
+# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
+#GRUB_DISABLE_LINUX_UUID=true
+
+# Uncomment to disable generation of recovery mode menu entries
+#GRUB_DISABLE_RECOVERY="true"
+
+# Uncomment to get a beep at grub start
+#GRUB_INIT_TUNE="480 440 1"
+GRUB_ENABLE_CRYPTODISK=y
+```
+
+```
+sudo update-grub
+```
