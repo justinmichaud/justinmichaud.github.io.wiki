@@ -153,6 +153,9 @@ jscb
 # JSCOnly system malloc
 build-webkit --jsc-only --release --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DUSE_SYSTEM_MALLOC=yes -DDEVELOPER_MODE=ON"
 
+# WPE debug build
+clear; mold -run build-webkit --debug --wpe --no-fatal-warnings --32-bit --cmakeargs="-DENABLE_DEVELOPER_MODE=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF" --no-unified-builds
+
 # Tools work too:
 python3 Tools/Scripts/dump-class-layout -t WebKitBuild/JSCOnly/Debug/lib/libJavaScriptCore.so JavaScriptCore JSC::JSCell
 run-javascriptcore-tests --release --no-build --jsc-only --no-fail-fast --memory-limited
