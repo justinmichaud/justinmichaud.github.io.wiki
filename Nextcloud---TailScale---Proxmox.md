@@ -62,4 +62,4 @@ docker compose logs --follow
 
 Visit https://100.111.102.125:8080 and follow setup, using nextcloud.tail4236a7.ts.net as domain name
 
-Visit https://nextcloud.tail4236a7.ts.net/
+Visit https://nc.tail4236a7.ts.net/
