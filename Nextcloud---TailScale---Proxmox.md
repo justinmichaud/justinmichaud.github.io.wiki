@@ -1,5 +1,13 @@
 In tailscale admin page, enable HTTPS certificates.
 
+Go to https://login.tailscale.com/admin/acls/file
+Add:
+```
+	"tagOwners": {
+		"tag:nextcloud": ["autogroup:member"], // Or whatever you've set for $TS_EXTRA_ARGS
+	},
+```
+
 Install proxmox
 Configure community repository
 Download ubuntu 24.04 template
@@ -51,6 +59,6 @@ docker compose up --build --wait
 docker compose logs --follow
 ```
 
-Visit https://100.111.102.125:8080 and follow setup
+Visit https://100.111.102.125:8080 and follow setup, using nextcloud.tail4236a7.ts.net as domain name
 
 Visit https://nextcloud.tail4236a7.ts.net/
