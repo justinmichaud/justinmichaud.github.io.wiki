@@ -4,9 +4,10 @@ Go to https://login.tailscale.com/admin/acls/file
 Add:
 ```
 	"tagOwners": {
-		"tag:nextcloud": ["autogroup:member"], // Or whatever you've set for $TS_EXTRA_ARGS
+		"tag:nextcloud": ["autogroup:admin"], // Or whatever you've set for $TS_EXTRA_ARGS
 	},
 ```
+Add nextcloud tag to container once added below.
 
 Install proxmox
 Configure community repository
