@@ -27,8 +27,8 @@ Install tailscale in container
 Configure env:
 ```
 nano /root/.bashrc                                                                    
-TS_HOSTNAME=nextcloud # Hostname in Tailnet
-NC_DOMAIN=nextcloud.tail4236a7.ts.net # Format: {$TS_HOSTNAME}.{$tailnetdomain}.ts.net
+TS_HOSTNAME=nc # Hostname in Tailnet (not the host box)
+NC_DOMAIN=nc.tail4236a7.ts.net # Format: {$TS_HOSTNAME}.{$tailnetdomain}.ts.net
 TS_AUTH_KEY=tskey-client-{snip} # OAuth client key recommended
 TS_EXTRA_ARGS=--advertise-tags=tag:nextcloud # For OAuth client key usage
 ```
