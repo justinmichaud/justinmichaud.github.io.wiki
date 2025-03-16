@@ -24,6 +24,7 @@ TS_AUTH_KEY=tskey-client-{snip} # OAuth client key recommended
 TS_EXTRA_ARGS=--advertise-tags=tag:nextcloud # For OAuth client key usage
 ```
 
+Restart bash
 
 Reset docker:
 ```
