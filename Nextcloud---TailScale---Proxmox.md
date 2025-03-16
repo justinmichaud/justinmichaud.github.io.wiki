@@ -52,6 +52,7 @@ Run nextcloud:
 https://github.com/nextcloud/all-in-one/discussions/5439
 
 ```
+curl -fsSL https://get.docker.com | sudo sh
 vi compose.yml
 vi Caddyfile
 vi Caddy.Dockerfile
