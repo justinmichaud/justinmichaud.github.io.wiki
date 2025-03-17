@@ -64,3 +64,21 @@ docker compose logs --follow
 Visit https://100.111.102.125:8080 and follow setup, using nextcloud.tail4236a7.ts.net as domain name
 
 Visit https://nc.tail4236a7.ts.net/
+
+# Sharelatex tips:
+
+```
+docker exec -it sharelatex bash
+wget http://mirror.ctan.org/systems/texlive/tlnet/update-tlmgr-latest.sh
+chmod +x update-tlmgr-latest.sh
+./update-tlmgr-latest.sh -- --update
+
+<exit>
+
+docker exec sharelatex tlmgr install scheme-full
+
+bin/down
+docker commit sharelatex sharelatex/sharelatex:with-texlive-full
+(edit version file)
+echo 5.0.3-with-texlive-full > config/version
+```
