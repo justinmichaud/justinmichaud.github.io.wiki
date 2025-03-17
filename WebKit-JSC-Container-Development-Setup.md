@@ -182,8 +182,36 @@ make menuconfig
 make -j 8
 ```
 
-# ARMv7 container
-Use this container to build, but the regular armv7 container to run / edit. This is because the regular container doesn't seem to expose the right cpuinfo.
+# ARMv7 Container SDK
+I have instructions on the workstation setup page on how to build this image, and will work on getting it uploaded automatically.
+
+```
+# Moving the image if required
+podman push ghcr.io/igalia/wkdev-sdk:24.04arm dir:/home/jmichaud/32/armimg
+podman pull dir:/home/jmichaud/armimg
+podman tag (image above) ghcr.io/igalia/wkdev-sdk:24.04arm
+```
+
+Then, follow the instructions above to make the podman 32-bit container:
+```
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --tag 24.04arm
+```
+
+Add the --32-bit option when running build-webkit.
+
+When running cog inside podman, you may need:
+```
+cat ~/.profile 
+export LIBGL_ALWAYS_SOFTWARE=1
+export QT_XCB_FORCE_SOFTWARE_OPENGL=1
+
+WEBKIT_EXEC_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/bin" WEBKIT_INJECTED_BUNDLE_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/lib" WEBKIT_TOP_LEVEL="/home/jmichaud/Development/ReleaseVersion/OpenSource" COG_MODULEDIR="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform" /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog https://browserbench.org
+```
+You may also need to disable the nvidia integration in wkdev-create.
+
+
+# ARMv7 container (Not normally needed, see above; included for completeness)
+The wkdev armv7 container can be used instead, as long as you pass in --32-bit to build-webkit. This is mostly for building other software.
 
 ```
 # Make the wkdev lxc container
@@ -201,7 +229,6 @@ lxc.cap.drop =
 ```
 
 ```
-podman push ghcr.io/igalia/wkdev-sdk:24.04arm dir:/home/jmichaud/32/armimg
 sudo lxc-start --name wkdev32 --daemon
 sudo lxc-attach --name wkdev32
 # sudo lxc-stop --name wkdev32
@@ -213,101 +240,9 @@ rm -rf /root
 ln -s /home/jmichaud /root
 apt install -y podman runc
 
-podman pull dir:/home/jmichaud/armimg
-podman tag (image above) ghcr.io/igalia/wkdev-sdk:24.04arm
-podman run -it  -v /home/jmichaud:/home/jmichaud:z ghcr.io/igalia/wkdev-sdk:24.04arm
-# Inside podman
-
 # from `id` on host
 useradd jmichaud -u 1000 -d /home/jmichaud/ -o
-apt install -y clang-19
 sudo -i -u jmichaud /bin/bash
-cd /home/jmichaud/Development/DebugVersion/OpenSource
-# I got this from the wkdev container `env`
-PKG_CONFIG_PATH=/jhbuild/install/lib/pkgconfig:/jhbuild/install/share/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig Tools/Scripts/build-webkit --wpe --debug --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON" --makeargs="-j40" --fuse-ld=mold
 ```
 
-Then, follow the instructions above to make the podman 32-bit container:
-```
-wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --tag 24.04arm
-```
 
-When running inside podman, you may need:
-```
-cat ~/.profile 
-export LIBGL_ALWAYS_SOFTWARE=1
-export QT_XCB_FORCE_SOFTWARE_OPENGL=1
-
-WEBKIT_EXEC_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/bin" WEBKIT_INJECTED_BUNDLE_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/lib" WEBKIT_TOP_LEVEL="/home/jmichaud/Development/ReleaseVersion/OpenSource" COG_MODULEDIR="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform" /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog https://browserbench.org
-```
-You may also need to disable the nvidia integration in wkdev-create.
-
-# (NOT WORKING) Running armv7 container with lxc on ubuntu (thelio astra)
-
-```
-# TODO intel
--
-# Nvidia
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
-  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
-    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
-    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-sudo apt-get install -y nvidia-container-toolkit
-
-sudo apt install libpam-cgfs lxc-utils lxcfs lxc-templates skopeo jq libnvidia-container-tools umoci
-
-sudo tee /usr/share/lxc/config/common.conf.d/nvidia.conf <<< 'lxc.hook.mount = /usr/share/lxc/hooks/nvidia'
-sudo chmod ugo+r /usr/share/lxc/config/common.conf.d/nvidia.conf
-
-sudo curl -fsSL -o /usr/local/bin/generate-lxc-perms https://gist.githubusercontent.com/3XX0/ef77403389ffa1ca85d4625878706c7d/raw/4f0d2c02d82236f74cf668c42ee72ab06158d1d2/generate-lxc-perms.sh
-sudo chmod ugo+rx /usr/local/bin/generate-lxc-perms
-sudo curl -fsSL -o /usr/local/bin/generate-lxc-config https://gist.githubusercontent.com/3XX0/b3e2bd829d43104cd120f4258c4eeca9/raw/890dc720e1c3ad418f96ba8529eae028f01cc994/generate-lxc-config.sh
-sudo chmod ugo+rx /usr/local/bin/generate-lxc-config
-
-sudo generate-lxc-perms
-generate-lxc-config
-```
-
-```
-# NOT WORKING
-# NVIDIA
-# Allow cgroup access
-# Compare to block and id numbers from `ls -l /dev/nvidia*` and `ls -al /dev/dri/card0`
-lxc.cgroup.devices.allow = c 226:* rwm
-lxc.cgroup.devices.allow = c 195:* rwm
-lxc.cgroup.devices.allow = c 505:* rwm
-lxc.cgroup.devices.allow = c 508:* rwm
-
-
-# Pass through device files, compare with `ls -l /dev/nvidia*`
-lxc.mount.entry = /dev/nvidia0 dev/nvidia0 none bind,optional,create=file
-lxc.mount.entry = /dev/nvidiactl dev/nvidiactl none bind,optional,create=file
-lxc.mount.entry = /dev/nvidia-uvm dev/nvidia-uvm none bind,optional,create=file
-lxc.mount.entry = /dev/nvidia-modeset dev/nvidia-modeset none bind,optional,create=file
-lxc.mount.entry = /dev/nvidia-uvm-tools dev/nvidia-uvm-tools none bind,optional,create=file
-
-lxc.mount.entry = /dev/dri/card0 dev/dri/card0 none bind,optional,create=file,mode=0666
-lxc.mount.entry = /dev/dri/renderD128 dev/dri/renderD128 none bind,optional,create=file
-```
-
-```
-# Usage:
-
-```
-
-In container:
-
-```
-# NOT WORKING
-apt install nvidia-headless-no-dkms-565-server and nvidia-utils-565-server vulkan-tools
-apt remove --purge nvidia-kernel-dkms nvidia-kernel-source
-sudo tee /etc/modprobe.d/blacklist-nvidia.conf <<HERE
-blacklist nvidia
-blacklist nvidia_uvm
-blacklist nvidia_modeset
-blacklist nvidia_drm
-HERE
-
-# Test it
-nvidia-smi
-```
