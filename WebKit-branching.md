@@ -43,3 +43,8 @@ print(commits)
 with open('toPick.txt', 'w') as file:
     file.write('\n'.join(commits))
 ```
+
+Commit counts:
+```
+git shortlog --summary --since "January 1st 2022" > ~/Desktop/commits.txt
+```
