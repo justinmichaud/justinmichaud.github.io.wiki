@@ -1,6 +1,7 @@
 This my opinionated guide to setting up a WebKit dev container.
 
 Inside ~/Development, we have:
+```
 - 64/Development/
 -- DebugVersion/OpenSource (WebKit checkout)
 -- ReleaseVersion/OpenSource (WebKit checkout)
@@ -11,6 +12,7 @@ Inside ~/Development, we have:
 -- ^ same
 - wk-tools
 - webkit-container-sdk
+```
 
 ```
 # General config
