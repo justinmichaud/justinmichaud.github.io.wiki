@@ -6,10 +6,12 @@ podman run -ti --arch armhf -v arm7vol:/var/run/containers/ -v arm7vol:/var/lib/
 apt update; apt install -y podman fuse-overlayfs curl sudo nano
 visudo (%sudo   ALL=(ALL:ALL) NOPASSWD: ALL)
 
+sudo -i -u ubuntu
+
 # Ensure this works
 podman run -ti ubuntu
 
-sudo -i -u ubuntu
+(OR: RUNNER_ALLOW_RUNASROOT=1 ./run.sh for gh runner)
 
 [ GH instructions]
 
