@@ -1,7 +1,7 @@
 ```
 tmux
-podman rm gh-runner-intel
-podman run -ti --arch amd64 -v intelvol:/var/run/containers/ -v intelvol:/var/lib/containers/ --privileged=true --name gh-runner-intel --security-opt apparmor:unconfined ubuntu:noble /bin/bash
+podman rm gh-runner-32
+podman run -ti --arch armhf -v arm7vol:/var/run/containers/ -v arm7vol:/var/lib/containers/ --privileged=true --name gh-runner-32 --security-opt apparmor:unconfined ubuntu:noble /bin/bash
 
 apt update; apt install -y podman fuse-overlayfs
 
@@ -9,14 +9,11 @@ apt update; apt install -y podman fuse-overlayfs
 podman run -ti ubuntu
 
 # To re-enter:
-podman start gh-runner-intel
-podman attach gh-runner-intel
+podman start gh-runner-32
+podman attach gh-runner-32
 
 # For native arch:
 
-rm -rf ~/arm
-mkdir -p ~/arm/var/run/containers/storage
-mkdir -p ~/arm/var/lib/containers/storage
 podman rm gh-runner-arm
 podman run -ti --arch arm64 -v armvol:/var/run/containers/storage -v armvol:/var/lib/containers/storage --privileged=true --name gh-runner-arm --security-opt apparmor:unconfined ubuntu:noble /bin/bash
 
