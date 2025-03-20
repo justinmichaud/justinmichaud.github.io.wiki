@@ -150,6 +150,27 @@ Tested with 6.13. I added the two patches here (https://github.com/AmpereComputi
 
 Then I booted into the new kernel with grub, and my AMD card worked perfectly with wayland.
 
+Grub:
+```
+sudo vi /etc/default/grub
+
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR="$(sed 's, release .*$,,g' /etc/system-release)"
+GRUB_SAVEDEFAULT=true
+GRUB_DEFAULT=saved
+GRUB_DISABLE_SUBMENU=true
+GRUB_TERMINAL_OUTPUT="console serial"
+GRUB_CMDLINE_LINUX="pcie_aspm=off amdgpu.aspm=0 amdgpu.runpm=0 quiet console=tty1 console=ttyS0,115200"
+GRUB_DISABLE_RECOVERY="true"
+GRUB_ENABLE_BLSCFG=true
+
+```
+
+Then:
+```
+sudo grub2-mkconfig --output=/boot/grub2/grub.cfg
+```
+
 ```
 jmichaud@localhost-live:~/kernel$ cat kernel-local 
 CONFIG_ALTRA_ERRATUM_82288=y
