@@ -1,10 +1,17 @@
 ```
 tmux
-podman run -ti --name gh-runner ghcr.io/actions/actions-runner:latest
+mkdir -p ~/intel/var/run/containers/storage
+mkdir -p ~/intel/var/lib/containers/storage
+podman rm gh-runner-intel
+podman run -ti --arch amd64 -v ~/intel/var/run/containers/storage:/var/run/containers/storage -v ~/intel/var/lib/containers/storage:/var/lib/containers/storage --privileged=true --name gh-runner-intel --security-opt apparmor:unconfined --storage-driver=overlay ubuntu:noble
 
-OR
+apt update; apt install -y podman fuse-overlayfs
 
-podman run --security-opt apparmor:unconfined -ti --name gh-runner ghcr.io/actions/actions-runner:latest
+# Ensure this works
+podman run -ti ubuntu
 
-[ Follow GH instructions ]
+# To re-enter:
+podman attach gh-runner-intel
+
+[ Follow GH instructions to add worker: https://github.com/justinmichaud/webkit-container-sdk/settings/actions/runners/new?arch=arm64&os=linux ]
 ```
