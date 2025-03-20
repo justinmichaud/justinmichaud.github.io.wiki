@@ -3,7 +3,7 @@ tmux
 podman rm gh-runner-32
 podman run -ti --arch armhf -v arm7vol:/var/run/containers/ -v arm7vol:/var/lib/containers/ --privileged=true --name gh-runner-32 --security-opt apparmor:unconfined ubuntu:noble /bin/bash
 
-apt update; apt install -y podman fuse-overlayfs
+apt update; apt install -y podman fuse-overlayfs curl
 
 # Ensure this works
 podman run -ti ubuntu
