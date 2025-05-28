@@ -160,7 +160,7 @@ GRUB_SAVEDEFAULT=true
 GRUB_DEFAULT=saved
 GRUB_DISABLE_SUBMENU=true
 GRUB_TERMINAL_OUTPUT="console serial"
-GRUB_CMDLINE_LINUX="pcie_aspm=off amdgpu.aspm=0 amdgpu.runpm=0 quiet console=tty1 console=ttyS0,115200"
+GRUB_CMDLINE_LINUX="pcie_aspm=off amdgpu.aspm=0 amdgpu.runpm=0 quiet console=tty1 console=ttyS0,115200 mitigations=off"
 GRUB_DISABLE_RECOVERY="true"
 GRUB_ENABLE_BLSCFG=true
 
