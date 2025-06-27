@@ -112,7 +112,7 @@ sudo apt install -y \
 
 
 # /wkdev-sdk/scripts/container-only/wkdev-setup-zed --yes
-/wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
+# /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 HERE
 
