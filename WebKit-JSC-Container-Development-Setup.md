@@ -7,11 +7,8 @@ Inside ~/Development, we have:
 -- ReleaseVersion/OpenSource (WebKit checkout)
 -- Yocto/OpenSource (WebKit checkout)
 -- buildroot (From WPE project)
--- wk-tools (my config repo, mostly for JSCOnly development)
 - 32/Development/
 -- ^ same
-- wk-tools
-- webkit-container-sdk
 ```
 
 ```
@@ -38,7 +35,7 @@ git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
 echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
-echo "source ~/Development/webkit-container-sdk/register-sdk-on-host.sh" >> ~/.profile
+echo "source /home/jmichaud/Development/webkit-container-sdk/register-sdk-on-host.sh" >> ~/.profile
 cp /home/jmichaud/Development/wk-tools/configs/.lldbinit ~/.lldbinit
 
 cd ~/Development/DebugVersion && git clone git@github.com:WebKit/WebKit.git OpenSource && cd OpenSource && git remote add wpe git@github.com:WebPlatformForEmbedded/WPEWebKit.git && git remote add fork git@github.com:justinmichaud/WebKit.git && git remote add igalia ssh://git@gitlab.igalia.com:4429/teams/compilers/javascriptcore/web-kit.git && git fetch -a
@@ -71,11 +68,11 @@ tee ~/Development/64/.wkdev-firstrun << 'HERE'
 #!/bin/bash
 sudo chown -R jmichaud ~
 rm ~/.bashrc
-echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
-echo "export PS1=\""($(getconf LONG_BIT)-bit)|$PS1\"" >> ~/.bashrc
+echo "source /host/home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
+echo "export PS1=\"($(getconf LONG_BIT)-bit)|$PS1\"" >> ~/.bashrc
 rm ~/.lldbinit
-echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
-echo "command script import ~/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
+echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
+echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
 
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
@@ -113,9 +110,7 @@ sudo apt install -y \
     	file \
         cmake file cpio bc libncurses-dev
 
-
-# /wkdev-sdk/scripts/container-only/wkdev-setup-zed --yes
-# /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
+/wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 sudo apt install -y openssh-server
 echo "   Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/ssh_config
