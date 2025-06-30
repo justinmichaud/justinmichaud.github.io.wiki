@@ -67,7 +67,7 @@ cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 
 ## WebKit container with VSCode or Zed
 ```
-tee ~/Development/64/.wkdev-firstrun << HERE
+tee ~/Development/64/.wkdev-firstrun << 'HERE'
 #!/bin/bash
 sudo chown -R jmichaud ~
 rm ~/.bashrc
@@ -128,10 +128,12 @@ cp ~/Development/64/.wkdev-firstrun ~/Development/32/.wkdev-firstrun
 ```
 
 ```
-sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
-wkdev-create --name wkdev --create-home --home "/home/jmichaud/Development/64" --arch arm64 --tag 24.04
+wkdev-create --name wkdev64 --create-home --home "/home/jmichaud/Development/64" --arch arm64
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm32
 # chcon -Rt svirt_sandbox_file_t ~/wkdev-home # Fedora only
-wkdev-enter --name wkdev
+# sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
+wkdev-enter --name wkdev64
+wkdev-enter --name wkdev32
 ```
 
 ## Build WebKit/JSC
