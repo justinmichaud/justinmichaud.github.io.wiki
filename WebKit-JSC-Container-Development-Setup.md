@@ -69,7 +69,7 @@ tee ~/Development/64/.wkdev-firstrun << 'HERE'
 sudo chown -R jmichaud /home/jmichaud/
 rm ~/.bashrc
 echo "source /host/home/jmichaud/Development/wk-tools/bashrc" >> /home/jmichaud/.bashrc
-echo "export PS1=\"($(getconf LONG_BIT)-bit)\\$\${PS1}\"" >> /home/jmichaud/.bashrc
+echo "export PS1=\"($(getconf LONG_BIT)-bit)\${PS1}\"" >> /home/jmichaud/.bashrc
 rm /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> /home/jmichaud/.lldbinit
@@ -77,7 +77,8 @@ echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
-cp -r /host/home/jmichaud/.ssh /home/jmichaud/.ssh
+rm -rf /home/jmichaud/.ssh
+cp -r /host/home/jmichaud/.ssh /home/jmichaud/
 
 sudo apt install -y libdigest-crc-perl netcat-traditional zip
 
@@ -114,7 +115,9 @@ sudo apt install -y \
 
 sudo apt install -y openssh-server
 echo "Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/sshd_config
-sudo service enable sshd
+echo "PasswordAuthentication no" | sudo tee -a /etc/ssh/sshd_config
+echo "PubkeyAuthentication yes" | sudo tee -a /etc/ssh/sshd_config
+sudo service enable ssh
 
 HERE
 
