@@ -66,18 +66,18 @@ cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 ```
 tee ~/Development/64/.wkdev-firstrun << 'HERE'
 #!/bin/bash
-sudo chown -R jmichaud ~
+sudo chown -R jmichaud /home/jmichaud/
 rm ~/.bashrc
-echo "source /host/home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
-echo "export PS1=\"($(getconf LONG_BIT)-bit)|$PS1\"" >> ~/.bashrc
-rm ~/.lldbinit
-echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
-echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
+echo "source /host/home/jmichaud/Development/wk-tools/bashrc" >> /home/jmichaud/.bashrc
+echo "export PS1=\"($(getconf LONG_BIT)-bit)\\$\${PS1}\"" >> /home/jmichaud/.bashrc
+rm /home/jmichaud/.lldbinit
+echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> /home/jmichaud/.lldbinit
+echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> /home/jmichaud/.lldbinit
 
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
-cp -r /host/home/jmichaud/.ssh ~/.ssh
+cp -r /host/home/jmichaud/.ssh /home/jmichaud/.ssh
 
 sudo apt install -y libdigest-crc-perl netcat-traditional zip
 
@@ -113,7 +113,7 @@ sudo apt install -y \
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 sudo apt install -y openssh-server
-echo "   Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/ssh_config
+echo "Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/sshd_config
 sudo service enable sshd
 
 HERE
