@@ -111,6 +111,8 @@ sudo apt install -y \
     	file \
         cmake file cpio bc libncurses-dev
 
+rm -rf ~/.vscode*
+rm -rf ~/.zed*
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 sudo apt install -y openssh-server
