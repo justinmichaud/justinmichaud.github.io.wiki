@@ -70,7 +70,10 @@ cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 tee ~/Development/64/.wkdev-firstrun << HERE
 #!/bin/bash
 sudo chown -R jmichaud ~
+rm ~/.bashrc
 echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
+echo "export PS1=\""($(getconf LONG_BIT)-bit)|$PS1\"" >> ~/.bashrc
+rm ~/.lldbinit
 echo "command script import ~/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> ~/.lldbinit
 echo "command script import ~/Development/wk-tools/lldbinit.py" >> ~/.lldbinit
 
@@ -115,6 +118,7 @@ sudo apt install -y \
 # /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 sudo apt install -y openssh-server
+echo "   Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/ssh_config
 sudo service enable sshd
 
 HERE
