@@ -121,6 +121,8 @@ echo "Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/sshd_config
 echo "PasswordAuthentication no" | sudo tee -a /etc/ssh/sshd_config
 echo "PubkeyAuthentication yes" | sudo tee -a /etc/ssh/sshd_config
 
+unlink /home/jmichaud/Development/webkit-container-sdk || true
+unlink /home/jmichaud/Development/wk-tools || true
 ln -sf /host/home/jmichaud/Development/webkit-container-sdk /home/jmichaud/Development/webkit-container-sdk
 ln -sf /host/home/jmichaud/Development/wk-tools /home/jmichaud/Development/wk-tools
 
