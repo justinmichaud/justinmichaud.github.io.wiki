@@ -133,8 +133,11 @@ wkdev-create --name wkdev64 --create-home --home "/home/jmichaud/Development/64"
 wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm
 # chcon -Rt svirt_sandbox_file_t ~/wkdev-home # Fedora only
 # sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
-wkdev-enter --name wkdev64
-wkdev-enter --name wkdev32
+rm ~/.ssh/known_hosts
+wkdev-enter --name wkdev64 --exec -- sudo service ssh start
+wkdev-enter --name wkdev32 --exec -- sudo service ssh start
+ssh workstation64
+ssh workstation32
 ```
 
 ## Build WebKit/JSC
@@ -186,8 +189,8 @@ make menuconfig
 make -j 8
 ```
 
-# ARMv7 Container SDK
-I have instructions on the workstation setup page on how to build this image, and will work on getting it uploaded automatically.
+# ARMv7 Container SDK (building locally)
+I have instructions on the workstation setup page on how to build this image locally, but it should automatically work.
 
 ```
 # Moving the image if required
