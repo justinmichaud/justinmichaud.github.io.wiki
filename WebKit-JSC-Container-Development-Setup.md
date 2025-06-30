@@ -124,7 +124,7 @@ cp ~/Development/64/.wkdev-firstrun ~/Development/32/.wkdev-firstrun
 
 ```
 wkdev-create --name wkdev64 --create-home --home "/home/jmichaud/Development/64" --arch arm64
-wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm32
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm
 # chcon -Rt svirt_sandbox_file_t ~/wkdev-home # Fedora only
 # sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 jmichaud
 wkdev-enter --name wkdev64
