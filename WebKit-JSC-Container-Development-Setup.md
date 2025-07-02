@@ -130,6 +130,9 @@ unlink /home/jmichaud/Development/wk-tools || true
 ln -sf /host/home/jmichaud/Development/webkit-container-sdk /home/jmichaud/Development/webkit-container-sdk
 ln -sf /host/home/jmichaud/Development/wk-tools /home/jmichaud/Development/wk-tools
 
+mkdir -p /home/jmichaud/.config/zed/
+cp /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
+
 HERE
 
 chmod +x ~/Development/64/.wkdev-firstrun
