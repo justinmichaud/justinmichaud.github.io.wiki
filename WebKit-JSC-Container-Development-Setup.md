@@ -33,6 +33,10 @@ sudo apt install -y git
 
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
+git config --global core.excludesFile '~/.gitignore'
+
+echo ".idea" > ~/.gitignore
+echo ".cache" >> ~/.gitignore
 
 echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
 echo "source /home/jmichaud/Development/webkit-container-sdk/register-sdk-on-host.sh" >> ~/.profile
