@@ -78,6 +78,7 @@ echo "export PS1=\"($(getconf LONG_BIT)-bit)\${PS1}\"" >> /home/jmichaud/.bashrc
 rm /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> /home/jmichaud/.lldbinit
+echo "settings set plugin.jit-loader.gdb.enable on" >> /home/jmichaud/.lldbinit
 
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
