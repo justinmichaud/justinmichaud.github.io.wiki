@@ -50,6 +50,7 @@ cp -R ~/Development/DebugVersion/OpenSource ~/Development/Yocto
 cd ~/Development && git clone git@github.com:Igalia/webkit-container-sdk.git && cd webkit-container-sdk && git remote add fork git@github.com:justinmichaud/webkit-container-sdk.git && git fetch -a && git checkout justin-workstation
 
 cd ~/Development && git clone git@github.com:justinmichaud/wk-tools.git
+cd ~/Development && git clone git@github.com:ianlancetaylor/libbacktrace.git && cd libbacktrace && ./configure && make && sudo make install
 
 cd ~/Development && git clone git@github.com:WebPlatformForEmbedded/buildroot.git && cd buildroot && git remote add fork git@github.com:justinmichaud/buildroot.git && git fetch -a
 
@@ -119,6 +120,9 @@ rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
 rm -rf /home/jmichaud/.config
 /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
+
+cd ~/Development/libbacktrace && ./configure && make && sudo make install
+cd ~
 
 sudo apt install -y openssh-server
 echo "Port 22$(getconf LONG_BIT)" | sudo tee -a /etc/ssh/sshd_config
