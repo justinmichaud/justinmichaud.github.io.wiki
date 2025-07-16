@@ -86,9 +86,8 @@ git config --global user.email "jmichaud@igalia.com"
 rm -rf /home/jmichaud/.ssh
 cp -r /host/home/jmichaud/.ssh /home/jmichaud/
 
-sudo apt install -y libdigest-crc-perl netcat-traditional zip
-
-# For Yocto/Buildroot builds
+sudo add-apt-repository ppa:maveonair/helix-editor
+sudo apt update
 
 sudo apt install -y \
     	gawk \
@@ -116,7 +115,8 @@ sudo apt install -y \
     	zstd \
     	file \
         cmake file cpio bc libncurses-dev mold clang lldb clangd \
-        helix cargo
+        helix cargo \
+        libdigest-crc-perl netcat-traditional zip
 
 cargo install --locked zellij
 
