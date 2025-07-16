@@ -115,7 +115,10 @@ sudo apt install -y \
     	lz4 \
     	zstd \
     	file \
-        cmake file cpio bc libncurses-dev mold clang-19 lldb-19 clangd-19
+        cmake file cpio bc libncurses-dev mold clang lldb clangd \
+        helix cargo
+
+cargo install --locked zellij
 
 rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
