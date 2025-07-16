@@ -118,8 +118,6 @@ sudo apt install -y \
         helix cargo \
         libdigest-crc-perl netcat-traditional zip
 
-cargo install --locked zellij
-
 rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
 rm -rf /home/jmichaud/.config
