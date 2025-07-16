@@ -116,7 +116,7 @@ sudo apt install -y \
     	file \
         cmake file cpio bc libncurses-dev mold clang lldb clangd \
         helix cargo \
-        libdigest-crc-perl netcat-traditional zip
+        libdigest-crc-perl netcat-traditional zip ruby
 
 rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
