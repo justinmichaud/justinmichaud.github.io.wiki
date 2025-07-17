@@ -86,8 +86,12 @@ git config --global user.email "jmichaud@igalia.com"
 rm -rf /home/jmichaud/.ssh
 cp -r /host/home/jmichaud/.ssh /home/jmichaud/
 
-sudo add-apt-repository ppa:maveonair/helix-editor
-sudo apt update
+wget https://github.com/helix-editor/helix/releases/download/25.07/helix-25.07-aarch64-linux.tar.xz
+tar -xvf helix-*.tar.xz
+sudo mv helix-*/hx /bin
+mkdir -p ~/.config/helix && mv helix-*/runtime ~/.config/helix/runtime
+chmod +x /bin/hx
+rm -rf helix-*
 
 sudo apt install -y \
     	gawk \
@@ -115,7 +119,7 @@ sudo apt install -y \
     	zstd \
     	file \
         cmake file cpio bc libncurses-dev mold clang lldb clangd \
-        helix cargo \
+        cargo \
         libdigest-crc-perl netcat-traditional zip ruby
 
 rm -rf /home/jmichaud/.vscode*
