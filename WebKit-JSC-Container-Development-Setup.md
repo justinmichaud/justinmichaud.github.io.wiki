@@ -48,6 +48,9 @@ ln -s ~/Development/wk-tools/helix/ ~/.config/helix
 rm -rf ~/.config/kitty/
 ln -s ~/Development/wk-tools/kitty/ ~/.config/kitty
 
+rm -rf ~/hx-open.sh
+ln -s ~/Development/wk-tools/helix/hx-open.sh ~/hx-open.sh
+
 cd ~/Development/DebugVersion && git clone git@github.com:WebKit/WebKit.git OpenSource && cd OpenSource && git remote add wpe git@github.com:WebPlatformForEmbedded/WPEWebKit.git && git remote add fork git@github.com:justinmichaud/WebKit.git && git remote add igalia ssh://git@gitlab.igalia.com:4429/teams/compilers/javascriptcore/web-kit.git && git fetch -a
 
 cp -R ~/Development/DebugVersion/OpenSource ~/Development/ReleaseVersion
