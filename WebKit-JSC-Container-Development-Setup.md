@@ -67,7 +67,7 @@ cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 ```
 
 
-## WebKit container with VSCode or Zed
+## WebKit container with VSCode, Zed or helix
 ```
 tee ~/Development/64/.wkdev-firstrun << 'HERE'
 #!/bin/bash
@@ -236,42 +236,6 @@ export QT_XCB_FORCE_SOFTWARE_OPENGL=1
 WEBKIT_EXEC_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/bin" WEBKIT_INJECTED_BUNDLE_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/lib" WEBKIT_TOP_LEVEL="/home/jmichaud/Development/ReleaseVersion/OpenSource" COG_MODULEDIR="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform" /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog https://browserbench.org
 ```
 You may also need to disable the nvidia integration in wkdev-create.
-
-
-# ARMv7 container (Not normally needed, see above; included for completeness)
-The wkdev armv7 container can be used instead, as long as you pass in --32-bit to build-webkit. This is mostly for building other software.
-
-```
-# Make the wkdev lxc container
-sudo lxc-create --name wkdev32 --template download -- --dist ubuntu --release noble --arch armhf
-
-sudo vi /var/lib/lxc/wkdev32/config
-
-# Add this:
-# Home
-lxc.mount.entry = /home/jmichaud/Development/32 home/jmichaud none bind,create=dir
-# For podman
-lxc.apparmor.profile = unconfined
-lxc.cgroup.devices.allow = a
-lxc.cap.drop =
-```
-
-```
-sudo lxc-start --name wkdev32 --daemon
-sudo lxc-attach --name wkdev32
-# sudo lxc-stop --name wkdev32
-# sudo lxc-destroy --name wkdev32
-
-# Inside lxc
-
-rm -rf /root
-ln -s /home/jmichaud /root
-apt install -y podman runc
-
-# from `id` on host
-useradd jmichaud -u 1000 -d /home/jmichaud/ -o
-sudo -i -u jmichaud /bin/bash
-```
 
 
 # Running out of memory
