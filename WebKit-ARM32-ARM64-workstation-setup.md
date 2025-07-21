@@ -86,6 +86,11 @@ ls /proc/sys/fs/binfmt_misc
 
 # Use the docker.io version
 podman run --rm --privileged multiarch/qemu-user-static --reset -p yes
+# Arm64 host:
+git clone git@github.com:qiongzhu/multiarch-on-aarch64.git
+cd multiarch-on-aarch64
+podman build -t multiarch-on-aarch64:latest -f Dockerfile .
+podman run -it --rm --privileged multiarch-on-aarch64:latest
 
 # Test it out
 sudo podman run --arch riscv64 -it ubuntu # or arm, arm64
@@ -94,9 +99,6 @@ getconf LONG_BIT # Should be 32 for arm
 ps -uax # Look for pid 1, qemu for qemu, bash for native
 ```
 
-### Running another arch natively (armv7 on arm64)
-In order to build and test the armv7 port, we want to run an armhf container on an arm64 workstation without emulation.
-TODO
 
 ### Building custom sdk container for another arch
 
