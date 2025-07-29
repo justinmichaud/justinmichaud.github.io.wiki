@@ -178,6 +178,10 @@ wkdev-enter # Or use the VSCode/zed terminal
 # WebKit
 build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
 
+# Or
+
+cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DCMAKE_CXX_FLAGS=-flto
+
 # JSCOnly with my helpers
 
 source init-debug
