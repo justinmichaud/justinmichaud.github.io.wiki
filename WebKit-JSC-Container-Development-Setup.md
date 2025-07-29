@@ -129,7 +129,8 @@ sudo apt install -y \
     	file \
         cmake file cpio bc libncurses-dev mold clang lldb clangd \
         cargo \
-        libdigest-crc-perl netcat-traditional zip ruby
+        libdigest-crc-perl netcat-traditional zip ruby \
+lsb-release wget software-properties-common gnupg
 
 rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
