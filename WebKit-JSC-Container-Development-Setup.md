@@ -153,12 +153,7 @@ ln -sf /host/home/jmichaud/Development/wk-tools /home/jmichaud/Development/wk-to
 mkdir -p /home/jmichaud/.config/zed/
 cp /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
 
-sudo apt remove clang* -y
-sudo apt autoremove -y
-wget https://apt.llvm.org/llvm.sh
-chmod +x llvm.sh
-sudo ./llvm.sh 19
-rm llvm.sh
+sudo apt remove clang* -y; sudo apt autoremove -y; wget https://apt.llvm.org/llvm.sh; chmod +x llvm.sh; sudo ./llvm.sh 18; rm llvm.sh
 
 HERE
 
@@ -189,7 +184,7 @@ build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKT
 # Production Build
 
 rm -rf compile_commands.json; rm -rf WebKitBuild; git clean -fd
-CC=clang-19 CXX=clang++-19 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DCMAKE_CXX_FLAGS=-flto
+CC=clang-18 CXX=clang++-18 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DCMAKE_CXX_FLAGS=-flto
 ninja -j 60
 
 # JSCOnly with my helpers
