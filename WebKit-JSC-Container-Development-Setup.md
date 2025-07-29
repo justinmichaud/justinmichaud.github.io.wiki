@@ -156,7 +156,7 @@ sudo apt remove clang* -y
 sudo apt autoremove -y
 wget https://apt.llvm.org/llvm.sh
 chmod +x llvm.sh
-sudo ./llvm.sh 20
+sudo ./llvm.sh 19
 rm llvm.sh
 
 HERE
