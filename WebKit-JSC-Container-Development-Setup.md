@@ -152,6 +152,13 @@ ln -sf /host/home/jmichaud/Development/wk-tools /home/jmichaud/Development/wk-to
 mkdir -p /home/jmichaud/.config/zed/
 cp /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
 
+sudo apt remove clang* -y
+sudo apt autoremove -y
+wget https://apt.llvm.org/llvm.sh
+chmod +x llvm.sh
+sudo ./llvm.sh 20
+rm llvm.sh
+
 HERE
 
 chmod +x ~/Development/64/.wkdev-firstrun
