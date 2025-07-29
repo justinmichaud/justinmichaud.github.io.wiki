@@ -185,7 +185,7 @@ build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKT
 
 rm -rf compile_commands.json; rm -rf WebKitBuild; git clean -fd
 CC=clang-18 CXX=clang++-18 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DCMAKE_CXX_FLAGS=-flto
-CC=clang-18 CXX=clang++-18 linux32 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DDEVELOPER_MODE_FATAL_WARNINGS=OFF -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file' -DUSE_LD_LLD=OFF -DFORCE_32BIT=ON
+CC=clang-18 CXX=clang++-18 linux32 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DDEVELOPER_MODE_FATAL_WARNINGS=OFF -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -mthumb -march=armv7-a+fp -fno-omit-frame-pointer' -DCMAKE_C_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -mthumb -march=armv7-a+fp -fno-omit-frame-pointer' -DUSE_LD_LLD=OFF -DFORCE_32BIT=ON -DCMAKE_PREFIX_PATH="/usr" -DCMAKE_LIBRARY_ARCHITECTURE=armv7-a+fp 
 ninja -j 60
 
 # JSCOnly with my helpers
