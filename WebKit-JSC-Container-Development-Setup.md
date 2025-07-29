@@ -185,6 +185,7 @@ build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKT
 
 rm -rf compile_commands.json; rm -rf WebKitBuild; git clean -fd
 CC=clang-18 CXX=clang++-18 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON -DCMAKE_CXX_FLAGS=-flto
+CC=clang-18 CXX=clang++-18 linux32 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=RelWithDebInfo -GNinja -DDEVELOPER_MODE=ON
 ninja -j 60
 
 # JSCOnly with my helpers
