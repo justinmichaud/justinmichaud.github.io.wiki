@@ -156,6 +156,8 @@ cp /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmic
 
 sudo apt remove clang* -y; sudo apt autoremove -y; wget https://apt.llvm.org/llvm.sh; chmod +x llvm.sh; sudo ./llvm.sh 18; rm llvm.sh
 
+rustup component add rust-analyzer
+
 HERE
 
 chmod +x ~/Development/64/.wkdev-firstrun
