@@ -101,6 +101,7 @@ sudo mv helix-*/hx /bin
 mkdir -p ~/.config/helix && mv helix-*/runtime ~/.config/helix/runtime
 chmod +x /bin/hx
 rm -rf helix-*
+sudo cp ~/Development/helix/target/release/hx /bin
 
 sudo apt install -y \
     	gawk \
