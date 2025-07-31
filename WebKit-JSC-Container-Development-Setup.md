@@ -21,13 +21,17 @@ ssh-keygen -t ed25519-sk -C "jmichaud@igalia.com"
 # Add to GitHub, GitLab, SSH remotes
 
 mkdir ~/tmp
-mkdir ~/Development
-mkdir ~/tmp
 sudo chmod 777 ~/Development
 sudo chown -R jmichaud ~/Development
 mkdir ~/Development/DebugVersion
 mkdir ~/Development/ReleaseVersion
-mkdir ~/Development/Yocto
+mkdir ~/Development/64
+mkdir ~/Development/64/DebugVersion
+mkdir ~/Development/64/ReleaseVersion
+mkdir ~/Development/64/Yocto
+mkdir ~/Development/32
+mkdir ~/Development/32/DebugVersion
+mkdir ~/Development/32/ReleaseVersion
 
 sudo apt install -y git
 
@@ -54,14 +58,16 @@ ln -s ~/Development/wk-tools/helix/hx-open.sh ~/hx-open.sh
 cd ~/Development/DebugVersion && git clone git@github.com:WebKit/WebKit.git OpenSource && cd OpenSource && git remote add wpe git@github.com:WebPlatformForEmbedded/WPEWebKit.git && git remote add fork git@github.com:justinmichaud/WebKit.git && git remote add igalia ssh://git@gitlab.igalia.com:4429/teams/compilers/javascriptcore/web-kit.git && git fetch -a
 
 cp -R ~/Development/DebugVersion/OpenSource ~/Development/ReleaseVersion
-cp -R ~/Development/DebugVersion/OpenSource ~/Development/Yocto
+cp -R ~/Development/DebugVersion/OpenSource ~/Development/64/Development/Yocto
+cp -R ~/Development/DebugVersion/OpenSource ~/Development/64/Development/DebugVersion
+cp -R ~/Development/DebugVersion/OpenSource ~/Development/64/Development/ReleaseVersion
+cp -R ~/Development/DebugVersion/OpenSource ~/Development/32/Development/DebugVersion
+cp -R ~/Development/DebugVersion/OpenSource ~/Development/32/Development/ReleaseVersion
 
 cd ~/Development && git clone git@github.com:Igalia/webkit-container-sdk.git && cd webkit-container-sdk && git remote add fork git@github.com:justinmichaud/webkit-container-sdk.git && git fetch -a && git checkout justin-workstation
-
 cd ~/Development && git clone git@github.com:justinmichaud/wk-tools.git
 cd ~/Development && git clone git@github.com:ianlancetaylor/libbacktrace.git && cd libbacktrace && ./configure && make && sudo make install
-
-cd ~/Development && git clone git@github.com:WebPlatformForEmbedded/buildroot.git && cd buildroot && git remote add fork git@github.com:justinmichaud/buildroot.git && git fetch -a
+cd ~/Development/64/Development && git clone git@github.com:WebPlatformForEmbedded/buildroot.git && cd buildroot && git remote add fork git@github.com:justinmichaud/buildroot.git && git fetch -a
 
 # Gnome settings
 cd ~/Development/wk-tools/gnome-config/ && ./gnome.sh
@@ -102,6 +108,15 @@ mkdir -p ~/.config/helix && mv helix-*/runtime ~/.config/helix/runtime
 chmod +x /bin/hx
 rm -rf helix-*
 sudo cp ~/Development/helix/target/release/hx /bin
+
+rm -rf ~/.config/helix
+ln -s ~/Development/wk-tools/helix/ ~/.config/helix
+
+rm -rf ~/.config/kitty/
+ln -s ~/Development/wk-tools/kitty/ ~/.config/kitty
+
+rm -rf ~/hx-open.sh
+ln -s ~/Development/wk-tools/helix/hx-open.sh ~/hx-open.sh
 
 sudo apt install -y \
     	gawk \
@@ -258,6 +273,7 @@ When running cog inside podman, you may need:
 cat ~/.profile 
 export LIBGL_ALWAYS_SOFTWARE=1
 export QT_XCB_FORCE_SOFTWARE_OPENGL=1
+export LD_LIBRARY_PATH=/usr/lib/arm-linux-gnueabihf:$LD_LIBRARY_PATH
 
 WEBKIT_EXEC_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/bin" WEBKIT_INJECTED_BUNDLE_PATH="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/lib" WEBKIT_TOP_LEVEL="/home/jmichaud/Development/ReleaseVersion/OpenSource" COG_MODULEDIR="/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform" /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog https://browserbench.org
 ```
