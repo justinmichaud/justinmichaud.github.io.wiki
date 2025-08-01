@@ -95,11 +95,16 @@ echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSou
 echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> /home/jmichaud/.lldbinit
 echo "settings set plugin.jit-loader.gdb.enable on" >> /home/jmichaud/.lldbinit
 
+rustup component add rust-analyzer
+
 git config --global user.name "Justin Michaud"
 git config --global user.email "jmichaud@igalia.com"
 
 rm -rf /home/jmichaud/.ssh
 cp -r /host/home/jmichaud/.ssh /home/jmichaud/
+
+rm -rf ~/.config/helix
+ln -s ~/Development/wk-tools/helix/ ~/.config/helix
 
 wget https://github.com/helix-editor/helix/releases/download/25.07/helix-25.07-aarch64-linux.tar.xz
 tar -xvf helix-*.tar.xz
@@ -108,9 +113,6 @@ mkdir -p ~/.config/helix && mv helix-*/runtime ~/.config/helix/runtime
 chmod +x /bin/hx
 rm -rf helix-*
 sudo cp ~/Development/helix/target/release/hx /bin
-
-rm -rf ~/.config/helix
-ln -s ~/Development/wk-tools/helix/ ~/.config/helix
 
 rm -rf ~/.config/kitty/
 ln -s ~/Development/wk-tools/kitty/ ~/.config/kitty
