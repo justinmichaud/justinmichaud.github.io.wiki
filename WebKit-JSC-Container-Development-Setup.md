@@ -210,7 +210,7 @@ CC=clang-18 CXX=clang++-18 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=Release -GNinja -
 
 CC=clang-18 CXX=clang++-18 linux32 cmake -DPORT=GTK -DCMAKE_BUILD_TYPE=Release -GNinja -DDEVELOPER_MODE=ON -DDEVELOPER_MODE_FATAL_WARNINGS=OFF -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -mthumb -march=armv7-a+fp -fno-omit-frame-pointer -gline-tables-only' -DCMAKE_C_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -mthumb -march=armv7-a+fp -fno-omit-frame-pointer -gline-tables-only' -DUSE_LD_LLD=OFF -DFORCE_32BIT=ON -DCMAKE_PREFIX_PATH="/usr" -DCMAKE_LIBRARY_ARCHITECTURE=armv7-a+fp ..
 
-ninja -j 60
+cd ~/Development/ReleaseVersion/OpenSource/WebKitBuild/ && ninja -j 60 && cd ..
 
 # JSCOnly with my helpers
 
