@@ -33,4 +33,6 @@ TERM=vt100 ./Tools/Scripts/display-profiler-output JSCProfile...
 # or
 
 echo "s" | ./Tools/Scripts/display-profiler-output JSCProfile-... | more
+
+for file in ./JSCProfile-*.json; do echo "d" | ./Tools/Scripts/display-profiler-output "$file" > "${file}-summary.txt"; done
 ```
