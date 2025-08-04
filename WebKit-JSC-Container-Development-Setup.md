@@ -94,6 +94,7 @@ rm /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/DebugVersion/OpenSource/Tools/lldb/lldb_webkit.py" >> /home/jmichaud/.lldbinit
 echo "command script import /host/home/jmichaud/Development/wk-tools/lldbinit.py" >> /home/jmichaud/.lldbinit
 echo "settings set plugin.jit-loader.gdb.enable on" >> /home/jmichaud/.lldbinit
+echo "settings set target.process.follow-fork-mode child" >> /home/jmichaud/.lldbinit
 
 rustup component add rust-analyzer
 
