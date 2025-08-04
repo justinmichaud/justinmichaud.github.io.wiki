@@ -20,5 +20,17 @@ TERM=vt100 clear; WEBKIT2_PAUSE_WEB_PROCESS_ON_LAUNCH=0 JSC_useFTLJIT=0 JSC_jitD
 ```
 rm /tmp/JSCSampilingProfile-*; TERM=vt100 clear; JSC_useFTLJIT=0 JSC_useSharedArrayBuffer=1 JSC_exposeProfilersOnGlobalObject=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_useSamplingProfiler=1 JSC_validateOptions=1 JSC_samplingProfilerPath=/tmp/ WebKitBuild/bin/MiniBrowser http://localhost:8080
 
-./Tools/Scripts/display-profiler-output /tmp/JSCSampilingProfile...
+TERM=vt100 ./Tools/Scripts/display-profiler-output /tmp/JSCSampilingProfile...
+```
+
+# JSC bytecode profiler
+
+```
+rm JSCProfile* JSCSampilingProfile-*; TERM=vt100 clear; JSC_useFTLJIT=0 JSC_useSharedArrayBuffer=1 JSC_exposeProfilersOnGlobalObject=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_useSamplingProfiler=1 JSC_validateOptions=1 JSC_useProfiler=1 JSC_dumpProfilerDataAtExit=1 JSC_abbreviateSourceCodeForProfiler=1 WebKitBuild/bin/MiniBrowser http://localhost:8080
+
+TERM=vt100 ./Tools/Scripts/display-profiler-output JSCProfile...
+
+# or
+
+./Tools/Scripts/display-profiler-output JSCProfile... | more
 ```
