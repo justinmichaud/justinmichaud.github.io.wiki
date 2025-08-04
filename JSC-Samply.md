@@ -32,5 +32,5 @@ TERM=vt100 ./Tools/Scripts/display-profiler-output JSCProfile...
 
 # or
 
-./Tools/Scripts/display-profiler-output JSCProfile... | more
+echo "s" | ./Tools/Scripts/display-profiler-output JSCProfile-... | more
 ```
