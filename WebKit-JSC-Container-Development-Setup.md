@@ -110,7 +110,7 @@ ln -s ~/Development/wk-tools/helix/ ~/.config/helix
 wget https://github.com/helix-editor/helix/releases/download/25.07/helix-25.07-aarch64-linux.tar.xz
 tar -xvf helix-*.tar.xz
 sudo mv helix-*/hx /bin
-mkdir -p ~/.config/helix && mv helix-*/runtime ~/.config/helix/runtime
+mv helix-*/runtime ~/.config/helix/runtime
 chmod +x /bin/hx
 rm -rf helix-*
 sudo cp ~/Development/helix/target/release/hx /bin
