@@ -156,7 +156,7 @@ lsb-release wget software-properties-common gnupg
 rm -rf /home/jmichaud/.vscode*
 rm -rf /home/jmichaud/.zed*
 rm -rf /home/jmichaud/.config
-/wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
+# /wkdev-sdk/scripts/container-only/wkdev-setup-vscode --yes --no-proprietary
 
 cd ~/Development/libbacktrace && ./configure && make && sudo make install
 cd ~
