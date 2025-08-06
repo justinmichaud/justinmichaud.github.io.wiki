@@ -26,12 +26,14 @@ sudo chown -R jmichaud ~/Development
 mkdir ~/Development/DebugVersion
 mkdir ~/Development/ReleaseVersion
 mkdir ~/Development/64
-mkdir ~/Development/64/DebugVersion
-mkdir ~/Development/64/ReleaseVersion
-mkdir ~/Development/64/Yocto
-mkdir ~/Development/32
-mkdir ~/Development/32/DebugVersion
-mkdir ~/Development/32/ReleaseVersion
+mkdir ~/Development/64/Development
+mkdir ~/Development/64/Development/DebugVersion
+mkdir ~/Development/64/Development/ReleaseVersion
+mkdir ~/Development/64/Development/Yocto
+mkdir ~/Development/32/
+mkdir ~/Development/32/Development
+mkdir ~/Development/32/Development/DebugVersion
+mkdir ~/Development/32/Development/ReleaseVersion
 
 sudo apt install -y git
 
