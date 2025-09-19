@@ -91,9 +91,10 @@ cd /home/jmichaud/Development/DebugVersion/OpenSource/WebKitBuild/JSCOnly/Debug/
 # Debug unit test
 
 ```
-run-webkit-tests --additional-env-var=WEB_PROCESS_CMD_PREFIX='/usr/bin/gdbserver --no-startup-with-shell localhost:9090' --show-window --no-timeout --no-retry /path/to/tests
+lldb
+b Threading.cpp:518
+process handle SIGUSR1 -n false -p true -s false
+process attach --name WebKitWebProcess --waitfor
 
-gdb WebKitBuild/Release/GTK/bin/WebKitWebProcess
-handle SIGUSR1 nostop noprint
-target remote localhost:9090
+run-webkit-tests --show-window --no-timeout --no-retry /path/to/tests
 ```
