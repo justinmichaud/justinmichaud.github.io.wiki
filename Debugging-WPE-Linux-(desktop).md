@@ -98,3 +98,9 @@ process attach --name WebKitWebProcess --waitfor
 
 run-webkit-tests --show-window --no-timeout --no-retry /path/to/tests
 ```
+
+# Using rr
+
+```
+objdump -d WebKitBuild/JSCOnly/Debug/bin/jsc | grep -i 'strex' | wc -l
+```
