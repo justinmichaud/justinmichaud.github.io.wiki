@@ -104,3 +104,9 @@ run-webkit-tests --show-window --no-timeout --no-retry /path/to/tests
 ```
 objdump -d WebKitBuild/JSCOnly/Debug/bin/jsc | grep -i 'strex' | wc -l
 ```
+
+# Dump class layout
+```
+nm -gDC WebKitBuild/GTK/Release/lib/libwebkitgtk-6.0.so | grep Style
+
+```
