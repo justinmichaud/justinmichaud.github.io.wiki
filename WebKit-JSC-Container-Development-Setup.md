@@ -287,4 +287,4 @@ You may also need to disable the nvidia integration in wkdev-create.
 
 # Running out of memory
 
-If you run out of memory using build-webkit, try setting the environment variable `CMAKE_BUILD_PARALLEL_LEVEL=50` to a lower number.
+If you run out of memory using build-webkit, try setting the environment variable `CMAKE_BUILD_PARALLEL_LEVEL=50` or `NUMBER_OF_PROCESSORS=50` to a lower number.
