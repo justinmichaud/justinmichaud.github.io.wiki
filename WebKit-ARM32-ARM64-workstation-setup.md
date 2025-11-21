@@ -206,3 +206,6 @@ Then:
 ```
 sudo grub2-mkconfig --output=/boot/grub2/grub.cfg
 ```
+
+### No video through OpenBMC with no monitor connected
+Add nomodeset to grub options. Note that debian 13 uses update-grub instead of grub2-mkconfig.
