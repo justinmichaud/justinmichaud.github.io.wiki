@@ -96,7 +96,10 @@ apt install -y \
     	file \
         cmake liblz4-tool
 
-Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_1_1_API=ON -DENABLE_WPE_PLATFORM=OFF"
+# VERY IMPORTANT******
+unset LD_LIBRARY_PATH
+
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON"
 ```
 
 ### Debugging bitbake issues
@@ -145,11 +148,7 @@ cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
 
-# Copy and paste this for natural scrolling
-sudo tee -a /etc/xdg/weston/weston.ini <<'PI'
-[libinput]
-natural-scroll=true
-PI
+echo "[libinput]\nnatural-scroll=true\n" | sudo tee -a /etc/xdg/weston/weston.ini
 
 systemctl start weston
 # in graphical shell now
@@ -162,8 +161,6 @@ mkdir WebKitBuild
 Tools/CISupport/built-product-archive --platform=wpe --release extract
 source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
 Tools/Scripts/run-minibrowser --wpe -P wl
-# In another terminal
-/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cogctl open https://browserbench.org
 
 # Alternatively, for debugging
 JSC_validateOptions=1 WEBKIT_EXEC_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/bin WEBKIT_INJECTED_BUNDLE_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib LD_LIBRARY_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib COG_MODULEDIR=/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform /WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog --enable-write-console-messages-to-stdout=1 https://jacobdeichert.github.io/wasm-astar/
