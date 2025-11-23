@@ -133,6 +133,7 @@ sudo umount /media/jmichaud/*
 export DEVICESDCARD=/dev/mmcblk0
 sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/webkit-dev-ci-tools.*" Tools/yocto/deploy_image_scripts/wic-to-sdcard.sh"
 sync
+sudo udisksctl power-off -b $DEVICESDCARD
 
 ```
 
