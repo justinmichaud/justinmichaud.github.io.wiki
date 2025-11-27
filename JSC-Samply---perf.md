@@ -46,3 +46,9 @@ echo "s" | ./Tools/Scripts/display-profiler-output JSCProfile-... | more
 
 for file in ./JSCProfile-*.json; do echo "d" | ./Tools/Scripts/display-profiler-output "$file" > "${file}-summary.txt"; done
 ```
+
+# Running microbenchmarks
+
+```
+run-jsc-benchmarks --benchmarks="for-of-vs-for-each" --microbenchmarks TipOfTree:WebKitBuildToT/Release/jsc Patched:WebKitBuild/Release/jsc
+```
