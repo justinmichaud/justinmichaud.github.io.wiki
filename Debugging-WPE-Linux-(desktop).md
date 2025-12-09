@@ -119,3 +119,5 @@ lldb -p $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/Ope
 ```
 
 Turn on child process debuggability
+
+Remember to check Console for sandbox violations
