@@ -110,3 +110,10 @@ objdump -d WebKitBuild/JSCOnly/Debug/bin/jsc | grep -i 'strex' | wc -l
 nm -gDC WebKitBuild/GTK/Release/lib/libwebkitgtk-6.0.so | grep Style
 
 ```
+
+# Mac minibrowser lldb
+
+```
+__XPC_WEBKIT2_PAUSE_WEB_PROCESS_ON_LAUNCH=1 __XPC_JSC_useJIT=0 JSC_useJIT=0 DYLD_FRAMEWORK_PATH=/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/ WebKitBuild/Release/MiniBrowser.app/Contents/MacOS/MiniBrowser https://example.com
+lldb -p $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent.Development" {print $2}')
+```
