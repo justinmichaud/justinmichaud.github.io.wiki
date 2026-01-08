@@ -121,3 +121,22 @@ lldb -p $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/Ope
 Turn on child process debuggability
 
 Remember to check Console for sandbox violations
+
+# Heap breakdown
+
+```
+brew install moreutils
+```
+
+Compile with #define 
+
+```
+# linux
+JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://192.168.0.1:8080' |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'
+
+# mac
+JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://192.168.0.1:8080'
+
+watch -n 5 vmmap $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent.Development" {print $2}' | tail -n +2) |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'
+```
+
