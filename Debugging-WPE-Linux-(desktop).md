@@ -136,10 +136,10 @@ Compile with #define BENABLE_MALLOC_HEAP_BREAKDOWN / ENABLE_MALLOC_HEAP_BREAKDOW
 
 ```
 # linux
-JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://192.168.0.1:8080' |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'
+JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://127.0.0.1:8080' |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'
 
 # mac
-JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://192.168.0.1:8080'
+JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://127.0.0.1:8080'
 
 watch -n 5 vmmap $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent.Development" {print $2}' | tail -n +2) |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'
 ```
