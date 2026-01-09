@@ -128,7 +128,11 @@ Remember to check Console for sandbox violations
 brew install moreutils
 ```
 
-Compile with #define 
+#mac
+Compile with #define BENABLE_MALLOC_HEAP_BREAKDOWN / ENABLE_MALLOC_HEAP_BREAKDOWN
+
+#linux
+-DENABLE_MALLOC_HEAP_BREAKDOWN=on
 
 ```
 # linux
