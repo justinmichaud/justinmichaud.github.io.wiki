@@ -141,6 +141,9 @@ JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://1
 # mac
 JSC_jitMemoryReservationSize=0 Tools/Scripts/run-minibrowser --release 'http://127.0.0.1:8080'
 
+javascript:$vm.gc()
+notifyutil -p org.WebKit.lowMemory
+
 while :; do vmmap $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent.Development" {print $2}') |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'; sleep 5; done
 ```
 
