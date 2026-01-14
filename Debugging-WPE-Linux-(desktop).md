@@ -147,3 +147,10 @@ notifyutil -p org.WebKit.lowMemory
 while :; do vmmap $(ps -ef | awk '$8=="/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent.Development" {print $2}') |& grep --line-buffered Assembler |  ts '[%Y-%m-%d %H:%M:%S]'; sleep 5; done
 ```
 
+System malloc + instruments:
+```
+clear; build-webkit --release --export-compile-commands --system-malloc --enable-debug-symbols=full
+
+MallocStackLogging=1 DYLD_FRAMEWORK_PATH=/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/ Malloc=1 __XPC_Malloc=1 JSC_jitMemoryReservationSize=0 __XPC_JSC_jitMemoryReservationSize=0 JSC_validateOptions=1 xcrun xctrace record --template Allocations --output trace.trace --launch -- WebKitBuild/Release/MiniBrowser.app/Contents/MacOS/MiniBrowser 'http://127.0.0.1:8080'
+```
+
