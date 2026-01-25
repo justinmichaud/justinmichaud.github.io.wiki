@@ -154,3 +154,26 @@ clear; build-webkit --release --export-compile-commands --system-malloc --enable
 MallocStackLogging=1 DYLD_FRAMEWORK_PATH=/Users/justinmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/ Malloc=1 __XPC_Malloc=1 JSC_jitMemoryReservationSize=0 __XPC_JSC_jitMemoryReservationSize=0 JSC_validateOptions=1 xcrun xctrace record --template Allocations --output trace.trace --launch -- WebKitBuild/Release/MiniBrowser.app/Contents/MacOS/MiniBrowser 'http://127.0.0.1:8080'
 ```
 
+
+# Memory sampling macos
+
+```
+diff --git a/Source/WebKit/UIProcess/WebProcessPool.cpp b/Source/WebKit/UIProcess/WebProcessPool.cpp
+index 46a8b1a0df62..3e3927de9113 100644
+--- a/Source/WebKit/UIProcess/WebProcessPool.cpp
++++ b/Source/WebKit/UIProcess/WebProcessPool.cpp
+@@ -1110,6 +1110,7 @@ void WebProcessPool::initializeNewWebProcess(WebProcessProxy& process, WebsiteDa
+ 
+     registerDisplayConfigurationCallback();
+     registerHighDynamicRangeChangeCallback();
++    startMemorySampler(120);
+ }
+ 
+ void WebProcessPool::prewarmProcess()
+
+clear; build-webkit --release --export-compile-commands --enable-debug-symbols=full --memory-sampler
+
+JSC_useJIT=0 __XPC_JSC_useJIT=0 JSC_validateOptions=1 WEBKIT_SAMPLE_MEMORY=1 Tools/Scripts/run-minibrowser --release 'http://127.0.0.1:8080'
+
+
+```
