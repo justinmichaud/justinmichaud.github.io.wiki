@@ -234,3 +234,12 @@ ulimit -c unlimited
 
 cogctl -y open "https://browserbench.org/JetStream/?report=true"
 ```
+
+# Running on Desktop
+
+```
+tar -xvpsf ~/Development/64/Development/buildroot/output/images/rootfs.tar -C ~/Development/32/wperoot
+
+# in 32-bit container
+sudo chroot wperoot /bin/sh
+```
