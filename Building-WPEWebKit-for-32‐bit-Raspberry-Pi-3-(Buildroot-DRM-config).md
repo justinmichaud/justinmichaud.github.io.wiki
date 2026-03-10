@@ -44,11 +44,11 @@ Make partitions on sd card (boot 512mb, root)
 
 ```
 # Change mount paths
-sudo cp -R output/images/rpi-firmware/* /run/media/justin/BOOT/ && sudo cp output/images/zImage /run/media/justin/BOOT/ && sudo cp output/images/bcm2710-rpi-3* /run/media/justin/BOOT/ && sudo tar -xvpsf output/images/rootfs.tar -C /run/media/justin/rootfs/
+sudo cp -R output/images/rpi-firmware/* /media/jmichaud/BOOT/ && sudo cp output/images/zImage /media/jmichaud/BOOT/ && sudo cp output/images/bcm2710-rpi-3* /media/jmichaud/BOOT/ && sudo tar -xvpsf output/images/rootfs.tar -C /media/jmichaud/rootfs/
 ```
 
 ```
-(or just to update after rebuilding:) sudo tar -xvpsf output/images/rootfs.tar -C /run/media/justin/rootfs/ --overwrite-dir --recursive-unlink
+(or just to update after rebuilding:) sudo tar -xvpsf output/images/rootfs.tar -C /media/jmichaud/rootfs/ --overwrite-dir --recursive-unlink
 ```
 
 See below to update via scp
@@ -211,3 +211,11 @@ https://browserbench.org/JetStream/?report=true
     cog https://browserbench.org/MotionMark
 ``
 open http://rpi-ip:9999/ on desktop
+
+
+# Pi wifi
+
+Target packages -> Networking applications -> wpa_supplicant (Enable wpa_supplicant and wpa_cli)
+Target packages -> Networking applications -> wireless-tools
+
+wpa_passphrase "Ducky0183" "PW" | sudo tee /media/jmichaud/rootfs/etc/wpa_supplicant.conf
