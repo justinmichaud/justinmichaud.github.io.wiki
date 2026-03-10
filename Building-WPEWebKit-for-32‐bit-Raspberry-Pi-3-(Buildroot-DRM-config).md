@@ -209,7 +209,7 @@ https://browserbench.org/JetStream/?report=true
 ```
     export WEBKIT_INSPECTOR_HTTP_SERVER=0.0.0.0:9999
     cog https://browserbench.org/MotionMark
-``
+```
 open http://rpi-ip:9999/ on desktop
 
 
@@ -218,4 +218,8 @@ open http://rpi-ip:9999/ on desktop
 Target packages -> Networking applications -> wpa_supplicant (Enable wpa_supplicant and wpa_cli)
 Target packages -> Networking applications -> wireless-tools
 
+rfkill???
+
 wpa_passphrase "Ducky0183" "PW" | sudo tee /media/jmichaud/rootfs/etc/wpa_supplicant.conf
+
+wpa_supplicant -D nl80211 -i wlan0 -c /etc/wpa_supplicant.conf -B
