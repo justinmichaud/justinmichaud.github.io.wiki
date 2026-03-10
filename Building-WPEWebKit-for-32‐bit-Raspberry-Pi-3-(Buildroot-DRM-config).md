@@ -223,3 +223,11 @@ rfkill???
 wpa_passphrase "Ducky0183" "PW" | sudo tee /media/jmichaud/rootfs/etc/wpa_supplicant.conf
 
 wpa_supplicant -D nl80211 -i wlan0 -c /etc/wpa_supplicant.conf -B
+
+# Core dumps
+
+```
+ulimit -c unlimited
+
+cogctl -y open "https://browserbench.org/JetStream/?report=true"
+```
