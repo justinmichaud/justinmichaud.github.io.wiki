@@ -227,6 +227,9 @@ wpa_supplicant -D nl80211 -i wlan0 -c /etc/wpa_supplicant.conf -B
 # Core dumps
 
 ```
+mkdir -p /tmp/core_files
+chmod a+rwx /tmp/core_files # Ensure correct permissions
+sysctl -w kernel.core_pattern="/tmp/core_files/core.%e.%p.%h.%t"
 ulimit -c unlimited
 
 cogctl -y open "https://browserbench.org/JetStream/?report=true"
