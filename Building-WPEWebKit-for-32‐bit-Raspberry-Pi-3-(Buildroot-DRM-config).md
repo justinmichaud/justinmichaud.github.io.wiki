@@ -240,6 +240,17 @@ cogctl -y open "https://browserbench.org/JetStream/?report=true"
 ```
 tar -xvpsf ~/Development/64/Development/buildroot/output/images/rootfs.tar -C ~/Development/32/wperoot
 
-# in 32-bit container
-sudo chroot wperoot /bin/sh
+# outside a container
+export CHROOT_DIR=/home/jmichaud/wperoot
+sudo mount -o bind /dev $CHROOT_DIR/dev
+sudo mount -o bind /dev/pts $CHROOT_DIR/dev/pts
+sudo mount -o bind /proc $CHROOT_DIR/proc
+sudo mount -o bind /sys $CHROOT_DIR/sys
+sudo setarch linux32 chroot wperoot /bin/bash
+
+---
+
+sudo umount $CHROOT_DIR/*
+sudo lsof +D $CHROOT_DIR/dev
+
 ```
