@@ -266,5 +266,26 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install python3.11 python3.11-venv python3.11-dev
 cd $HOME && python3.11 -m venv myenv && source myenv/bin/activate
+source init-release
+export PKG_CONFIG_PATH=$PWD/WebKitBuild/Release:$PKG_CONFIG_PATH
 clear; linux32 Tools/Scripts/build-webkit --wpe --release --no-fatal-warnings --cmakeargs="-DENABLE_INTROSPECTION=OFF -DENABLE_ACCELERATED_2D_CANVAS=OFF"
+```
+
+Make sure nvidia drivers are not installed.
+
+```
+jmichaud@wkdev32:~$ cat ~/.profile 
+export XDG_SESSION_TYPE=x11
+export GDK_BACKEND=x11
+export QT_QPA_PLATFORM=xcb
+export LIBGL_ALWAYS_SOFTWARE=1
+export QT_XCB_FORCE_SOFTWARE_OPENGL=1
+```
+
+```
+Tools/Scripts/run-minibrowser --wpe -- --platform=x11
+
+-- or --
+
+WEBKIT_EXEC_PATH=/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/bin/  WEBKIT_INJECTED_BUNDLE_PATH=/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/lib/ WEBKIT_TOP_LEVEL=/home/jmichaud/Development/ReleaseVersion/OpenSource COG_MODULEDIR=/home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/Tools/cog-prefix/src/cog-build/platform/ gdb --args /home/jmichaud/Development/ReleaseVersion/OpenSource/WebKitBuild/Release/Tools/cog-prefix/src/cog-build/launcher/cog -P x11
 ```
