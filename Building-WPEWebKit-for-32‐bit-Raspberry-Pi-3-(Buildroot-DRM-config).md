@@ -235,7 +235,7 @@ ulimit -c unlimited
 cogctl -y open "https://browserbench.org/JetStream/?report=true"
 ```
 
-# Running on Desktop
+# Running pi image on Desktop (not working)
 
 ```
 tar -xvpsf ~/Development/64/Development/buildroot/output/images/rootfs.tar -C ~/Development/32/wperoot
@@ -252,5 +252,36 @@ sudo setarch linux32 chroot wperoot /bin/bash
 
 sudo umount $CHROOT_DIR/*
 sudo lsof +D $CHROOT_DIR/dev
+
+```
+
+# Building 238 with jhbuild to run on desktop
+
+In 32-bit container sdk:
+
+```
+rm -rf WebKitBuild
+unset LD_LIBRARY_PATH
+unset CXX
+unset CC
+unset PKG_CONFIG_PATH
+unset LIB
+unset C_INCLUDE_PATH
+unset INCLUDE
+unset EDITOR
+unset VISUAL
+unset CPLUS_INCLUDE_PATH
+unset LDFLAGS
+unset GI_TYPELIB_PATH
+unset WEBKIT_BUILD_USE_SYSTEM_LIBRARIES
+unset XDG_DATA_DIRS
+unset GST_PLUGIN_PATH_1_0
+
+export WEBKIT_JHBUILD=1
+
+env # Check for any remaining jhbuild stuff
+
+linux32 Tools/wpe/install-dependencies
+linux32 Tools/Scripts/update-webkitwpe-libs --release
 
 ```
