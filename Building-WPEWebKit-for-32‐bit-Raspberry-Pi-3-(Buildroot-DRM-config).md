@@ -255,34 +255,16 @@ sudo lsof +D $CHROOT_DIR/dev
 
 ```
 
-# Building 238 with jhbuild to run on desktop
-
+# Building 238 32-bit in container sdk for desktop
 In 32-bit container sdk:
 
 ```
+git checkout wpe-2.38
 rm -rf WebKitBuild
-unset LD_LIBRARY_PATH
-unset CXX
-unset CC
-unset PKG_CONFIG_PATH
-unset LIB
-unset C_INCLUDE_PATH
-unset INCLUDE
-unset EDITOR
-unset VISUAL
-unset CPLUS_INCLUDE_PATH
-unset LDFLAGS
-unset GI_TYPELIB_PATH
-unset WEBKIT_BUILD_USE_SYSTEM_LIBRARIES
-unset XDG_DATA_DIRS
-unset GST_PLUGIN_PATH_1_0
-
-export WEBKIT_JHBUILD=1
-export WEBKIT_BUILD_USE_SYSTEM_LIBRARIES=0
-
-env # Check for any remaining jhbuild stuff
-
-linux32 Tools/wpe/install-dependencies
-linux32 Tools/Scripts/update-webkitwpe-libs --release
-
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install python3.11 python3.11-venv python3.11-dev
+cd $HOME && python3.11 -m venv myenv && source myenv/bin/activate
+clear; linux32 Tools/Scripts/build-webkit --wpe --release --no-fatal-warnings --cmakeargs="-DENABLE_INTROSPECTION=OFF -DENABLE_ACCELERATED_2D_CANVAS=OFF"
 ```
