@@ -278,6 +278,7 @@ unset XDG_DATA_DIRS
 unset GST_PLUGIN_PATH_1_0
 
 export WEBKIT_JHBUILD=1
+export WEBKIT_BUILD_USE_SYSTEM_LIBRARIES=0
 
 env # Check for any remaining jhbuild stuff
 
