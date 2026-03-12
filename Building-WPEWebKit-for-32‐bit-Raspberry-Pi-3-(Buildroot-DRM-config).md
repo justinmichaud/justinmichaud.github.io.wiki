@@ -260,7 +260,9 @@ In 32-bit container sdk:
 
 ```
 git checkout wpe-2.38
+rm -rf /home/jmichaud/Development/ReleaseVersion/OpenSource/Tools/Scripts/libraries
 rm -rf WebKitBuild
+git checkout .
 sudo apt install software-properties-common
 sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
@@ -283,7 +285,7 @@ export QT_XCB_FORCE_SOFTWARE_OPENGL=1
 ```
 
 ```
-Tools/Scripts/run-minibrowser --wpe -- --platform=x11
+Tools/Scripts/run-minibrowser --wpe -- --platform=wl
 
 -- or --
 
