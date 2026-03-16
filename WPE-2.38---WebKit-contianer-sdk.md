@@ -84,7 +84,7 @@ Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://youtube.com
 -        uaString.append("Mobile ");
 -    uaString.append("Safari/605.1.15");
 -
-+    uaString.append("Mozilla/5.0 (SMART-TV; Linux; Tizen 4.0.0.2) AppleWebkit/605.1.15 (KHTML, like Gecko) SamsungBrowser/9.2 TV Safari/605.1.15");
++    uaString.append("Mozilla/5.0 (Linux; Android 12) Cobalt/22.2.3-gold (PS4)");
      return uaString.toString();
  }
 ```
