@@ -22,6 +22,11 @@ target remote localhost:9090
 ulimit -c unlimited
 sudo service apport start
 ls /var/lib/apport/coredump/
+
+-- OR --
+sudo bash -c 'echo "/tmp/core_files/core.%e.%p.%h.%t" > /proc/sys/kernel/core_pattern'
+sudo mkdir -p /tmp/core_files
+cat /proc/sys/kernel/core_pattern
  
 LD_LIBRARY_PATH=$BUILDDIR/WebKitBuild/JSCOnly/$CONFIG lldb $BUILDDIR/WebKitBuild/JSCOnly/$CONFIG/bin/jsc -c /var/lib/apport/coredump/core._home_justin_WebKit_ReleaseVersion_OpenSource_WebKitBuild_JSCOnly_Release_bin_jsc.1000.3e04bf13-5913-4c49-a98e-cd184262205c.270681.37634874
 ```
