@@ -42,3 +42,54 @@ clear; CC=clang CXX=clang++ linux32 Tools/Scripts/build-webkit --wpe --release -
 
 Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://youtube.com
 ```
+
+# Youtube 10-foot
+
+```
+--- a/Source/WebCore/platform/glib/UserAgentGLib.cpp
++++ b/Source/WebCore/platform/glib/UserAgentGLib.cpp
+@@ -78,38 +78,7 @@ static const String platformVersionForUAString()
+ static String buildUserAgentString(const UserAgentQuirks& quirks)
+ {
+     StringBuilder uaString;
+-    uaString.append("Mozilla/5.0 (");
+-
+-    if (quirks.contains(UserAgentQuirks::NeedsMacintoshPlatform))
+-        uaString.append(UserAgentQuirks::stringForQuirk(UserAgentQuirks::NeedsMacintoshPlatform));
+-    else {
+-        uaString.append(platformForUAString(), "; ");
+-#if defined(USER_AGENT_BRANDING)
+-        uaString.append(USER_AGENT_BRANDING "; ");
+-#endif
+-        uaString.append(platformVersionForUAString());
+-    }
+-
+-    if (quirks.contains(UserAgentQuirks::NeedsFirefoxBrowser)) {
+-        uaString.append(UserAgentQuirks::stringForQuirk(UserAgentQuirks::NeedsFirefoxBrowser));
+-        return uaString.toString();
+-    }
+-
+-    uaString.append(") AppleWebKit/605.1.15 (KHTML, like Gecko) ");
+-
+-    // Note that Chrome UAs advertise *both* Chrome/X and Safari/X, but it does
+-    // not advertise Version/X.
+-    if (quirks.contains(UserAgentQuirks::NeedsChromeBrowser)) {
+-        uaString.append(UserAgentQuirks::stringForQuirk(UserAgentQuirks::NeedsChromeBrowser), ' ');
+-    // Version/X is mandatory *before* Safari/X to be a valid Safari UA. See
+-    // https://bugs.webkit.org/show_bug.cgi?id=133403 for details.
+-    } else
+-        uaString.append("Version/16.0 ");
+-
+-    if (chassisType() == WTF::ChassisType::Mobile)
+-        uaString.append("Mobile ");
+-    uaString.append("Safari/605.1.15");
+-
++    uaString.append("Mozilla/5.0 (SMART-TV; Linux; Tizen 4.0.0.2) AppleWebkit/605.1.15 (KHTML, like Gecko) SamsungBrowser/9.2 TV Safari/605.1.15");
+     return uaString.toString();
+ }
+```
+
+```
+
+Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://tv.youtube.com
+```
