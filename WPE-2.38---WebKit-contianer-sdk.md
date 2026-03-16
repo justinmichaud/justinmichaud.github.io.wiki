@@ -91,5 +91,5 @@ Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://youtube.com
 
 ```
 
-Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://tv.youtube.com
+Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://youtube.com/tv
 ```
