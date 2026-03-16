@@ -1,9 +1,11 @@
-Tested: System76 thelio astra, nvidia proprietary drivers (FOSS doesn't work), debian:
+Tested: System76 thelio astra, nvidia proprietary drivers (FOSS doesn't work), debian, gnome, wayland:
 ```
 Debian 6.12.73-1 (2026-02-17) aarch64
 ```
 
-WebKit container sdk:
+Required modifying /lib/udev/rules.d/61-gdm.rules and /etc/gdm3/daemon.conf, plus boot CMDLINE to turn on wayland. Check out instructions for that separately, hopefully that will be fixed.
+
+WebKit container sdk (the last working armv7 image):
 ```
 podman image tag 9b9656f5a3cb ghcr.io/igalia/wkdev-sdk:latest
 wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --no-pull
