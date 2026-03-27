@@ -1,3 +1,18 @@
+# JSC CLI samply (macOS)
+
+```
+samply % cargo build --release
+./Tools/Scripts/build-jsc --release
+DYLD_FRAMEWORK_PATH=WebKitBuild/Release ~/Development/samply/target/release/samply record WebKitBuild/Release/jsc --useJITDump=1 --useTextMarkers=1 --exposeProfilersOnGlobalObject=1 --jitDumpDirectory=/tmp --jitPolicyScale=0.001 --useConcurrentJIT=0 JSTests/microbenchmarks/date-to-locale-string.js
+```
+
+# Linux
+```
+
+```
+
+# WPE
+
 ```
 $ cat ~/.profile                     
 export LIBGL_ALWAYS_SOFTWARE=1
