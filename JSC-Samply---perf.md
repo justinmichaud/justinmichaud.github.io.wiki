@@ -6,8 +6,15 @@ samply % cargo build --release
 DYLD_FRAMEWORK_PATH=WebKitBuild/Release ~/Development/samply/target/release/samply record WebKitBuild/Release/jsc --useJITDump=1 --useTextMarkers=1 --exposeProfilersOnGlobalObject=1 --jitDumpDirectory=/tmp --jitPolicyScale=0.001 --useConcurrentJIT=0 JSTests/microbenchmarks/date-to-locale-string.js
 ```
 
-# Linux
+# Linux (container sdk)
 ```
+rustup upgrade
+rustup toolchain uninstall stable && rustup toolchain install stable
+rustup default stable
+git clone git@github.com:mstange/samply.git
+cargo build --release
+
+./Tools/Scripts/build-webkit --release --jsc-only --export-compile-commands --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebugInfo"
 
 ```
 
