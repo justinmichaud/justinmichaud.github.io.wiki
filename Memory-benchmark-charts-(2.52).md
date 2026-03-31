@@ -1,6 +1,7 @@
 In the container sdk:
 
 ```
+sudo apt install -y python3-matplotlib
 git checkout webkitglib/2.52
 
 # 64-bit
