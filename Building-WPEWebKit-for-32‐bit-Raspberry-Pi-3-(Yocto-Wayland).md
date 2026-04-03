@@ -192,3 +192,83 @@ sudo docker run --privileged -ti --rm mcr.microsoft.com/devcontainers/base:ubunt
 tune2fs -O ^orphan_file /dev/sdb2
 
 ```
+
+# Building with custom kernel options
+
+Use custom meta-webkit checkout:
+```
+diff --git a/Tools/yocto/rpi/bblayers-local.conf b/Tools/yocto/rpi/bblayers-local.conf
+new file mode 100644
+index 000000000000..09fde826e4da
+--- /dev/null
++++ b/Tools/yocto/rpi/bblayers-local.conf
+@@ -0,0 +1,23 @@
++# POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
++# changes incompatibly
++POKY_BBLAYERS_CONF_VERSION = "2"
++
++BBPATH = "${TOPDIR}"
++BBFILES ?= ""
++
++BBLAYERS ?= " \
++  %(BSPDIR)s/sources/poky/meta \
++  %(BSPDIR)s/sources/poky/meta-poky \
++  %(BSPDIR)s/sources/poky/meta-yocto-bsp \
++  %(BSPDIR)s/sources/meta-openembedded/meta-gnome \
++  %(BSPDIR)s/sources/meta-openembedded/meta-multimedia \
++  %(BSPDIR)s/sources/meta-openembedded/meta-networking \
++  %(BSPDIR)s/sources/meta-openembedded/meta-oe \
++  %(BSPDIR)s/sources/meta-openembedded/meta-perl \
++  %(BSPDIR)s/sources/meta-openembedded/meta-python \
++  %(BSPDIR)s/sources/meta-openembedded/meta-webserver \
++  /home/jmichaud/Development/meta-webkit \
++  %(BSPDIR)s/sources/meta-clang \
++  %(BSPDIR)s/sources/meta-browser/meta-chromium \
++  %(BSPDIR)s/sources/meta-raspberrypi \
++  "
+diff --git a/Tools/yocto/targets.conf b/Tools/yocto/targets.conf
+index ede39b37badd..8107dcef58c6 100644
+--- a/Tools/yocto/targets.conf
++++ b/Tools/yocto/targets.conf
+@@ -80,6 +80,15 @@ image_types = tar.xz wic.xz wic.bmap
+ patch_file_path = meta-openembedded_and_meta-webkit.patch
+ environment[BUILD_WEBKIT_ARGS] = --no-fatal-warnings --cmakeargs="-DENABLE_WPE_QT_API=OFF -DENABLE_DOCUMENTATION=OFF -DENABLE_INTROSPECTION=OFF -DBWRAP_EXECUTABLE=/usr/bin/bwrap -DDBUS_PROXY_EXECUTABLE=/usr/bin/xdg-dbus-proxy"
+ 
++[rpi4-64bits-mesa-local]
++repo_manifest_path = rpi/manifest.xml
++conf_bblayers_path = rpi/bblayers-local.conf
++conf_local_path = rpi/local-rpi4-64bits-mesa.conf
++image_basename = webkit-dev-ci-tools
++image_types = tar.xz wic.xz wic.bmap
++patch_file_path = meta-openembedded_and_meta-webkit.patch
++environment[BUILD_WEBKIT_ARGS] = --no-fatal-warnings --cmakeargs="-DENABLE_WPE_QT_API=OFF -DENABLE_DOCUMENTATION=OFF -DENABLE_INTROSPECTION=OFF -DBWRAP_EXECUTABLE=/usr/bin/bwrap -DDBUS_PROXY_EXECUTABLE=/usr/bin/xdg-dbus-proxy"
++
+ [qemu-riscv64]
+ repo_manifest_path = riscv/manifest.xml
+ conf_bblayers_path = riscv/bblayers.conf
+```
+
+```
+sudo apt install screen
+Tools/Scripts/cross-toolchain-helper --cross-target rpi4-64bits-mesa --bitbake-dev-shell
+bitbake -c menuconfig virtual/kernel
+
+General -> Configure standard kernel options (should already be selected)
+Kernel features -> page size -> 16KB
+Kernel -> virtual address space size -> 36-bit
+
+bitbake -c diffconfig virtual/kernel
+mkdir ~/Development/meta-webkit/recipes-kernel/ && mkdir -p ~/Development/meta-webkit/recipes-kernel/linux/linux-raspberrypi/ && cp  /home/jmichaud/Development/Yocto/OpenSource/WebKitBuild/CrossToolChains/rpi4-64bits-mesa/build/tmp/work/raspberrypi4_64-poky-linux/linux-raspberrypi/6.6.22+git/fragment.cfg ~/Development/meta-webkit/recipes-kernel/linux/linux-raspberrypi/36bit.cfg
+
+tee ~/Development/meta-webkit/recipes-kernel/linux/linux-raspberrypi_%.bbappend <<'EOF'
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+
+SRC_URI += "file://36bit.cfg"
+EOF
+
+(exit bitbake)
+
+rm -rf WebKitBuild
+unset LD_LIBRARY_PATH
+Tools/Scripts/build-webkit --wpe --release --cross-target=rpi4-64bits-mesa-local --cmakeargs="-DENABLE_MINIBROWSER=ON" --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebugInfo"
+```
