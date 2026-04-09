@@ -149,7 +149,7 @@ cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
 
-echo "[libinput]\nnatural-scroll=true\n" | sudo tee -a /etc/xdg/weston/weston.ini
+printf "[libinput]\nnatural-scroll=true\n[core]\nidle-time=0\n" | sudo tee -a /etc/xdg/weston/weston.ini
 
 systemctl start weston
 # in graphical shell now
@@ -161,12 +161,12 @@ mkdir WebKitBuild
 # ... upload archive to pi from host (instructions below)
 Tools/CISupport/built-product-archive --platform=wpe --release extract
 source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
-Tools/Scripts/run-minibrowser --wpe -P wl
+Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/Speedometer3.1/?startAutomatically=true" -P wl
 
 # Alternatively, for debugging
 JSC_validateOptions=1 WEBKIT_EXEC_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/bin WEBKIT_INJECTED_BUNDLE_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib LD_LIBRARY_PATH=/WebKit/WebKit/WebKitBuild/WPE/Release/lib COG_MODULEDIR=/WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/platform /WebKit/WebKit/WebKitBuild/WPE/Release/Tools/cog-prefix/src/cog-build/launcher/cog --enable-write-console-messages-to-stdout=1 https://jacobdeichert.github.io/wasm-astar/
 HERE
-scp bash_history.txt root@raspberrypi3:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi3:/home/root/.bash_history && rm bash_history.txt
+scp bash_history.txt root@raspberrypi:/home/weston/.bash_history && scp bash_history.txt root@raspberrypi:/home/root/.bash_history && rm bash_history.txt
 ```
 
 On host:
