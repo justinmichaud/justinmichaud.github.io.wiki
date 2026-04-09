@@ -127,6 +127,12 @@ Turn on child process debuggability
 
 Remember to check Console for sandbox violations
 
+# Linux lldb layout test
+```
+WEBKIT_PAUSE_WEB_PROCESS_ON_LAUNCH=1 run-webkit-tests fast/workers/dedicated-worker-lifecycle.html --no-timeout --debug
+lldb -n WebKitWebProcess --wait-for
+```
+
 # Heap breakdown
 
 ```
@@ -182,3 +188,12 @@ JSC_useJIT=0 __XPC_JSC_useJIT=0 JSC_validateOptions=1 WEBKIT_SAMPLE_MEMORY=1 Too
 
 
 ```
+
+# Heaptrack
+
+```
+Malloc=1
+
+```
+
+TODO: support MallocStackLogging on linux like Instruments does
