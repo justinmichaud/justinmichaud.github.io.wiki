@@ -149,7 +149,7 @@ cat << HERE > bash_history.txt
 echo "weston ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/weston
 chmod +s /bin/bwrap
 
-printf "[libinput]\nnatural-scroll=true\n[core]\nidle-time=0\n[shell]\nlocking=false\n" | sudo tee -a /etc/xdg/weston/weston.ini
+printf "[libinput]\nnatural-scroll=true\n[core]\nidle-time=0\n[shell]\nlocking=false\n[input-method]\npath=\n" | sudo tee -a /etc/xdg/weston/weston.ini
 
 systemctl start weston
 # in graphical shell now
