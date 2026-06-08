@@ -25,7 +25,7 @@ HERE
 git apply patch
 rm patch
 
-clear; Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON" --export-compile-commands --system-malloc --enable-debug-symbols=full
+clear; CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON" --export-compile-commands --system-malloc --enable-debug-symbols=full --makeargs=-j10
 
 MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 WEB_PROCESS_CMD_PREFIX=/run/host/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
 
