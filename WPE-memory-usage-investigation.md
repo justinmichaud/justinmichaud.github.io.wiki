@@ -3,7 +3,7 @@ WPE 2.52, built using WKDev container sdk
 ```
 git checkout webkitglib/2.52
 
-echo << HERE | tee patch
+cat << HERE > patch
 diff --git a/Source/WebKit/UIProcess/linux/MemoryPressureMonitor.cpp b/Source/WebKit/UIProcess/linux/MemoryPressureMonitor.cpp
 index 0742705a66f3..f4a5350d9a11 100644
 --- a/Source/WebKit/UIProcess/linux/MemoryPressureMonitor.cpp
