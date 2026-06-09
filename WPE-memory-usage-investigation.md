@@ -1,5 +1,6 @@
 WPE 2.52, built using WKDev container sdk
 
+# Heaptrack
 ```
 git checkout webkitglib/2.52
 
@@ -27,7 +28,27 @@ rm patch
 
 clear; CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON" --export-compile-commands --system-malloc --enable-debug-symbols=full --makeargs=-j10
 
-MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 WEB_PROCESS_CMD_PREFIX=/run/host/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
+sudo apt install heaptrack heaptrack-gui
+
+WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_validateOptions=1 MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 HEAPTRACK_ENABLE_DEBUGINFOD=1 WEB_PROCESS_CMD_PREFIX=/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
 
 
+```
+
+# Yusuke's tool (with libpas)
+
+```
+clear; CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON" --export-compile-commands --enable-debug-symbols=full --makeargs=-j10
+```
+
+https://github.com/Constellation/WebKit/tree/pleiades/Tools/pleiades
+
+```
+ git clone git@github.com:Constellation/WebKit.git Constellation
+cd Constellation/
+git checkout pleiades
+cd Tools/pleiades
+make build
+
+LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
 ```
