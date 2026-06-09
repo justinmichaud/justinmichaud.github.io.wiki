@@ -1,5 +1,46 @@
 WPE 2.52, built using WKDev container sdk
 
+# Disable prewarming (only one WPEProcess)
+```
+diff --git a/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml b/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
+index bd8f04d169a7..e815cff7ce13 100644
+--- a/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
++++ b/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
+@@ -7241,7 +7241,7 @@ ServiceWorkersEnabled:
+     WebKitLegacy:
+       default: false
+     WebKit:
+-      default: true
++      default: false
+     WebCore:
+       default: false
+   sharedPreferenceForWebProcess: true
+diff --git a/Source/WebKit/UIProcess/API/APIProcessPoolConfiguration.h b/Source/WebKit/UIProcess/API/APIProcessPoolConfiguration.h
+index dd33c11b3422..c76f9c85fad3 100644
+--- a/Source/WebKit/UIProcess/API/APIProcessPoolConfiguration.h
++++ b/Source/WebKit/UIProcess/API/APIProcessPoolConfiguration.h
+@@ -120,6 +120,7 @@ public:
+ 
+     bool processSwapsOnNavigation() const
+     {
++        return false;
+         return m_processSwapsOnNavigationFromClient.value_or(m_processSwapsOnNavigationFromExperimentalFeatures);
+     }
+     void setProcessSwapsOnNavigation(bool swaps) { m_processSwapsOnNavigationFromClient = swaps; }
+diff --git a/Source/WebKit/UIProcess/WebProcessPool.cpp b/Source/WebKit/UIProcess/WebProcessPool.cpp
+index 411dbdbf1195..fb4d5b494979 100644
+--- a/Source/WebKit/UIProcess/WebProcessPool.cpp
++++ b/Source/WebKit/UIProcess/WebProcessPool.cpp
+@@ -1117,6 +1117,8 @@ void WebProcessPool::initializeNewWebProcess(WebProcessProxy& process, WebsiteDa
+ 
+ void WebProcessPool::prewarmProcess()
+ {
++    return;
++
+     if (m_prewarmedProcesses.computeSize() >= prewarmedProcessCountLimit())
+         return;
+```
+
 # Heaptrack
 ```
 git checkout webkitglib/2.52
