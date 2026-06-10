@@ -112,7 +112,7 @@ WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_validateOptions=1 MALLOC=0 JSC_us
 # Yusuke's tool (with libpas)
 
 ```
-CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON -DDEBUG_FISSION=OFF" --export-compile-commands --makeargs=-j10
+CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON -DDEBUG_FISSION=OFF -DCMAKE_C_FLAGS='-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-optimize-sibling-calls' -DCMAKE_CXX_FLAGS='-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-optimize-sibling-calls'" --export-compile-commands --makeargs=-j10
 ```
 
 https://github.com/Constellation/WebKit/tree/pleiades/Tools/pleiades
