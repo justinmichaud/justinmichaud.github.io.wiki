@@ -124,5 +124,9 @@ git checkout pleiades
 cd Tools/pleiades
 make build
 
-LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so MallocStackLogging=1 Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
+rm -rf /tmp/pleiades*; WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so MallocStackLogging=1 Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
+
+~/Development/Constellation/Tools/pleiades/target/release/pleiades-cli --log-path /tmp/pleiades-alloc.WebKitWebProcess.*.bin export -o /tmp/profile.json
+samply load /tmp/profile.json
+
 ```
