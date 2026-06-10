@@ -67,10 +67,16 @@ HERE
 git apply patch
 rm patch
 
-CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON -DDEBUG_FISSION=OFF" --export-compile-commands --system-malloc --makeargs=-j10
+CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_MINIBROWSER=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DENABLE_WEB_RTC=ON -DENABLE_DEVELOPER_MODE=ON -DDEBUG_FISSION=OFF -DCMAKE_C_FLAGS='-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-optimize-sibling-calls' -DCMAKE_CXX_FLAGS='-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-optimize-sibling-calls'" --export-compile-commands --system-malloc --makeargs=-j10
 
+sudo apt install libboost-dev libboost-iostreams-dev libboost-filesystem-dev libboost-container-dev libboost-program-options-dev
 
-sudo apt install heaptrack heaptrack-gui
+git clone git@github.com:KDE/heaptrack.git
+cd heaptrack
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make -j10
 
 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_validateOptions=1 MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 HEAPTRACK_ENABLE_DEBUGINFOD=1 WEB_PROCESS_CMD_PREFIX=/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
 
