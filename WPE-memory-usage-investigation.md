@@ -41,7 +41,7 @@ index 411dbdbf1195..fb4d5b494979 100644
          return;
 ```
 
-# Heaptrack
+# Heaptrack (system malloc)
 ```
 git checkout webkitglib/2.52
 
@@ -74,6 +74,26 @@ sudo apt install qtbase5-dev extra-cmake-modules \
   libkf5coreaddons-dev libkf5i18n-dev libkf5itemmodels-dev \
   libkf5threadweaver-dev libkf5configwidgets-dev libkf5kio-dev \
   libkf5iconthemes-dev libkchart-dev
+
+# debug symbols for system libraries
+sudo apt-get install -y ubuntu-dbgsym-keyring
+. /etc/os-release
+printf 'deb http://ddebs.ubuntu.com %s main restricted universe multiverse\n\
+deb http://ddebs.ubuntu.com %s-updates main restricted universe multiverse\n' \
+  "$VERSION_CODENAME" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/ddebs.list
+sudo apt-get update
+
+sudo apt install \
+  libc6-dbg \
+  libstdc++6-dbgsym \
+  libglib2.0-0t64-dbgsym \
+  libgstreamer1.0-0-dbgsym libgstreamer-plugins-base1.0-0-dbgsym \
+  libgstreamer-plugins-bad1.0-0-dbgsym libgstreamer-plugins-good1.0-0-dbgsym \
+  libnice10-dbgsym libsoup-3.0-0-dbgsym \
+  libgnutls30t64-dbgsym libgcrypt20-dbgsym libssl3t64-dbgsym \
+  libgbm1-dbgsym libdrm2-dbgsym libegl-mesa0-dbgsym \
+  libfreetype6-dbgsym libfontconfig1-dbgsym libcairo2-dbgsym \
+  libharfbuzz0b-dbgsym libicu74-dbgsym mesa-libgallium-dbgsym
 
 git clone git@github.com:KDE/heaptrack.git
 cd heaptrack
