@@ -118,7 +118,8 @@ CC=clang CXX=clang++ Tools/Scripts/build-webkit --gtk --release --cmakeargs="-DC
 https://github.com/Constellation/WebKit/tree/pleiades/Tools/pleiades
 
 ```
- git clone git@github.com:Constellation/WebKit.git Constellation
+# or https://github.com/justinmichaud/WebKit/tree/pleiades which has my changes
+git clone git@github.com:Constellation/WebKit.git Constellation
 cd Constellation/
 git checkout pleiades
 cd Tools/pleiades
