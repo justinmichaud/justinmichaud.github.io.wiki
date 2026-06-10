@@ -124,5 +124,5 @@ git checkout pleiades
 cd Tools/pleiades
 make build
 
-LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
+LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so MallocStackLogging=1 Tools/Scripts/run-minibrowser --gtk --release https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s
 ```
