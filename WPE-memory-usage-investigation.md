@@ -1,5 +1,7 @@
 WPE 2.52, built using WKDev container sdk
 
+I have instructions / patches below, but I am working off: https://github.com/WebKit/WebKit/compare/webkitglib/2.52...justinmichaud:WebKit:testing/252-memory?expand=1
+
 # Disable prewarming (only one WPEProcess)
 ```
 diff --git a/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml b/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml
