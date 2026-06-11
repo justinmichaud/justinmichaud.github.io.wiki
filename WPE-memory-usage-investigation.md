@@ -106,8 +106,10 @@ cmake -DCMAKE_BUILD_TYPE=Release ..
 make -j10
 sudo make install
 
-WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_validateOptions=1 MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 HEAPTRACK_ENABLE_DEBUGINFOD=1 WEB_PROCESS_CMD_PREFIX=/usr/local/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release "https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s"
+WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 JSC_validateOptions=1 MALLOC=0 JSC_useSharedArrayBuffer=0 JSC_jitMemoryReservationSize=0 HEAPTRACK_ENABLE_DEBUGINFOD=1 JSC_useDollarVM=1 WEB_PROCESS_CMD_PREFIX=/usr/local/bin/heaptrack Tools/Scripts/run-minibrowser --gtk --release "https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s"
 
+# in the url bar
+javascript: $vm.gc() | $vm.triggerMemoryPressure()
 
 ```
 
@@ -127,7 +129,10 @@ git checkout pleiades
 cd Tools/pleiades
 make build
 
-rm -rf /tmp/pleiades*; WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so MallocStackLogging=1 JSC_jitDumpDirectory=/tmp JSC_textMarkersDirectory=/tmp JSC_useJITDump=1 JSC_useTextMarkers=0 JSC_exposeProfilersOnGlobalObject=1 JSC_maxNumWasmFastMemories=0 JSC_useWasmFastMemory=0 JSC_useSourceProviderCache=0 JSC_useCodeCache=0 JSC_forceMiniVMMode=1 Tools/Scripts/run-minibrowser --gtk --release "https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s"
+rm -rf /tmp/pleiades*; WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 LD_PRELOAD=~/Development/Constellation/Tools/pleiades/target/release/libpleiades_hook.so MallocStackLogging=1 JSC_jitDumpDirectory=/tmp JSC_textMarkersDirectory=/tmp JSC_useJITDump=1 JSC_useTextMarkers=1 JSC_exposeProfilersOnGlobalObject=1 JSC_maxNumWasmFastMemories=0 JSC_useWasmFastMemory=0 JSC_useSourceProviderCache=0 JSC_useCodeCache=0 JSC_forceMiniVMMode=1 JSC_useDollarVM=1 Tools/Scripts/run-minibrowser --gtk --release "https://luna.amazon.ca/game/hollow-knight/B0DXR2BGQT?isLGTV=true&g=s"
+
+# in the url bar
+javascript: $vm.gc() | $vm.triggerMemoryPressure()
 
 ~/Development/Constellation/Tools/pleiades/target/release/pleiades-cli --log-path /tmp/pleiades-alloc.WebKitWebProcess.*.bin export -o /tmp/profile.json
 samply load /tmp/profile.json
