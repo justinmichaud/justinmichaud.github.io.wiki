@@ -7,8 +7,8 @@ Required modifying /lib/udev/rules.d/61-gdm.rules and /etc/gdm3/daemon.conf, plu
 
 WebKit container sdk (the last working armv7 image):
 ```
-podman image tag 9b9656f5a3cb ghcr.io/igalia/wkdev-sdk:latest
-wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --no-pull
+podman image tag ghcr.io/igalia/wkdev-sdk:24.04_arm32 ghcr.io/igalia/wkdev-sdk:2.38-v0-0000000
+wkdev-create --name wkdev32 --create-home --home "/home/jmichaud/Development/32" --arch arm --no-pull --version 2.38-v0-0000000
 ```
 
 Profile (software rendering):
