@@ -38,7 +38,7 @@ cd $HOME && python3.11 -m venv myenv && source myenv/bin/activate
 source init-release
 export PKG_CONFIG_PATH=$PWD/WebKitBuild/Release:$PKG_CONFIG_PATH
 
-clear; CC=clang CXX=clang++ linux32 Tools/Scripts/build-webkit --wpe --release --no-fatal-warnings --cmakeargs="-DENABLE_INTROSPECTION=OFF -DENABLE_ACCELERATED_2D_CANVAS=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -fno-omit-frame-pointer -gline-tables-only -march=armv7-a -mthumb -mfpu=neon -mfloat-abi=hard' -DCMAKE_C_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -fno-omit-frame-pointer -gline-tables-only -march=armv7-a -mthumb -mfpu=neon -mfloat-abi=hard' -DUSE_LD_LLD=OFF"
+clear; CC=clang CXX=clang++ linux32 Tools/Scripts/build-webkit --wpe --release --no-fatal-warnings --cmakeargs="-DENABLE_INTROSPECTION=OFF -DENABLE_ACCELERATED_2D_CANVAS=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -fno-omit-frame-pointer -gline-tables-only -march=armv7-a -mthumb -mfpu=neon -mfloat-abi=hard' -DCMAKE_C_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file -fno-omit-frame-pointer -gline-tables-only -march=armv7-a -mthumb -mfpu=neon -mfloat-abi=hard' -DUSE_LD_LLD=OFF" --no-unified-builds
 
 Tools/Scripts/run-minibrowser --wpe -- --platform=wl https://youtube.com
 ```
