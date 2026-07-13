@@ -97,7 +97,7 @@ apt install -y \
         cmake liblz4-tool
 
 # VERY IMPORTANT******
-unset LD_LIBRARY_PATH
+unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH PKG_CONFIG_PATH PKG_CONFIG_LIBDIR LD_LIBRARY_PATH
 
 Tools/Scripts/build-webkit --wpe --release --cross-target=rpi3-32bits-mesa --cmakeargs="-DENABLE_MINIBROWSER=ON"
 ```
