@@ -172,6 +172,9 @@ mkdir WebKitBuild
 Tools/CISupport/built-product-archive --platform=wpe --release extract
 source <(strings /proc/\$(pidof weston-desktop-shell)/environ | grep -P '(XDG_RUNTIME_DIR|WAYLAND_DISPLAY)') && export XDG_RUNTIME_DIR && export WAYLAND_DISPLAY
 Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/Speedometer3.1/?startAutomatically=true" -P wl
+Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/Speedometer2.1/InteractiveRunner.html?startAutomatically" -P wl
+Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/JetStream3.0/?startAutomatically=1" -P wl
+Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/JetStream2.2/?report=true" -P wl
 
 # For faking a keyboard over ssh
 python3 -c "import fcntl,os,struct,signal; IOC=lambda d,t,nr,size:(d<<30)|(size<<16)|(t<<8)|nr; U=ord('U'); fd=os.open('/dev/uinput',os.O_WRONLY|os.O_NONBLOCK); fcntl.ioctl(fd,IOC(1,U,100,4),1); fcntl.ioctl(fd,IOC(1,U,101,4),1); os.write(fd,struct.pack('=80s4HI256i',b'cog-fake-seat',3,1,1,1,0,*([0]*256))); fcntl.ioctl(fd,IOC(0,U,1,0),0); signal.pause()" &
