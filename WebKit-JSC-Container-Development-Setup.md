@@ -12,6 +12,11 @@ Inside ~/Development, we have:
 ```
 
 ```
+# usb sd card issues, thelio astra
+sudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="[^"]*/& usbcore.autosuspend=-1 usbcore.quirks=058f:6362:k/' /etc/default/grub
+grep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub
+sudo update-grub
+
 # General config
 cp -R ~/Development/wk-tools/configs/ssh/* ~/.ssh
 
