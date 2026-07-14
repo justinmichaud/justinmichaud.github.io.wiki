@@ -135,6 +135,16 @@ sudo /bin/bash -c "DEVICESDCARD=$DEVICESDCARD WEBKIT_CROSS_BUILT_IMAGES="/WebKit
 sync
 sudo udisksctl power-off -b $DEVICESDCARD
 
+
+If you need to work around sd card issues:
+scp moose:/home/jmichaud/Development/64/Development/ReleaseVersion/OpenSource/WebKitBuild/CrossToolChains/rpi3-32bits-mesa/build/image/webkit-dev-ci-tools.wic.xz ~/Downloads
+export WICIMAGE="/home/jmichaud/Downloads/webkit-dev-ci-tools.wic.xz"
+export DEVICESDCARD=/dev/mmcblk0
+export SECONDPART="${DEVICESDCARD}p2"
+cat "${WICIMAGE}" | xz -dc | sudo dd bs=4k status=progress of="${DEVICESDCARD}"
+sudo growpart "${DEVICESDCARD}" 2
+sudo resize2fs "${SECONDPART}"
+
 ```
 
 ### Updating your WebKit build using scp
