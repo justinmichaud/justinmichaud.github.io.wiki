@@ -161,6 +161,7 @@ chmod +s /bin/bwrap
 
 printf "[libinput]\nnatural-scroll=true\n[core]\nidle-time=0\n[shell]\nlocking=false\n[input-method]\npath=\n" | sudo tee -a /etc/xdg/weston/weston.ini
 
+systemctl stop netdata
 systemctl start weston
 # in graphical shell now
 sudo mkdir -p /WebKit
