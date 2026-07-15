@@ -220,13 +220,10 @@ tune2fs -O ^orphan_file /dev/sdb2
   sudo fallocate -l 1G /WebKit/swapfile && sudo chmod 600 /WebKit/swapfile && sudo mkswap /WebKit/swapfile
   grep -q /WebKit/swapfile /etc/fstab || echo '/WebKit/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
   sudo reboot
-
-  # --- before each benchmark run ---
+# Each run
   sudo systemctl stop netdata          # frees ~680MB
   sudo swapon -a                       # ensure swap is on
-  # force software rasterization so WebKit never touches the hang-prone vc4 GPU:
-  LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=softpipe \
-    Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/Speedometer3.1/?startAutomatically=true" -P wl
+  WEBKIT_DISABLE_DMABUF_RENDERER=1 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=softpipe Tools/Scripts/run-minibrowser --wpe "https://browserbench.org/Speedometer3.1/?startAutomatically=true" -P wl
 ```
 
 # Building with custom kernel options
