@@ -86,6 +86,12 @@ echo "include ~/Development/wk-tools/sway/config" > ~/.config/sway/config
 # Set up apps and other settings (fedora silverblue only)
 cd ~/Development/wk-tools/gnome-config/ && ./apps.sh
 
+rm -rf /home/jmichaud/.zed*
+rm -rf /home/jmichaud/.config/zed
+mkdir -p /home/jmichaud/.config/zed/
+ln -sf /home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
+ln -sf /home/jmichaud/Development/wk-tools/configs/zed/keymap.json /home/jmichaud/.config/zed/keymap.json
+
 ```
 
 
@@ -177,7 +183,8 @@ ln -sf /host/home/jmichaud/Development/webkit-container-sdk /home/jmichaud/Devel
 ln -sf /host/home/jmichaud/Development/wk-tools /home/jmichaud/Development/wk-tools
 
 mkdir -p /home/jmichaud/.config/zed/
-cp /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
+ln -sf /host/home/jmichaud/Development/wk-tools/configs/zed/settings.json /home/jmichaud/.config/zed/settings.json
+ln -sf /host/home/jmichaud/Development/wk-tools/configs/zed/keymap.json /home/jmichaud/.config/zed/keymap.json
 
 sudo apt remove clang* -y; sudo apt autoremove -y; wget https://apt.llvm.org/llvm.sh; chmod +x llvm.sh; sudo ./llvm.sh 18; rm llvm.sh
 
