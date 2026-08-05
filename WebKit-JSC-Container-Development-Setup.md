@@ -238,7 +238,7 @@ jscb
 build-webkit --jsc-only --release --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DUSE_SYSTEM_MALLOC=yes -DDEVELOPER_MODE=ON"
 
 # WPE debug build
-clear; build-webkit --debug --wpe --no-fatal-warnings --32-bit --cmakeargs="-DUSE_LD_LLD=OFF -DENABLE_DEVELOPER_MODE=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file'" --no-unified-builds
+clear; linux32 build-webkit --debug --wpe --no-fatal-warnings --32-bit --cmakeargs="-DUSE_LD_LLD=OFF -DENABLE_DEVELOPER_MODE=ON -DENABLE_WPE_1_1_API=OFF -DENABLE_WPE_PLATFORM=ON -DENABLE_WPE_QT_API=OFF -DENABLE_THUNDER=OFF -DUSE_LIBBACKTRACE=OFF -DCMAKE_CXX_FLAGS='-fuse-ld=gold -Wl,--no-map-whole-files -Wl,--no-keep-memory -Wl,--no-keep-files-mapped -Wl,--no-mmap-output-file' -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=gold" --no-unified-builds
 
 # Use linux32 command if stuff seems like it doesn't work correctly (eg: run-jsc-stress-tests)
 
