@@ -226,7 +226,7 @@ CMAKE_BUILD_PARALLEL_LEVEL=40 CC=clang-19 CXX=clang++-19 nice ./Tools/Scripts/bu
 ./Tools/Scripts/run-webkit-tests --release --gtk --no-build LayoutTests/fast/images/bmp-rle*
 
 # Layout test gdb
-WEBKIT_PAUSE_WEB_PROCESS_ON_LAUNCH=1 ./Tools/Scripts/run-webkit-tests --release --gtk --no-build LayoutTests/fast/images/bmp-rle* --no-timeout --child-processes=1
+WEBKIT_PAUSE_WEB_PROCESS_ON_LAUNCH=1 ./Tools/Scripts/run-webkit-tests --release --gtk --no-build LayoutTests/fast/images/bmp-rle* --no-timeout --child-processes=1 --debug-rwt-logging
 gdb -p $(pgrep -f WebKitWebProcess)
 
 # Production Build
