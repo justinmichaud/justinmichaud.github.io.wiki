@@ -49,9 +49,11 @@ git config --global core.excludesFile '~/.gitignore'
 echo ".idea" > ~/.gitignore
 echo ".cache" >> ~/.gitignore
 
-echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.bashrc
-echo "source /home/jmichaud/Development/wk-tools/bashrc" >> ~/.zshrc
-echo "source /home/jmichaud/Development/webkit-container-sdk/register-sdk-on-host.sh" >> ~/.profile
+echo "source ~/Development/wk-tools/bashrc" >> ~/.bashrc
+echo "source ~/Development/wk-tools/bashrc" >> ~/.bash_profile
+echo "source ~/Development/wk-tools/bashrc" >> ~/.zshrc
+echo "source ~/Development/wk-tools/bashrc" >> ~/.zsh_profile
+echo "source /home/jmichaud/Development/webkit-container-sdk/register-sdk-on-host.sh" >> ~/.zsh_profile
 cp /home/jmichaud/Development/wk-tools/configs/.lldbinit ~/.lldbinit
 
 rm -rf ~/.config/helix
