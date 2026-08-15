@@ -220,7 +220,13 @@ wkdev-enter # Or use the VSCode/zed terminal
 build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
 
 # WebKit rel + asan on shared env
-CMAKE_BUILD_PARALLEL_LEVEL=40 CC=clang-19 CXX=clang++-19 nice ./Tools/Scripts/build-webkit --release --gtk --asan --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=OFF -DDEVELOPER_MODE=ON -DUSE_VULKAN=OFF -DENABLE_THUNDER=OFF" --no-fatal-warnings
+CMAKE_BUILD_PARALLEL_LEVEL=40 CC=clang-19 CXX=clang++-19 nice ./Tools/Scripts/build-webkit --release --gtk --asan --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=OFF -DDEVELOPER_MODE=ON -DUSE_VULKAN=OFF -DENABLE_THUNDER=OFF -DUSE_GSTREAMER=OFF -DCMAKE_CXX_FLAGS=-stdlib=libc++ -DCMAKE_EXE_LINKER_FLAGS=-stdlib=libc++ -DCMAKE_SHARED_LINKER_FLAGS=-stdlib=libc++ -DCMAKE_MODULE_LINKER_FLAGS=-stdlib=libc++" --no-fatal-warnings
+
+# Layout test
+./Tools/Scripts/run-webkit-tests --release --gtk --no-build LayoutTests/fast/images/bmp-rle*
+
+# Layout test gdb
+WEBKIT_PAUSE_WEB_PROCESS_ON_LAUNCH=1 ./Tools/Scripts/run-webkit-tests --release --gtk --no-build LayoutTests/fast/images/bmp-rle* --no-timeout --child-processes=1
 
 # Production Build
 
