@@ -219,6 +219,9 @@ wkdev-enter # Or use the VSCode/zed terminal
 # WebKit
 build-webkit --debug --gtk --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=yes -DDEVELOPER_MODE=ON"
 
+# WebKit rel + asan on shared env
+CMAKE_BUILD_PARALLEL_LEVEL=40 nice ./Tools/Scripts/build-webkit --release --gtk --asan --export-compile-commands --cmakeargs="-DUSE_LIBBACKTRACE=OFF -DDEVELOPER_MODE=ON -DUSE_VULKAN=OFF -DENABLE_THUNDER=OFF" --ignore-fatal-warnings
+
 # Production Build
 
 rm compile_commands.json; rm ../compile_commands.json; rm -rf WebKitBuild; rm -rf ../WebKitBuild; git clean -fd
